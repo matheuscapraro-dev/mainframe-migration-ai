@@ -30,3 +30,6 @@ Thumbs.db
 
 ## Zotero lock files
 *.bib.lock
+
+## Setup scripts
+setup-overleaf.ps1
