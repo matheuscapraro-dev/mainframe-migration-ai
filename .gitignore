@@ -1,0 +1,32 @@
+## LaTeX auxiliary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+*.xdv
+
+## Build directory
+build/
+
+## Editor
+.vscode/settings.json
+
+## OS
+Thumbs.db
+.DS_Store
+
+## Zotero lock files
+*.bib.lock

@@ -1,0 +1,84 @@
+% ============================================================
+% Template - Artigo Acadêmico
+% Setup: VSCode + LaTeX Workshop + Zotero + BetterBibTeX + Git
+% ============================================================
+\documentclass[12pt,a4paper]{article}
+
+% ---- Pacotes essenciais ----
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}        % troque para [brazil] se for em português
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{booktabs}              % tabelas profissionais
+\usepackage{microtype}             % melhora tipografia
+
+% ---- Bibliografia com biblatex (compatível com BetterBibTeX) ----
+\usepackage[
+    backend=biber,
+    style=ieee,                    % troque para abnt, acm, apa, etc.
+    sorting=nyt
+]{biblatex}
+\addbibresource{references.bib}    % arquivo exportado pelo Zotero/BetterBibTeX
+
+% ---- Metadados ----
+\title{Mainframe Migration Using AI: A Systematic Approach}
+\author{Matheus Capraro\\
+    \small Universidade Tecnológica Federal do Paraná (UTFPR)\\
+    \small Mestrado em Computação Aplicada
+}
+\date{\today}
+
+% ============================================================
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+    Your abstract goes here. Briefly describe the problem, method, results, and conclusions.
+\end{abstract}
+
+\textbf{Keywords:} mainframe migration, artificial intelligence, legacy systems, modernization
+
+% ---- Seções ----
+\section{Introduction}
+\label{sec:intro}
+
+Write your introduction here. You can cite references like this: \cite{example2024}.
+
+
+\section{Related Work}
+\label{sec:related}
+
+Review of existing literature.
+
+
+\section{Methodology}
+\label{sec:method}
+
+Describe your research methodology.
+
+
+\section{Results}
+\label{sec:results}
+
+Present your findings.
+
+
+\section{Discussion}
+\label{sec:discussion}
+
+Interpret and discuss the results.
+
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Summarize contributions and future work.
+
+
+% ---- Bibliografia ----
+\printbibliography
+
+\end{document}
