@@ -1,0 +1,4 @@
+% Pasta para figuras do artigo.
+% Coloque seus PNGs, PDFs ou SVGs aqui.
+% No LaTeX use: \includegraphics{nome-da-figura}
+% (sem extensão, sem caminho — já configurado no graphicspath)

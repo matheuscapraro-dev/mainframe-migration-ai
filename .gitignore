@@ -18,6 +18,18 @@
 *.vrb
 *.xdv
 
+## Glossary / Acronyms
+*.glo
+*.gls
+*.glg
+*.acn
+*.acr
+*.alg
+*.ist
+
+## Generated PDF (Overleaf gera o dele, local gera o local)
+# main.pdf
+
 ## Build directory
 build/
 

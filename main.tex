@@ -1,84 +1,260 @@
 % ============================================================
-% Template - Artigo Acadêmico
-% Setup: VSCode + LaTeX Workshop + Zotero + BetterBibTeX + Git
+% Mainframe Migration with AI — Research Paper
+% Matheus Capraro · UTFPR · Mestrado em Computação Aplicada
+% Setup: VSCode + LaTeX Workshop + Zotero + BetterBibTeX + Git + Overleaf
 % ============================================================
 \documentclass[12pt,a4paper]{article}
 
-% ---- Pacotes essenciais ----
+% ---- Codificação e idioma ----
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[english]{babel}        % troque para [brazil] se for em português
-\usepackage{amsmath,amssymb}
-\usepackage{graphicx}
-\usepackage{hyperref}
-\usepackage{booktabs}              % tabelas profissionais
-\usepackage{microtype}             % melhora tipografia
+\usepackage[english]{babel}           % troque para [brazil] se for em PT
 
-% ---- Bibliografia com biblatex (compatível com BetterBibTeX) ----
+% ---- Tipografia e layout ----
+\usepackage{microtype}                % ajuste fino de espaçamento
+\usepackage{geometry}
+\geometry{margin=2.5cm}               % margens acadêmicas padrão
+\usepackage{setspace}
+\onehalfspacing                       % espaçamento 1.5 (padrão acadêmico)
+\usepackage{parskip}                  % espaço entre parágrafos, sem indentação
+
+% ---- Matemática ----
+\usepackage{amsmath,amssymb}
+
+% ---- Figuras e tabelas ----
+\usepackage{graphicx}
+\graphicspath{{figures/}}             % pasta de figuras
+\usepackage{booktabs}                 % tabelas profissionais (\toprule, \midrule, \bottomrule)
+\usepackage{tabularx}                 % tabelas com largura flexível
+\usepackage{float}                    % posicionamento [H] para figuras
+\usepackage[labelfont=bf]{caption}    % captions em negrito
+\usepackage{subcaption}               % subfiguras lado a lado
+
+% ---- Código-fonte ----
+\usepackage{listings}                 % inserir código (COBOL, Java, Python, etc.)
+\usepackage{xcolor}
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.97,0.97,0.97}
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{codepurple}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codegreen},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    numbers=left,
+    numbersep=8pt,
+    frame=single,
+    captionpos=b
+}
+\lstset{style=codestyle}
+
+% ---- Links e referências cruzadas ----
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=green!50!black,
+    urlcolor=blue!70!black
+]{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}  % \cref{fig:x} → "Figure 1"
+
+% ---- Bibliografia (biblatex + BetterBibTeX) ----
 \usepackage[
     backend=biber,
-    style=ieee,                    % troque para abnt, acm, apa, etc.
-    sorting=nyt
+    style=ieee,                       % troque: acm-reference-format, apa, abnt
+    sorting=nyt,
+    maxbibnames=99
 ]{biblatex}
-\addbibresource{references.bib}    % arquivo exportado pelo Zotero/BetterBibTeX
+\addbibresource{references.bib}       % exportado automaticamente pelo Zotero
+
+% ---- TODO notes (remova antes de submeter) ----
+\usepackage[
+    colorinlistoftodos,
+    textsize=small
+]{todonotes}
+% Uso: \todo{lembrete} ou \todo[inline]{bloco de lembrete}
+
+% ---- Acrônimos ----
+\usepackage[acronym,toc]{glossaries}
+\makeglossaries
+\newacronym{ai}{AI}{Artificial Intelligence}
+\newacronym{llm}{LLM}{Large Language Model}
+\newacronym{cobol}{COBOL}{Common Business-Oriented Language}
+\newacronym{api}{API}{Application Programming Interface}
+\newacronym{slr}{SLR}{Systematic Literature Review}
+\newacronym{ast}{AST}{Abstract Syntax Tree}
+% Uso: \gls{ai} (primeira vez expande, depois abrevia)
 
 % ---- Metadados ----
-\title{Mainframe Migration Using AI: A Systematic Approach}
-\author{Matheus Capraro\\
+\title{%
+    AI-Assisted Mainframe Migration:\\
+    \large A Systematic Approach to Legacy System Modernization%
+}
+\author{%
+    Matheus Capraro\\
     \small Universidade Tecnológica Federal do Paraná (UTFPR)\\
-    \small Mestrado em Computação Aplicada
+    \small Programa de Pós-Graduação em Computação Aplicada\\
+    \small \href{mailto:matheuscapraro@alunos.utfpr.edu.br}{matheuscapraro@alunos.utfpr.edu.br}
 }
 \date{\today}
 
 % ============================================================
 \begin{document}
+% ============================================================
 
 \maketitle
 
+% ---- Abstract ----
 \begin{abstract}
-    Your abstract goes here. Briefly describe the problem, method, results, and conclusions.
+    % DICA: Escreva por último. 150-250 palavras.
+    % Estrutura: Contexto → Problema → Método → Resultados → Conclusão
+    \todo[inline]{Escrever abstract ao final — 150 a 250 palavras}
 \end{abstract}
 
-\textbf{Keywords:} mainframe migration, artificial intelligence, legacy systems, modernization
+\textbf{Keywords:} mainframe migration, artificial intelligence, legacy modernization, \gls{cobol}, \gls{llm}, code transformation
 
-% ---- Seções ----
+% ============================================================
 \section{Introduction}
 \label{sec:intro}
+% ============================================================
+% DICA: 1-2 páginas. Estrutura sugerida:
+% §1 Contexto geral (mainframes ainda são usados)
+% §2 Problema (custo, escassez de devs COBOL, risco)
+% §3 Oportunidade (AI/LLMs para auxiliar migração)
+% §4 Objetivo e contribuição deste trabalho
+% §5 Estrutura do artigo
 
-Write your introduction here. You can cite references like this: \cite{example2024}.
+\todo[inline]{Introdução: contexto, problema, objetivo, contribuição, estrutura}
 
 
+% ============================================================
+\section{Background}
+\label{sec:background}
+% ============================================================
+% Conceitos que o leitor precisa entender antes do Related Work
+
+\subsection{Mainframe Systems and \glsentryshort{cobol}}
+\label{sec:bg-mainframe}
+% O que são mainframes, por que COBOL, números de mercado
+
+\subsection{AI-Based Code Transformation}
+\label{sec:bg-ai}
+% LLMs, transpilers, AST-based approaches
+
+
+% ============================================================
 \section{Related Work}
 \label{sec:related}
+% ============================================================
+% DICA: organizar por tema, não cronologicamente
+% Cada subseção = um eixo de pesquisa
 
-Review of existing literature.
+\subsection{Traditional Migration Approaches}
+\label{sec:rw-traditional}
+
+\subsection{AI-Assisted Code Migration}
+\label{sec:rw-ai}
+
+\subsection{Research Gaps}
+\label{sec:rw-gaps}
+% O que falta na literatura? Isso justifica seu trabalho.
 
 
+% ============================================================
 \section{Methodology}
 \label{sec:method}
+% ============================================================
 
-Describe your research methodology.
+\subsection{Research Design}
+\label{sec:method-design}
+
+\subsection{Dataset and Environment}
+\label{sec:method-data}
+
+\subsection{Proposed Approach}
+\label{sec:method-approach}
+
+\subsection{Evaluation Metrics}
+\label{sec:method-metrics}
+% Ex: code correctness, functional equivalence, performance overhead
 
 
+% ============================================================
 \section{Results}
 \label{sec:results}
+% ============================================================
 
-Present your findings.
+% Exemplo de como inserir uma figura:
+% \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{results-overview.png}
+%     \caption{Overview of migration results.}
+%     \label{fig:results-overview}
+% \end{figure}
+
+% Exemplo de como inserir uma tabela:
+% \begin{table}[htbp]
+%     \centering
+%     \caption{Comparison of migration approaches.}
+%     \label{tab:comparison}
+%     \begin{tabular}{lccr}
+%         \toprule
+%         \textbf{Approach} & \textbf{Accuracy} & \textbf{Time (s)} & \textbf{Lines} \\
+%         \midrule
+%         Manual          & 98\%  & 3600 & 500 \\
+%         Rule-based      & 85\%  & 120  & 500 \\
+%         AI-assisted     & 92\%  & 45   & 500 \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+
+% Exemplo de como inserir código COBOL:
+% \begin{lstlisting}[language=cobol, caption={Original COBOL program}, label={lst:cobol}]
+% IDENTIFICATION DIVISION.
+% PROGRAM-ID. HELLO-WORLD.
+% PROCEDURE DIVISION.
+%     DISPLAY "HELLO, WORLD".
+%     STOP RUN.
+% \end{lstlisting}
 
 
+% ============================================================
 \section{Discussion}
 \label{sec:discussion}
+% ============================================================
+% DICA: Interprete os resultados, compare com Related Work
+% Discuta limitações, threats to validity
 
-Interpret and discuss the results.
+\subsection{Key Findings}
+\label{sec:disc-findings}
+
+\subsection{Limitations and Threats to Validity}
+\label{sec:disc-limitations}
 
 
+% ============================================================
 \section{Conclusion}
 \label{sec:conclusion}
+% ============================================================
+% DICA: 0.5-1 página
+% §1 Resumo do que foi feito
+% §2 Principais contribuições
+% §3 Trabalhos futuros
 
-Summarize contributions and future work.
+\todo[inline]{Conclusão: resumo, contribuições, trabalhos futuros}
 
 
-% ---- Bibliografia ----
-\printbibliography
+% ============================================================
+% Bibliografia
+% ============================================================
+\printbibliography[heading=bibintoc]
+
+% ============================================================
+% Acrônimos (descomente se quiser uma seção dedicada)
+% ============================================================
+% \printglossary[type=\acronymtype,title=Acronyms]
 
 \end{document}
