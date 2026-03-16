@@ -1,0 +1,62 @@
+% --------------------------------------------------------------- 
+% sbc-template.sty --- Style for SBC conferences and journals
+%
+% Adapted from the original SBC template available at:
+% https://www.sbc.org.br/documentos-da-sbc/category/169-templates-para-artigos-e-capitulos-de-livros
+% ---------------------------------------------------------------
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{sbc-template}[2024/01/01 SBC Template Style]
+
+% Page layout
+\setlength{\topmargin}{0cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\oddsidemargin}{-0.42cm}
+\setlength{\textheight}{24.5cm}
+\setlength{\textwidth}{17cm}
+\setlength{\columnsep}{0.6cm}
+\sloppy
+
+% Font
+\RequirePackage{times}
+
+% Section format
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-3.5ex \@plus -1ex \@minus -.2ex}%
+  {2.3ex \@plus.2ex}%
+  {\normalfont\Large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\large\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {-3.25ex\@plus -1ex \@minus -.2ex}%
+  {1.5ex \@plus .2ex}%
+  {\normalfont\normalsize\bfseries}}
+
+% Title
+\renewcommand{\maketitle}{%
+  \begin{center}%
+    {\LARGE\bfseries\@title\par}%
+    \vskip 1.5em%
+    {\large\lineskip .5em%
+      \begin{tabular}[t]{c}%
+        \@author
+      \end{tabular}\par}%
+    \vskip 1em%
+  \end{center}%
+  \par
+  \vskip 1.5em}
+
+% Resumo environment (Portuguese abstract)
+\newenvironment{resumo}%
+  {\begin{center}\textbf{Resumo.}\end{center}\begin{quotation}\small\noindent}%
+  {\end{quotation}}
+
+% Abstract override for SBC style
+\renewenvironment{abstract}%
+  {\begin{center}\textbf{Abstract.}\end{center}\begin{quotation}\small\noindent}%
+  {\end{quotation}}
+
+\endinput

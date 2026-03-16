@@ -1,260 +1,103 @@
-% ============================================================
-% Mainframe Migration with AI — Research Paper
-% Matheus Capraro · UTFPR · Mestrado em Computação Aplicada
-% Setup: VSCode + LaTeX Workshop + Zotero + BetterBibTeX + Git + Overleaf
-% ============================================================
-\documentclass[12pt,a4paper]{article}
+\documentclass[12pt]{article}
 
-% ---- Codificação e idioma ----
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[english]{babel}           % troque para [brazil] se for em PT
-
-% ---- Tipografia e layout ----
-\usepackage{microtype}                % ajuste fino de espaçamento
-\usepackage{geometry}
-\geometry{margin=2.5cm}               % margens acadêmicas padrão
-\usepackage{setspace}
-\onehalfspacing                       % espaçamento 1.5 (padrão acadêmico)
-\usepackage{parskip}                  % espaço entre parágrafos, sem indentação
-
-% ---- Matemática ----
-\usepackage{amsmath,amssymb}
-
-% ---- Figuras e tabelas ----
+\usepackage[brazilian]{babel}
+\usepackage{sbc-template}
 \usepackage{graphicx}
-\graphicspath{{figures/}}             % pasta de figuras
-\usepackage{booktabs}                 % tabelas profissionais (\toprule, \midrule, \bottomrule)
-\usepackage{tabularx}                 % tabelas com largura flexível
-\usepackage{float}                    % posicionamento [H] para figuras
-\usepackage[labelfont=bf]{caption}    % captions em negrito
-\usepackage{subcaption}               % subfiguras lado a lado
+\usepackage{url}
 
-% ---- Código-fonte ----
-\usepackage{listings}                 % inserir código (COBOL, Java, Python, etc.)
-\usepackage{xcolor}
-\definecolor{codegreen}{rgb}{0,0.6,0}
-\definecolor{codegray}{rgb}{0.5,0.5,0.5}
-\definecolor{codepurple}{rgb}{0.58,0,0.82}
-\definecolor{backcolour}{rgb}{0.97,0.97,0.97}
-\lstdefinestyle{codestyle}{
-    backgroundcolor=\color{backcolour},
-    commentstyle=\color{codegreen},
-    keywordstyle=\color{codepurple}\bfseries,
-    numberstyle=\tiny\color{codegray},
-    stringstyle=\color{codegreen},
-    basicstyle=\ttfamily\small,
-    breaklines=true,
-    numbers=left,
-    numbersep=8pt,
-    frame=single,
-    captionpos=b
+\providecommand{\inst}[1]{\textsuperscript{#1}}
+\providecommand{\email}[1]{\texttt{#1}}
+
+\sloppy
+
+\title{Modernização de Sistemas Mainframe COBOL\\com Inteligência Artificial}
+
+\author{Matheus Capraro\inst{1}}
+
+\address{Programa de Pós-Graduação em Computação Aplicada (PPGCA)\\
+  Universidade Tecnológica Federal do Paraná (UTFPR) -- Curitiba, PR -- Brasil
+  \email{matheuscapraro@alunos.utfpr.edu.br}
 }
-\lstset{style=codestyle}
 
-% ---- Links e referências cruzadas ----
-\usepackage[
-    colorlinks=true,
-    linkcolor=blue!70!black,
-    citecolor=green!50!black,
-    urlcolor=blue!70!black
-]{hyperref}
-\usepackage[nameinlink,noabbrev]{cleveref}  % \cref{fig:x} → "Figure 1"
-
-% ---- Bibliografia (biblatex + BetterBibTeX) ----
-\usepackage[
-    backend=biber,
-    style=ieee,                       % troque: acm-reference-format, apa, abnt
-    sorting=nyt,
-    maxbibnames=99
-]{biblatex}
-\addbibresource{references.bib}       % exportado automaticamente pelo Zotero
-
-% ---- TODO notes (remova antes de submeter) ----
-\usepackage[
-    colorinlistoftodos,
-    textsize=small
-]{todonotes}
-% Uso: \todo{lembrete} ou \todo[inline]{bloco de lembrete}
-
-% ---- Acrônimos ----
-\usepackage[acronym,toc]{glossaries}
-\makeglossaries
-\newacronym{ai}{AI}{Artificial Intelligence}
-\newacronym{llm}{LLM}{Large Language Model}
-\newacronym{cobol}{COBOL}{Common Business-Oriented Language}
-\newacronym{api}{API}{Application Programming Interface}
-\newacronym{slr}{SLR}{Systematic Literature Review}
-\newacronym{ast}{AST}{Abstract Syntax Tree}
-% Uso: \gls{ai} (primeira vez expande, depois abrevia)
-
-% ---- Metadados ----
-\title{%
-    AI-Assisted Mainframe Migration:\\
-    \large A Systematic Approach to Legacy System Modernization%
-}
-\author{%
-    Matheus Capraro\\
-    \small Universidade Tecnológica Federal do Paraná (UTFPR)\\
-    \small Programa de Pós-Graduação em Computação Aplicada\\
-    \small \href{mailto:matheuscapraro@alunos.utfpr.edu.br}{matheuscapraro@alunos.utfpr.edu.br}
-}
-\date{\today}
-
-% ============================================================
 \begin{document}
-% ============================================================
 
 \maketitle
 
-% ---- Abstract ----
-\begin{abstract}
-    % DICA: Escreva por último. 150-250 palavras.
-    % Estrutura: Contexto → Problema → Método → Resultados → Conclusão
-    \todo[inline]{Escrever abstract ao final — 150 a 250 palavras}
-\end{abstract}
+\begin{resumo}
+Sistemas mainframe programados em COBOL seguem sustentando operações
+críticas em setores como o financeiro e o governamental, processando
+grande parte das transações bancárias realizadas diariamente no mundo.
+Estima-se que mais de 220 bilhões de linhas de código COBOL permaneçam
+em produção. Apesar dessa relevância, esses sistemas enfrentam problemas
+crescentes: a escassez de profissionais que dominam a linguagem, os
+custos elevados de manutenção e a dificuldade de integração com
+plataformas modernas como nuvem e microsserviços. As abordagens
+tradicionais de migração --- como reescrita manual, encapsulamento e
+reengenharia dirigida por modelos --- são caras, demoradas e sujeitas
+à perda de lógica de negócio. Nos últimos anos, o avanço da inteligência
+artificial, sobretudo dos modelos de linguagem de grande escala (LLMs),
+trouxe possibilidades novas para automatizar a compreensão e a tradução
+de código legado. Este trabalho propõe investigar como técnicas de IA
+podem ser empregadas na modernização de sistemas mainframe COBOL da IBM,
+com foco na preservação da lógica de negócio e na redução dos riscos
+associados à migração. O domínio de conhecimento situa-se entre a
+Engenharia de Software e a Inteligência Artificial Aplicada. A pergunta
+de pesquisa central é: de que forma a IA pode contribuir para uma
+migração eficaz de sistemas COBOL para plataformas modernas, mantendo a
+integridade da lógica de negócio original? A fundamentação bibliográfica
+parte de trabalhos consolidados sobre sistemas legados, engenharia reversa
+dirigida por modelos, migração para microsserviços e estratégias de
+migração para nuvem.
+\end{resumo}
 
-\textbf{Keywords:} mainframe migration, artificial intelligence, legacy modernization, \gls{cobol}, \gls{llm}, code transformation
+\textbf{Palavras-chave:} sistemas legados, COBOL, mainframe, inteligência
+artificial, migração de software
 
-% ============================================================
-\section{Introduction}
-\label{sec:intro}
-% ============================================================
-% DICA: 1-2 páginas. Estrutura sugerida:
-% §1 Contexto geral (mainframes ainda são usados)
-% §2 Problema (custo, escassez de devs COBOL, risco)
-% §3 Oportunidade (AI/LLMs para auxiliar migração)
-% §4 Objetivo e contribuição deste trabalho
-% §5 Estrutura do artigo
+\section{Introdução} \label{sec:intro}
 
-\todo[inline]{Introdução: contexto, problema, objetivo, contribuição, estrutura}
+Mainframes IBM processam grande parte das transações financeiras e
+administrativas de organizações de grande porte no mundo. A linguagem
+COBOL, criada em 1959, permanece como a principal linguagem nesses
+ambientes, com uma base estimada de mais de 220 bilhões de linhas de
+código em produção \cite{bisbal1999}. No entanto, a aposentadoria
+progressiva dos profissionais que dominam COBOL e os custos crescentes
+de manutenção tornam a modernização cada vez mais necessária.
 
+Diversas estratégias de migração foram propostas ao longo das décadas,
+incluindo \textit{wrapping}, reengenharia orientada a modelos
+\cite{bruneliere2014}, desenvolvimento de métodos e ferramentas
+especializados \cite{delucia2008} e migração para nuvem \cite{zhao2014}.
+Estudos recentes mostram, porém, que a migração na prática enfrenta
+barreiras significativas de custo e complexidade \cite{fritzsch2019}.
+É nesse cenário que a inteligência artificial --- em especial os LLMs
+--- aparece como ferramenta promissora para auxiliar na compreensão e
+tradução de código COBOL.
 
-% ============================================================
-\section{Background}
-\label{sec:background}
-% ============================================================
-% Conceitos que o leitor precisa entender antes do Related Work
+\section{Delineamento da Pesquisa} \label{sec:delineamento}
 
-\subsection{Mainframe Systems and \glsentryshort{cobol}}
-\label{sec:bg-mainframe}
-% O que são mainframes, por que COBOL, números de mercado
+\begin{itemize}
+  \item \textbf{Tema:} uso de inteligência artificial para modernização
+    de sistemas mainframe COBOL.
+  \item \textbf{Problema:} a migração de COBOL é complexa, cara e
+    arriscada; abordagens tradicionais não escalam frente à quantidade e
+    complexidade da lógica de negócio embutida nesses sistemas.
+  \item \textbf{Domínio:} Engenharia de Software e IA Aplicada.
+  \item \textbf{Objeto:} técnicas baseadas em LLMs para compreensão e
+    tradução de código COBOL.
+  \item \textbf{Pergunta de pesquisa:} como a IA pode contribuir para
+    uma migração eficaz de COBOL, preservando a lógica de negócio?
+\end{itemize}
 
-\subsection{AI-Based Code Transformation}
-\label{sec:bg-ai}
-% LLMs, transpilers, AST-based approaches
+\section{Considerações Finais} \label{sec:consideracoes}
 
+Este documento apresentou o delineamento inicial de uma pesquisa sobre
+IA aplicada à modernização de mainframes COBOL. Os próximos passos
+envolvem o aprofundamento da revisão bibliográfica e a definição da
+metodologia experimental.
 
-% ============================================================
-\section{Related Work}
-\label{sec:related}
-% ============================================================
-% DICA: organizar por tema, não cronologicamente
-% Cada subseção = um eixo de pesquisa
-
-\subsection{Traditional Migration Approaches}
-\label{sec:rw-traditional}
-
-\subsection{AI-Assisted Code Migration}
-\label{sec:rw-ai}
-
-\subsection{Research Gaps}
-\label{sec:rw-gaps}
-% O que falta na literatura? Isso justifica seu trabalho.
-
-
-% ============================================================
-\section{Methodology}
-\label{sec:method}
-% ============================================================
-
-\subsection{Research Design}
-\label{sec:method-design}
-
-\subsection{Dataset and Environment}
-\label{sec:method-data}
-
-\subsection{Proposed Approach}
-\label{sec:method-approach}
-
-\subsection{Evaluation Metrics}
-\label{sec:method-metrics}
-% Ex: code correctness, functional equivalence, performance overhead
-
-
-% ============================================================
-\section{Results}
-\label{sec:results}
-% ============================================================
-
-% Exemplo de como inserir uma figura:
-% \begin{figure}[htbp]
-%     \centering
-%     \includegraphics[width=0.8\textwidth]{results-overview.png}
-%     \caption{Overview of migration results.}
-%     \label{fig:results-overview}
-% \end{figure}
-
-% Exemplo de como inserir uma tabela:
-% \begin{table}[htbp]
-%     \centering
-%     \caption{Comparison of migration approaches.}
-%     \label{tab:comparison}
-%     \begin{tabular}{lccr}
-%         \toprule
-%         \textbf{Approach} & \textbf{Accuracy} & \textbf{Time (s)} & \textbf{Lines} \\
-%         \midrule
-%         Manual          & 98\%  & 3600 & 500 \\
-%         Rule-based      & 85\%  & 120  & 500 \\
-%         AI-assisted     & 92\%  & 45   & 500 \\
-%         \bottomrule
-%     \end{tabular}
-% \end{table}
-
-% Exemplo de como inserir código COBOL:
-% \begin{lstlisting}[language=cobol, caption={Original COBOL program}, label={lst:cobol}]
-% IDENTIFICATION DIVISION.
-% PROGRAM-ID. HELLO-WORLD.
-% PROCEDURE DIVISION.
-%     DISPLAY "HELLO, WORLD".
-%     STOP RUN.
-% \end{lstlisting}
-
-
-% ============================================================
-\section{Discussion}
-\label{sec:discussion}
-% ============================================================
-% DICA: Interprete os resultados, compare com Related Work
-% Discuta limitações, threats to validity
-
-\subsection{Key Findings}
-\label{sec:disc-findings}
-
-\subsection{Limitations and Threats to Validity}
-\label{sec:disc-limitations}
-
-
-% ============================================================
-\section{Conclusion}
-\label{sec:conclusion}
-% ============================================================
-% DICA: 0.5-1 página
-% §1 Resumo do que foi feito
-% §2 Principais contribuições
-% §3 Trabalhos futuros
-
-\todo[inline]{Conclusão: resumo, contribuições, trabalhos futuros}
-
-
-% ============================================================
-% Bibliografia
-% ============================================================
-\printbibliography[heading=bibintoc]
-
-% ============================================================
-% Acrônimos (descomente se quiser uma seção dedicada)
-% ============================================================
-% \printglossary[type=\acronymtype,title=Acronyms]
+\bibliographystyle{sbc}
+\bibliography{references}
 
 \end{document}
