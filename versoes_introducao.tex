@@ -1,0 +1,135 @@
+% ============================================================
+% QUATRO VERSÕES DA INTRODUÇÃO
+% Escolha a que preferir ou combine elementos de várias
+% ============================================================
+
+% ============================================================
+% VERSÃO 1 — Tom direto e contextual (foco no problema prático)
+% ============================================================
+
+\section*{Versão 1 — Problema Prático}
+
+Organizações dos setores financeiro, governamental e de seguros dependem,
+em larga medida, de sistemas mainframe programados em COBOL. Apesar de
+terem sido desenvolvidos há décadas, esses sistemas continuam processando
+volumes críticos de transações diárias --- estima-se que mais de 220 bilhões
+de linhas de código COBOL permaneçam ativas em ambientes de produção ao
+redor do mundo \cite{bisbal1999}. A manutenção dessa infraestrutura,
+contudo, tornou-se um desafio crescente: os profissionais especializados na
+linguagem estão se aposentando, o custo de licenciamento é alto e a
+integração com arquiteturas modernas, como microsserviços e nuvem, é
+limitada pela natureza monolítica dos sistemas legados \cite{fritzsch2019}.
+
+As estratégias tradicionais de modernização --- \textit{wrapping},
+reengenharia baseada em modelos \cite{bruneliere2014} e reescrita manual
+--- apresentam limitações conhecidas. São processos demorados, caros e
+que frequentemente comprometem a preservação da lógica de negócio embutida
+no código original \cite{delucia2008}. Metodologias de migração para nuvem
+também enfrentam obstáculos de planejamento e execução \cite{zhao2014}.
+Nesse contexto, os avanços recentes em inteligência artificial, sobretudo
+em modelos de linguagem de grande escala (LLMs), abrem uma perspectiva
+diferente: a possibilidade de automatizar a compreensão, a documentação e,
+potencialmente, a tradução de código legado para linguagens e plataformas
+contemporâneas.
+
+Este trabalho investiga como a IA pode ser empregada na modernização de
+sistemas mainframe COBOL da IBM, com o objetivo de preservar a lógica de
+negócio e reduzir os riscos inerentes ao processo de migração.
+
+
+% ============================================================
+% VERSÃO 2 — Tom narrativo e histórico (conta uma história)
+% ============================================================
+
+\section*{Versão 2 — Narrativa Histórica}
+
+Em 1959, um comitê de representantes do governo e da indústria norte-americana
+criou o COBOL com o propósito de ser uma linguagem de programação orientada
+a negócios, legível e portável. O que poucos antecipavam era que, mais de
+seis décadas depois, a linguagem ainda estaria sustentando boa parte da
+infraestrutura computacional de bancos, seguradoras e governos. São mais de
+220 bilhões de linhas de código COBOL em produção \cite{bisbal1999},
+rodando sobre mainframes que processam desde transações de caixa eletrônico
+até folhas de pagamento inteiras.
+
+O problema é que o tempo cobrou seu preço. Os programadores que construíram
+esses sistemas estão se aposentando, e a geração que os substituiu raramente
+aprendeu COBOL na universidade. Os custos de manutenção sobem, a
+documentação é precária e a arquitetura monolítica desses sistemas dificulta
+qualquer tentativa de modernização \cite{fritzsch2019}. Abordagens como
+engenharia reversa orientada a modelos \cite{bruneliere2014}, métodos
+especializados de migração \cite{delucia2008} e estratégias de migração
+para nuvem \cite{zhao2014} oferecem caminhos, mas todos esbarram no mesmo
+obstáculo: a complexidade de compreender e transpor décadas de lógica de
+negócio acumulada no código.
+
+É aí que a inteligência artificial entra na equação. Modelos de linguagem
+de grande escala, treinados em vastos corpora de código, começam a
+demonstrar capacidade real de ``ler'' código legado e propor traduções para
+linguagens modernas. Este trabalho parte dessa oportunidade para investigar
+como a IA pode apoiar a modernização de sistemas mainframe COBOL da IBM.
+
+
+% ============================================================
+% VERSÃO 3 — Tom técnico e conciso (estilo paper)
+% ============================================================
+
+\section*{Versão 3 — Técnica e Concisa}
+
+Sistemas legados baseados em COBOL processam operações críticas em
+mainframes IBM de setores como finanças, governo e telecomunicações. Com
+uma base estimada de 220 bilhões de linhas em produção \cite{bisbal1999},
+esses sistemas apresentam desafios crescentes de manutenção: escassez de
+profissionais, custos elevados e incompatibilidade com arquiteturas
+distribuídas modernas.
+
+A literatura apresenta diversas abordagens de modernização. Brunelière et
+al. \cite{bruneliere2014} propuseram o framework MoDisco para engenharia
+reversa dirigida por modelos. De Lucia et al. \cite{delucia2008}
+desenvolveram métodos e ferramentas específicos para migração de sistemas
+legados. Zhao e Zhou \cite{zhao2014} sistematizaram estratégias de
+migração para nuvem. Mais recentemente, Fritzsch et al. \cite{fritzsch2019}
+identificaram, por meio de um estudo empírico com 14 empresas, que a
+migração para microsserviços enfrenta barreiras significativas na prática
+--- incluindo falta de ferramentas adequadas e dificuldade de decomposição
+de sistemas monolíticos.
+
+O avanço dos modelos de linguagem de grande escala (LLMs) oferece uma nova
+perspectiva para esse problema. Este trabalho propõe investigar a aplicação
+de técnicas de IA na modernização de sistemas mainframe COBOL da IBM,
+focando na preservação da lógica de negócio e na redução dos riscos do
+processo de migração.
+
+
+% ============================================================
+% VERSÃO 4 — Tom analítico com dados bibliométricos
+% ============================================================
+
+\section*{Versão 4 — Com Dados Bibliométricos}
+
+A modernização de sistemas legados é um tema consolidado na Engenharia de
+Software, mas que ganhou novo impulso com os avanços recentes em
+inteligência artificial. Um levantamento bibliométrico realizado na Web of
+Science, usando termos relacionados a migração de mainframe, COBOL, sistemas
+legados e inteligência artificial, identificou 220 artigos publicados entre
+1984 e 2026. A produção científica sobre o tema cresceu de forma expressiva
+nos últimos anos: somente em 2024 e 2025 foram publicados 92 artigos, o que
+corresponde a 42\% de todo o corpus. As palavras-chave mais frequentes ---
+\textit{machine learning} (36), \textit{artificial intelligence} (31),
+\textit{legacy systems} (22) e \textit{migration} (14) --- confirmam a
+convergência entre IA e modernização de software como tendência central.
+
+Entre os trabalhos mais influentes do campo, destacam-se: a categorização
+das estratégias de modernização de sistemas legados por Bisbal et al.
+\cite{bisbal1999}, o framework de engenharia reversa MoDisco
+\cite{bruneliere2014}, os métodos especializados de migração de De Lucia
+et al. \cite{delucia2008}, as estratégias de migração para nuvem de Zhao e
+Zhou \cite{zhao2014}, e o estudo empírico de Fritzsch et al. sobre migração
+para microsserviços na indústria \cite{fritzsch2019}.
+
+Apesar desse volume crescente de pesquisa, a aplicação específica de
+modelos de linguagem de grande escala (LLMs) à tradução e compreensão de
+código COBOL em mainframes IBM ainda é pouco explorada. Este trabalho
+propõe investigar como essas técnicas de IA podem contribuir para a
+modernização desses sistemas, preservando a lógica de negócio e reduzindo
+os riscos da migração.

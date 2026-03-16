@@ -57,23 +57,192 @@ artificial, migração de software
 
 \section{Introdução} \label{sec:intro}
 
-Mainframes IBM processam grande parte das transações financeiras e
-administrativas de organizações de grande porte no mundo. A linguagem
-COBOL, criada em 1959, permanece como a principal linguagem nesses
-ambientes, com uma base estimada de mais de 220 bilhões de linhas de
-código em produção \cite{bisbal1999}. No entanto, a aposentadoria
-progressiva dos profissionais que dominam COBOL e os custos crescentes
-de manutenção tornam a modernização cada vez mais necessária.
+A modernização de sistemas legados é um tema consolidado na Engenharia de
+Software, mas que ganhou novo impulso com os avanços recentes em
+inteligência artificial. Um levantamento bibliométrico realizado na Web of
+Science, usando termos relacionados a migração de mainframe, COBOL, sistemas
+legados e inteligência artificial, identificou 220 artigos publicados entre
+1984 e 2026. A produção científica sobre o tema cresceu de forma expressiva
+nos últimos anos: somente em 2024 e 2025 foram publicados 92 artigos, o que
+corresponde a 42\% de todo o corpus. As palavras-chave mais frequentes ---
+\textit{machine learning} (36), \textit{artificial intelligence} (31),
+\textit{legacy systems} (22) e \textit{migration} (14) --- confirmam a
+convergência entre IA e modernização de software como tendência central.
 
-Diversas estratégias de migração foram propostas ao longo das décadas,
-incluindo \textit{wrapping}, reengenharia orientada a modelos
-\cite{bruneliere2014}, desenvolvimento de métodos e ferramentas
-especializados \cite{delucia2008} e migração para nuvem \cite{zhao2014}.
-Estudos recentes mostram, porém, que a migração na prática enfrenta
-barreiras significativas de custo e complexidade \cite{fritzsch2019}.
-É nesse cenário que a inteligência artificial --- em especial os LLMs
---- aparece como ferramenta promissora para auxiliar na compreensão e
-tradução de código COBOL.
+Entre os trabalhos mais influentes do campo, destacam-se: a categorização
+das estratégias de modernização de sistemas legados por Bisbal et al.
+\cite{bisbal1999}, o framework de engenharia reversa MoDisco
+\cite{bruneliere2014}, os métodos especializados de migração de De Lucia et
+al. \cite{delucia2008}, as estratégias de migração para nuvem de Zhao e
+Zhou \cite{zhao2014}, e o estudo empírico de Fritzsch et al. sobre migração
+para microsserviços na indústria \cite{fritzsch2019}.
+
+Apesar desse volume crescente de pesquisa, a aplicação específica de
+modelos de linguagem de grande escala (LLMs) à tradução e compreensão de
+código COBOL em mainframes IBM ainda é pouco explorada. Este trabalho
+propõe investigar como essas técnicas de IA podem contribuir para a
+modernização desses sistemas, preservando a lógica de negócio e reduzindo
+os riscos da migração.
+
+
+\section{Análise Bibliográfica} \label{sec:biblio}
+
+Para fundamentar esta pesquisa, foi realizado um levantamento bibliométrico
+a partir da base Web of Science \textit{(WoS)}, combinando termos relativos a
+sistemas legados, migração de mainframe, COBOL e inteligência artificial. O
+corpus resultante contém 220 artigos publicados entre 1984 e 2026, de 843
+autores vinculados a 199 instituições de 67 países, distribuídos em 167
+periódicos. A Figura~\ref{fig:visao_geral} apresenta um resumo dessas
+métricas.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/visao_geral.png}
+\caption{Visão geral do dataset bibliométrico.}
+\label{fig:visao_geral}
+\end{figure}
+
+
+\subsection{Produção científica ao longo do tempo}
+
+A produção permaneceu esparsa até 2018, com uma média inferior a 3 artigos
+por ano. A partir de 2019, o volume cresceu de forma acentuada: 18 artigos
+em 2019, 37 em 2024 e 55 em 2025 --- este último sendo o ano mais produtivo
+do corpus. A Figura~\ref{fig:pub_ano} ilustra essa evolução.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/pub_citacoes_ano.png}
+\caption{Publicações e citações por ano.}
+\label{fig:pub_ano}
+\end{figure}
+
+A Figura~\ref{fig:pub_acum} mostra o crescimento acumulado, evidenciando
+que mais da metade dos artigos foi publicada nos últimos três anos, o que
+indica um campo em aceleração.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/pub_acumuladas.png}
+\caption{Publicações acumuladas ao longo do tempo.}
+\label{fig:pub_acum}
+\end{figure}
+
+Quanto ao tipo de documento, artigos representam 55\% do corpus (121),
+seguidos de \textit{proceedings papers} (64, 29\%) e revisões (27, 12\%).
+A Figura~\ref{fig:tipos_doc} apresenta essa distribuição.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/tipos_documento.png}
+\caption{Distribuição por tipo de documento.}
+\label{fig:tipos_doc}
+\end{figure}
+
+
+\subsection{Palavras-chave e tendências temáticas}
+
+A análise das palavras-chave dos autores revela os focos temáticos do
+campo. Os termos mais frequentes são \textit{machine learning} (36 ocorrências),
+\textit{artificial intelligence} (31), \textit{legacy systems} (22),
+\textit{migration} (14) e \textit{cloud computing} (12). A presença de termos
+como \textit{large language models} (6) e \textit{code translation} (5) reflete
+a tendência recente de aplicação de IA generativa à modernização de software.
+A Figura~\ref{fig:keywords} mostra as 20 palavras-chave mais frequentes.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/top_keywords.png}
+\caption{Top 20 palavras-chave dos autores.}
+\label{fig:keywords}
+\end{figure}
+
+A nuvem de palavras (Figura~\ref{fig:nuvem}) oferece uma visualização
+complementar, destacando a predominância dos termos ligados a aprendizado
+de máquina e sistemas legados.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/nuvem_palavras.png}
+\caption{Nuvem de palavras das palavras-chave dos autores.}
+\label{fig:nuvem}
+\end{figure}
+
+A rede de co-ocorrência de palavras-chave (Figura~\ref{fig:rede}) permite
+identificar clusters temáticos e suas interconexões, revelando as relações
+entre migração de software, IA e computação em nuvem.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/rede_coocorrencia.png}
+\caption{Rede de co-ocorrência de palavras-chave.}
+\label{fig:rede}
+\end{figure}
+
+
+\subsection{Distribuição geográfica}
+
+O Reino Unido lidera a produção com 21 artigos (9,2\%), seguido por Brasil
+(17 artigos, 7,5\%), Alemanha (15) e China (14). Em termos de citações, a
+Alemanha lidera com 343 citações, seguida por França (198) e Reino Unido
+(178). As Figuras~\ref{fig:paises} e~\ref{fig:mapa} apresentam esses dados.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/top_paises.png}
+\caption{Top 20 países por número de publicações.}
+\label{fig:paises}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/mapa_publicacoes.png}
+\caption{Distribuição geográfica das publicações.}
+\label{fig:mapa}
+\end{figure}
+
+
+\subsection{Periódicos e zonas de Bradford}
+
+A distribuição dos periódicos segue o padrão descrito pela Lei de Bradford:
+23 periódicos do núcleo concentram 72 artigos (33\%), enquanto 74 periódicos
+periféricos publicaram os outros 74 artigos. O periódico mais produtivo é
+o \textit{IEEE Access}, com 12 artigos. A Figura~\ref{fig:periodicos} apresenta
+os periódicos com maior volume, e a Figura~\ref{fig:bradford} mostra as zonas
+de Bradford.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/top_periodicos.png}
+\caption{Top 20 periódicos por número de publicações.}
+\label{fig:periodicos}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.55\textwidth]{figures/bradford_zonas.png}
+\caption{Distribuição dos periódicos nas zonas de Bradford.}
+\label{fig:bradford}
+\end{figure}
+
+
+\subsection{Artigos mais citados}
+
+O artigo mais citado do corpus possui 176 citações. Entre os trabalhos
+diretamente relevantes para esta pesquisa, destacam-se: MoDisco
+\cite{bruneliere2014} com 160 citações, a migração para microsserviços
+\cite{fritzsch2019} com 73 citações, estratégias de migração para nuvem
+\cite{zhao2014} com 48 citações e métodos de migração de sistemas legados
+\cite{delucia2008} com 43 citações. A Figura~\ref{fig:top_citados} resume
+os artigos mais citados.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/top_artigos_citados.png}
+\caption{Artigos mais citados do corpus bibliométrico.}
+\label{fig:top_citados}
+\end{figure}
+
 
 \section{Delineamento da Pesquisa} \label{sec:delineamento}
 
@@ -92,10 +261,12 @@ tradução de código COBOL.
 
 \section{Considerações Finais} \label{sec:consideracoes}
 
-Este documento apresentou o delineamento inicial de uma pesquisa sobre
-IA aplicada à modernização de mainframes COBOL. Os próximos passos
-envolvem o aprofundamento da revisão bibliográfica e a definição da
-metodologia experimental.
+Este documento apresentou a contextualização e o delineamento inicial de
+uma pesquisa sobre IA aplicada à modernização de mainframes COBOL. A análise
+bibliométrica revelou um campo em crescimento acelerado, com 42\% da
+produção concentrada nos últimos dois anos, sinalizando a relevância e
+a atualidade do tema. Os próximos passos envolvem o aprofundamento da
+revisão bibliográfica e a definição da metodologia experimental.
 
 \bibliographystyle{sbc}
 \bibliography{references}

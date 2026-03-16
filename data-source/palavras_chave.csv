@@ -1,0 +1,951 @@
+﻿Palavra-chave,Frequência
+machine learning,36
+artificial intelligence,31
+legacy systems,22
+migration,14
+cloud computing,12
+deep learning,11
+legacy system,10
+digital transformation,10
+blockchain,10
+microservices,9
+cybersecurity,9
+reverse engineering,8
+industry 4.0,8
+security,8
+software migration,8
+artificial intelligence (ai),6
+microservice architecture,6
+large language models,6
+interoperability,5
+federated learning,5
+legacy system migration,5
+cobol,5
+software evolution,5
+software engineering,5
+natural language processing,5
+automation,5
+code translation,5
+systematic literature review,5
+iot,4
+virtualization,4
+internet of things,4
+sustainability,4
+predictive analytics,4
+java,4
+software architecture,4
+software,4
+software modernization,4
+cloud migration,4
+big data,4
+aging,4
+web services,4
+industry 5.0,3
+power systems,3
+cryptography,3
+network security,3
+smart manufacturing,3
+indirect migration,3
+explainable ai,3
+healthcare,3
+computer architecture,3
+direct migration,3
+edge computing,3
+reinforcement learning,3
+anomaly detection,3
+smart contract,3
+generative artificial intelligence,3
+resilience,3
+distributed systems,3
+surveys,3
+surveillance,3
+model-driven engineering,3
+large language models (llms),3
+legacy software,3
+ai,3
+software reengineering,3
+legacy system modernisation,3
+microservice architectures,2
+data migration,2
+ldacs,2
+banking,2
+industrial control systems,2
+benchmarking,2
+energy efficiency,2
+network slicing,2
+object constraint language (ocl),2
+refactoring,2
+legacy information systems,2
+mainframe,2
+evolution,2
+communication,2
+technology transfer,2
+time series,2
+active learning,2
+protocols,2
+slicing,2
+modernization,2
+testing,2
+decomposition,2
+data analytics,2
+aircraft,2
+fog computing,2
+process control,2
+domain-driven design,2
+smart grid,2
+migration strategy,2
+microservice identification,2
+microservice,2
+monolithic,2
+internet of things (iot),2
+model driven reverse engineering (mdre),2
+safety,2
+ai agents,2
+cyber security,2
+llm,2
+supervised learning,2
+relational databases,2
+devops,2
+soa,2
+industrial internet of things,2
+log analysis,2
+human-ai collaboration,2
+industry,2
+empirical study,2
+model-driven software development,2
+remote sensing,2
+detection,2
+case study,2
+large language model,2
+agile,2
+domain-specific languages,2
+distributed ledger,2
+intrusion detection,2
+technological innovation,2
+robotics,2
+ontology,2
+embedded systems,2
+data governance,2
+functional equivalence,2
+symbolic execution,2
+cobol to java,2
+software testing,2
+sql,2
+convolutional neural network,2
+clustering,2
+digital government,2
+search-based software engineering,1
+auditor,1
+target tracking,1
+tax,1
+ocr,1
+intelligent perception,1
+phase-locked loops,1
+product innovation,1
+process innovation,1
+organisational innovation,1
+emerging digital technologies,1
+innovation challenges,1
+microservice migration,1
+monolithic architecture,1
+web engineering,1
+sme,1
+systematic mapping study,1
+web migration,1
+cloud migration process,1
+industrial application,1
+large legacy systems,1
+model based reverse engineering,1
+autonomous decentralized system,1
+information and control system,1
+process model,1
+metamodel,1
+fredrik karlsson,1
+par agerfalk,1
+pl/sql,1
+automated code translation,1
+code modernisation,1
+legacy code,1
+large-language models,1
+i4.0,1
+africa,1
+asia,1
+service innovation,1
+ecosystem debt,1
+industry perspectives,1
+technical debt,1
+online testing,1
+modernization process,1
+framework,1
+model driven engineering (mde),1
+ranking model,1
+learn -to -rank,1
+kotlin,1
+android,1
+software evolution and maintenance,1
+knowledge management,1
+government it,1
+energy data driven services,1
+architecture model,1
+iiot platform,1
+separation theorems,1
+measure concentration,1
+verification,1
+screen scraping,1
+language workbenches,1
+dynamic language product lines,1
+wsdl complexity,1
+wsdl antipatterns,1
+service-oriented architecture,1
+software ecosystems,1
+europe,1
+l-band,1
+anthropocene,1
+transformation,1
+cognitive ecosystem,1
+infrastructure,1
+cyberphysical,1
+codesearchnet,1
+software architecture refactoring,1
+cqrs,1
+"legacy systems, command and query responsibility segregation",1
+code-level refactoring,1
+ai-driven refactoring,1
+energy digital twin,1
+software components,1
+ve bayes,1
+na&#239,1
+errors,1
+malware detection,1
+post-quantum cryptography (pqc),1
+l-band digital aeronautical communications system (ldacs),1
+flight trials,1
+surveillance (cns),1
+navigation,1
+air-traffic management (atm),1
+air-traffic control (atc),1
+aerospace electronics,1
+graphical user interface meta-model (guim),1
+knowledge discovery model (kdm),1
+static and dynamic analysis,1
+architecture-driven modernization (adm),1
+saga choreography,1
+design methodology,1
+model checking,1
+relay-based circuits,1
+model-based testing,1
+railway interlockings systems,1
+weka software,1
+software requirements,1
+telecommunication services,1
+legacy system evolution,1
+machine learning techniques,1
+process mining,1
+business digitization,1
+program comprehension,1
+unified modeling language (uml),1
+application programs,1
+empirical analysis,1
+task model,1
+interaction flow modelling language (ifml),1
+parsing,1
+java development tool (jdt),1
+abstract syntax tree meta-model (astm),1
+wide spectrum language,1
+wsl,1
+abstraction,1
+formal methods,1
+cobol (common business-oriented language),1
+agile methodologies,1
+empirical,1
+software development methodologies,1
+java code,1
+uml models,1
+model driven reverse engineering,1
+tools,1
+object oriented modeling,1
+comprehension,1
+assembler,1
+database management,1
+data cleaning,1
+transmission system,1
+asset management,1
+maintenance engineering,1
+communication cables,1
+oil filled cables,1
+cleaning,1
+software rejuvenation,1
+language evolution,1
+c plus plus programming language,1
+artificial intelligence of things,1
+automatic identification system,1
+maritime logistics,1
+restructuring,1
+program transformation,1
+vector,1
+octave,1
+migration of legacy software,1
+software life cycle,1
+risk analysis,1
+electronic data processing,1
+automatic data processing,1
+organizational efficiency,1
+electronic health records,1
+immunization,1
+denial of service (dos),1
+intrusion detection systems,1
+software defined networking,1
+linear asset,1
+principal component analysis,1
+data imputation,1
+services-oriented architectures,1
+code-first,1
+service interface design,1
+service modelling,1
+contract-first,1
+model-driven reverse engineering,1
+python programs,1
+java programs,1
+artificial intelligence system,1
+sensor,1
+performance models,1
+data mining,1
+code analysis,1
+web sites,1
+data visualization,1
+exploratory study,1
+monolithic legacy systems,1
+government systems,1
+systems migration,1
+tertiary review,1
+consensus protocol,1
+explainability taxonomy,1
+multi-modal conversational interfaces,1
+explainable automated source-code transformation,1
+electrical grid,1
+man in the middle,1
+false data injection,1
+neural networks,1
+i4.0 component (i4.0c),1
+evolvable production systems (eps),1
+holonic manufacturing systems (hms),1
+industry 4.0 (i4.0),1
+web service api,1
+fusion data,1
+scientific data management,1
+medical inference,1
+healthcare data interoperability,1
+artificial intelligence in healthcare,1
+ai ethics in healthcare,1
+case studies,1
+controlled experiments,1
+empirical studies,1
+predictions,1
+algorithm,1
+action research,1
+automated security audits,1
+cyber threat management,1
+mitre att&ck framework,1
+security accident prediction,1
+scenario-based evaluation system,1
+hybrid security frameworks,1
+systematic review,1
+penetration testing,1
+tamarin,1
+symbolic model,1
+key establishment,1
+authentication,1
+manufacturing systems control,1
+mobile applications,1
+legacy application,1
+museum information systems,1
+information retrieval,1
+cultural-historical information,1
+uncertain information,1
+temporal information,1
+financial sector,1
+cyberattacks,1
+advanced technologies,1
+wsm,1
+fucom,1
+legacy software modernization,1
+double data entry,1
+cloud-based system,1
+clinical decision support system,1
+clinical research,1
+big medical data,1
+code generation,1
+uml,1
+partial dependence,1
+market size,1
+chinese banks,1
+mcdm,1
+quantum-inspired,1
+inventory improvement,1
+supply chain,1
+inventory management,1
+reference model,1
+prompt engineering,1
+software development,1
+scientific computing,1
+co-creation,1
+trust frameworks,1
+public service innovation,1
+multiple-helix,1
+govtech,1
+digital government transformation,1
+compliance assurance risk management,1
+carm tool,1
+digital start-up project,1
+structured data and unstructured data,1
+health service research,1
+electronic medical record,1
+industrial process,1
+it-security,1
+graph,1
+language interoperability,1
+unified modeling language,1
+interface adaption,1
+annotation,1
+semantic web services,1
+software as a service (saas),1
+platform as a service (paas),1
+infrastructure as a service (iaas),1
+cloud,1
+reengineering,1
+migration to the web,1
+risk perception,1
+code refactoring,1
+software re-implementation,1
+federated systems,1
+military applications,1
+high-level architecture,1
+multiple-resolution modeling,1
+cyber-physical-human water infrastructure,1
+data management,1
+data value,1
+iot platform,1
+distribution management system,1
+distribution grid automation,1
+smart grids,1
+marine blockchain solutions,1
+internet of underwater things (iout),1
+blockchain-enabled iot (biot),1
+sensor-based inspection,1
+food traceability,1
+ingredient optimization,1
+smart packaging,1
+defect detection,1
+food quality control,1
+topic modelling,1
+prescriptive analytics,1
+twitter,1
+data renaming,1
+code rewriting,1
+ethernet,1
+industrial communications,1
+fieldbuses,1
+sensor and actuator network,1
+qualitative thematic analysis,1
+actor-network theory,1
+marketing administration,1
+european governance,1
+ethical governance,1
+personalisation,1
+ai in marketing,1
+general-purpose technology,1
+fintechs,1
+dynamic capabilities,1
+commercial banks,1
+marine internet of things (miot),1
+sensor fusion,1
+collaborative robots,1
+industrial robotics,1
+reengineering of legacy databases,1
+object-oriented databases,1
+forward engineering,1
+algorithms,1
+network operations,1
+network management,1
+generative ai,1
+computer networking,1
+industrial internet of things (iiot),1
+supervisory control and data acquisition (scada),1
+programmable logic controllers (plc),1
+flexible manufacturing system,1
+airports,1
+computer security,1
+virtual assistant,1
+smart agent,1
+openai operator,1
+intelligent agent,1
+cognitive agent,1
+autonomous agent,1
+agentic system,1
+agentic ai,1
+interoperability smart hospitals,1
+ethical challenges,1
+interdisciplinary collaboration,1
+customer experience,1
+regulatory framework,1
+banking sector transformation,1
+digital banking,1
+fintech,1
+banking evolution,1
+computer automated detection,1
+tuberculosis,1
+diagnostic,1
+chest x-ray,1
+aviation security,1
+air traffic control,1
+security and privacy,1
+ads-b,1
+aircraft navigation,1
+airline industry,1
+extraction,1
+smart manufacturing systems,1
+product quality management,1
+secure erp architectures,1
+dynamic resilience,1
+neuro-symbolic artificial intelligence,1
+quantum cryptography,1
+enterprise resource planning systems,1
+erp,1
+measurement,1
+entropy,1
+quantum computing,1
+cognition,1
+encryption,1
+g21,1
+security attacks on healthcare systems,1
+cybersecurity in healthcare,1
+migration patterns,1
+service oriented architecture,1
+quality assurance,1
+laboratory integration,1
+laboratory medicine,1
+smart cities sustainable cities,1
+energy negotiation,1
+cognitive platform,1
+cognitive services,1
+legacy,1
+microservices architecture (msa),1
+greenfield development,1
+brownfield development,1
+identifying,1
+review,1
+certification scheme,1
+threat modeling,1
+digital resilience,1
+vulnerability assessment,1
+safety system,1
+critical infrastructure,1
+risk management,1
+cyber physical systems,1
+railway,1
+iomt,1
+internet of medical things,1
+patient monitoring,1
+e-healthcare,1
+electronic health record security,1
+data privacy in healthcare,1
+transformational change,1
+building integration,1
+legacy equipment,1
+smart buildings,1
+food waste,1
+food spoilage,1
+iso/iec 25010,1
+schema evolution,1
+domain specific languages,1
+universal droop control,1
+cybersecurity automation,1
+ai agent,1
+security operation center,1
+physics-informed neural networks,1
+industrial cooling systems,1
+ai-driven diagnostics,1
+operational efficiency,1
+scalability,1
+smart contracts,1
+supply chain management,1
+secure communication,1
+data security,1
+military operations,1
+blockchain technology,1
+ph,1
+agile transformation,1
+citizen centric,1
+interviews,1
+digital acceptance,1
+uae public sector,1
+resistance to change,1
+it competence,1
+intrusion detection and prevention,1
+dos,1
+mqtt,1
+asset administration shell,1
+docker containers,1
+latency analysis,1
+virtualized systems,1
+hybrid architectures,1
+legacy system integration,1
+industrial edge computing,1
+semantics,1
+reactive power,1
+machine-to-machine communications,1
+fourth industrial revolution,1
+digital twin,1
+chemical process industry,1
+transfer learning,1
+threat modelling,1
+thompson sampling,1
+software-defined networking,1
+modbus,1
+state of goias,1
+model transformation,1
+application logic,1
+services-oriented architecture,1
+semi-automatic cobol migration,1
+black-box modernization,1
+white-box modernization,1
+system modernization,1
+system replacement,1
+cost estimation,1
+modular architectures,1
+source-to-source compiler,1
+transpiler,1
+energy,1
+big data platform,1
+advanced analytics,1
+systematic mapping,1
+monolith-to-microservice migration,1
+monolith application decomposition,1
+theory-context-characteristics-methodology (tccm),1
+toolpath optimization,1
+cad-cam integration,1
+polygon,1
+patient-centric healthcare,1
+zero-knowledge proofs (zkps),1
+decentralized autonomous organization (dao),1
+electronic health records (ehr),1
+multi-agent systems,1
+prosumers,1
+electric vehicles,1
+physical security,1
+technical assistance,1
+ambient assisted working,1
+virtual assistants,1
+studies report,1
+rice seeding,1
+weed monitoring,1
+real-time,1
+plant classification,1
+crop management,1
+precision agriculture,1
+cross compiler,1
+transcompiler,1
+project management,1
+sustainable urban development,1
+smart supply chain management (scm),1
+energy optimization,1
+urban logistics,1
+healthcare information infrastructure,1
+cyber vulnerabilities,1
+cyber threats,1
+healthcare ecosystem,1
+microgrids,1
+energy transactions,1
+secure data transmission,1
+real-time applications,1
+object-based encryption,1
+rsa encryption,1
+aes encryption,1
+user's reviews,1
+challenges,1
+cloud enterprise resource planning,1
+projects,1
+code,1
+embedded controls,1
+programming language,1
+maintenance,1
+source coding,1
+syntactics,1
+feature extraction,1
+programming,1
+computer languages,1
+codes,1
+resource optimization,1
+ai-driven risk management,1
+distributed computing,1
+healthcare data management,1
+biomedical analytics,1
+tax fraud,1
+evaluation,1
+tax evasion,1
+output format,1
+virtual patients,1
+history-taking,1
+problem-based learning,1
+grid architecture,1
+isr,1
+system of systems architectures,1
+monolith,1
+oracle fusion cloud erp,1
+insights,1
+threat detection,1
+security operations center (soc),1
+security information and event management (siem),1
+security automation,1
+cognitive computing,1
+petroleum,1
+taxonomy,1
+threat assessment,1
+real-time systems,1
+model-driven software modernization,1
+democratization of power systems,1
+health information systems,1
+one health,1
+leishmaniasis,1
+resource usage analysis,1
+predictive models,1
+management and orchestration,1
+synchronized and democratized smart grid (syndem),1
+quality of service,1
+ecosystems,1
+optimization,1
+training,1
+blockchains,1
+legacy-to-cloud migration,1
+secure migration,1
+intelligent manufacturing,1
+factories-of-the-future,1
+cloud architectures,1
+servitization,1
+softwarization,1
+zero trust security,1
+threat intelligence,1
+industries,1
+oils,1
+data-driven security and machine learning,1
+attack prediction,1
+cyber-attack,1
+teaching sle,1
+data breach,1
+cyber kill chain,1
+apt,1
+advanced persistent threat,1
+taiwan industry,1
+predictive control,1
+industrial optimization,1
+healthcare supply chain,1
+supply chain resilience,1
+survey,1
+chatgpt4.1,1
+research data governance,1
+data warehousing,1
+collaborative work,1
+automated programming,1
+computer vision,1
+type migration,1
+rust,1
+strategic framework,1
+qualitative approach,1
+oil and gas industry,1
+companies,1
+language engineering,1
+sustainable development,1
+gas industry,1
+petroleum industry,1
+predictive maintenance,1
+mobile computing,1
+software maintenance and evolution,1
+systems security,1
+fingerprinting,1
+neural network,1
+satellite security,1
+radio security,1
+smt,1
+source code translation,1
+python,1
+programming languages translation,1
+object oriented,1
+nmt,1
+deepseek r1,1
+c++,1
+data analytics and machine learning,1
+data structures,1
+sts,1
+big tech,1
+feminism,1
+ai ethics,1
+sliding work sharing,1
+mobile number portability,1
+data processing,1
+manufacturing,1
+human-centric collaboration,1
+human-ai teaming,1
+construction,1
+intelligent transportation systems,1
+human-machine intelligence,1
+artificial intelligence generated content,1
+human resource management,1
+model exchange,1
+deep reinforcement learning,1
+digital twins,1
+web of things,1
+assisted living systems,1
+assisted living,1
+temperature,1
+heuristic algorithms,1
+wireless sensor networks,1
+wearable computers,1
+batteries,1
+robot sensing systems,1
+wearable sensors,1
+sensors,1
+building management systems,1
+connecting intelligence,1
+6g,1
+goal-oriented communications,1
+6g-and-beyond networks,1
+semantic-aware iot,1
+iot edge computing,1
+hybrid digital-semantic communication,1
+deep learning for wireless communication,1
+semantic-aware speech communication,1
+semantic communication,1
+training as a service,1
+cloud engineering,1
+artificial neural network modeling,1
+organizational performance,1
+time management strategies,1
+technology utilization,1
+owl,1
+"interoperability, web ontology language",1
+hl7 fhir,1
+health level seven international fast healthcare interoperability resources,1
+ehr,1
+electronic health record,1
+interference mitigation,1
+ofdm,1
+nonlinear device,1
+genie aided estimation,1
+road statistics,1
+distributed collaboration,1
+flood relief operations,1
+autonomous drones,1
+edge artificial intelligence,1
+edge inference,1
+data interoperability,1
+standard practices,1
+health data integration,1
+health information system,1
+medicaid management information system,1
+data quality improvement,1
+qualitative research,1
+healthcare administration,1
+plant cell,1
+data quality,1
+nlp,1
+ml,1
+rdf,1
+resource description framework,1
+terminology,1
+semantic,1
+legacy programming languages,1
+software modernisation,1
+external resource testing,1
+automatic validation,1
+optimizing ir implementation,1
+functionality hotspots,1
+program analysis,1
+mainframe application understanding,1
+software application migration,1
+step by step,1
+static analysis,1
+unit test generation,1
+legacy modernization,1
+methodology,1
+retrofit,1
+marble,1
+system of systems,1
+distributed system,1
+cloud manufacturing,1
+resilient manufacturing,1
+model-driven reverse engineering (mdre),1
+llms,1
+program translation,1
+industrial use case,1
+bpmn,1
+control flow graph,1
+legacy modernisation,1
+fuzzy parsing,1
+semi-parsing,1
+4gl,1
+pacbase,1
+code differencing,1
+numerical simulation,1
+graph neural networks,1
+surrogate model,1
+opensource,1
+prevention,1
+intrusion,1
+cyber threat,1
+network intrusion,1
+nosql,1
+polyglot persistence,1
+api,1
+application programming interface,1
+micro-service,1
+stream visualization,1
+stream processing,1
+ubiquitous computing,1
+software maintainability,1
+dredze dataset,1
+classification,1
+deep learning (dl),1
+(cnn),1
+secure tropos,1
+spam data,1
+sustainable society,1
+downscaling,1
+land surface temperature,1
+trends,1
+meteorological variables,1
+terrain,1
+vegetation,1
+self-organized maps,1
+wind turbine design,1
+hypocotyl,1
+robust droop control,1
+self-synchronization,1
+synchronverter,1
+virtual synchronous machines (vsm),1
+the third industrial revolution,1
+lateral power,1
+distributed energy resources (der),1
+renewable energy,1
+grid modernization,1
+bunch,1
+goal-oriented security requirements,1
+software as a service,1
+cmmi,1
+information system,1
+business process modelling,1
+brazil,1
+coleoptile,1
+assisted migration,1
+verification paths,1
+dynamic comparison,1
+source code animation,1
+object-oriented migration,1
+code conversion,1
+enterprise computing,1
+java ee,1
+web technologies,1
+distributed ledger technology,1
+numerical weather prediction,1
+ibm i mainframe,1
+rpg quality model,1
+citizen-centric,1

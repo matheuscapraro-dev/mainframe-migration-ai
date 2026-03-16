@@ -1,0 +1,175 @@
+DESCRIÇÃO DAS IMAGENS EXPORTADAS
+==================================================
+Data de exportação: 15/03/2026 23:10
+Total de imagens: 56
+Total de registros no dataset: 220
+
+==================================================
+
+Arquivo: 00_visao_geral/01_tabela_visao_geral.png
+Descrição: Tabela resumo com as principais métricas do dataset: total de artigos, período, autores, periódicos, citações.
+
+Arquivo: 01_producao/01_publicacoes_citacoes_ano.png
+Descrição: Gráfico de barras com publicações por ano e linha de citações. Mostra a evolução temporal da produção científica.
+
+Arquivo: 01_producao/02_publicacoes_acumuladas.png
+Descrição: Gráfico de linha com o acumulado de publicações ao longo dos anos.
+
+Arquivo: 01_producao/03_crescimento_anual.png
+Descrição: Gráfico de barras com a taxa de crescimento percentual anual das publicações.
+
+Arquivo: 01_producao/04_tabela_dados_anuais.png
+Descrição: Tabela com dados anuais: publicações, citações, acumulados e taxa de crescimento.
+
+Arquivo: 01_producao/05_tipos_documento.png
+Descrição: Gráfico de rosca com a distribuição dos tipos de documento (Article, Review, etc.).
+
+Arquivo: 01_producao/06_idiomas.png
+Descrição: Gráfico de barras horizontais com os 15 idiomas mais frequentes nas publicações.
+
+Arquivo: 02_autores/01_top_autores_publicacoes.png
+Descrição: Gráfico de barras horizontais com os 20 autores mais produtivos por número de publicações.
+
+Arquivo: 02_autores/02_top_autores_citacoes.png
+Descrição: Gráfico de barras horizontais com os 20 autores com mais citações totais.
+
+Arquivo: 02_autores/03_top_autores_h_index.png
+Descrição: Gráfico de barras horizontais com os 20 autores com maior índice h.
+
+Arquivo: 02_autores/04_top_autores_media_citacoes.png
+Descrição: Gráfico de barras horizontais com os 20 autores com maior média de citações por artigo (mínimo 3 publicações).
+
+Arquivo: 02_autores/05_scatter_publicacoes_citacoes.png
+Descrição: Gráfico de dispersão mostrando a relação entre publicações e citações dos 100 autores mais produtivos. O tamanho e cor representam o índice h.
+
+Arquivo: 02_autores/06_tabela_metricas_autores.png
+Descrição: Tabela com métricas detalhadas por autor: publicações, citações totais, média de citações, índice h, primeiro e último ano de publicação.
+
+Arquivo: 02_autores/07_lotka_log_log.png
+Descrição: Gráfico log-log da Lei de Lotka. Limiar M=1.5, 45 autores-núcleo de 843 total.
+
+Arquivo: 02_autores/08_tabela_autores_nucleo.png
+Descrição: Tabela com autores-núcleo identificados pela Lei de Lotka (publicações >= limiar M).
+
+Arquivo: 03_periodicos/01_top_periodicos.png
+Descrição: Gráfico de barras horizontais com os 20 periódicos com mais publicações.
+
+Arquivo: 03_periodicos/02_top_periodicos_citacoes.png
+Descrição: Gráfico de barras horizontais com os 20 periódicos com mais citações totais.
+
+Arquivo: 03_periodicos/03_bradford_zonas.png
+Descrição: Gráfico de rosca com a distribuição dos periódicos nas 3 zonas de Bradford (Núcleo, Semi-produtivo, Periférico).
+
+Arquivo: 03_periodicos/04_tabela_zonas_bradford.png
+Descrição: Tabela resumo das zonas de Bradford: quantidade de periódicos e artigos em cada zona.
+
+Arquivo: 03_periodicos/05_bradford_curva.png
+Descrição: Curva cumulativa de Bradford mostrando a concentração de artigos por periódico. Linhas tracejadas em 33% e 66% delimitam as zonas.
+
+Arquivo: 03_periodicos/06_heatmap_periodicos_ano.png
+Descrição: Heatmap mostrando o número de publicações por ano para os 8 periódicos mais produtivos.
+
+Arquivo: 04_palavras_chave/01_top_palavras_chave_autor.png
+Descrição: Gráfico de barras horizontais com as 20 palavras-chave do autor (DE) mais frequentes.
+
+Arquivo: 04_palavras_chave/02_nuvem_palavras_autor.png
+Descrição: Nuvem de palavras das palavras-chave do autor. Termos maiores têm maior frequência.
+
+Arquivo: 04_palavras_chave/03_top_keywords_plus.png
+Descrição: Gráfico de barras horizontais com as 20 Keywords Plus (ID) mais frequentes.
+
+Arquivo: 04_palavras_chave/04_nuvem_palavras_plus.png
+Descrição: Nuvem de palavras das Keywords Plus (termos indexados automaticamente pela WoS).
+
+Arquivo: 04_palavras_chave/05_heatmap_palavras_ano.png
+Descrição: Heatmap com a frequência das 15 palavras-chave mais comuns por ano de publicação.
+
+Arquivo: 04_palavras_chave/06_rede_coocorrencia.png
+Descrição: Rede de co-ocorrência de palavras-chave. Nós representam termos, arestas indicam co-ocorrência em artigos. Cores representam clusters/comunidades.
+
+Arquivo: 05_geografico/01_top_paises.png
+Descrição: Gráfico de barras horizontais com os 20 países com mais publicações.
+
+Arquivo: 05_geografico/02_top_paises_citacoes.png
+Descrição: Gráfico de barras horizontais com os 20 países com mais citações totais.
+
+Arquivo: 05_geografico/03_mapa_publicacoes.png
+Descrição: Mapa mundi (choropleth) com a distribuição geográfica das publicações por país. Cores mais escuras indicam maior produção.
+
+Arquivo: 05_geografico/04_evolucao_top5_paises.png
+Descrição: Gráfico de linhas com a evolução temporal das publicações dos 5 países mais produtivos.
+
+Arquivo: 05_geografico/05_rede_colaboracao_paises.png
+Descrição: Rede de colaboração internacional entre países. Arestas indicam co-autoria entre pesquisadores de países diferentes.
+
+Arquivo: 05_geografico/06_tabela_paises.png
+Descrição: Tabela com todos os países e o número de publicações.
+
+Arquivo: 06_instituicoes/01_top_instituicoes.png
+Descrição: Gráfico de barras horizontais com as 20 instituições com mais publicações.
+
+Arquivo: 06_instituicoes/02_rede_colaboracao_institucional.png
+Descrição: Rede de colaboração institucional. Nós representam instituições, arestas indicam co-autoria entre pesquisadores de instituições diferentes.
+
+Arquivo: 07_citacoes/01_distribuicao_citacoes.png
+Descrição: Histograma com a distribuição de citações. A maioria dos artigos recebe poucas citações (distribuição de lei de potência).
+
+Arquivo: 07_citacoes/02_boxplot_citacoes.png
+Descrição: Box plot mostrando a mediana, quartis e outliers da distribuição de citações.
+
+Arquivo: 07_citacoes/03_citacoes_log_log.png
+Descrição: Gráfico log-log da distribuição de citações. Padrão linear em escala log indica lei de potência.
+
+Arquivo: 07_citacoes/04_tabela_top_artigos_citados.png
+Descrição: Tabela com os 20 artigos mais citados do dataset, incluindo título, autores, periódico, ano e citações.
+
+Arquivo: 07_citacoes/05_boxplot_citacoes_tipo.png
+Descrição: Box plot comparando a distribuição de citações entre diferentes tipos de documento (Article, Review, etc.).
+
+Arquivo: 07_citacoes/06_top_referencias.png
+Descrição: Gráfico de barras horizontais com as 15 referências mais frequentemente citadas no dataset.
+
+Arquivo: 07_citacoes/07_anos_referencias.png
+Descrição: Histograma com a distribuição dos anos das referências citadas. Permite avaliar a idade média da literatura citada.
+
+Arquivo: 08_financiamento/01_top_agencias.png
+Descrição: Gráfico de barras horizontais com as 20 agências financiadoras mais frequentes.
+
+Arquivo: 08_financiamento/02_boxplot_financiamento.png
+Descrição: Box plot comparando citações de artigos financiados vs não financiados. Permite avaliar o impacto do financiamento.
+
+Arquivo: 09_acesso_aberto/01_distribuicao_oa.png
+Descrição: Gráfico de rosca com a distribuição dos tipos de acesso aberto (Gold, Green, Bronze, etc.).
+
+Arquivo: 09_acesso_aberto/02_barras_oa.png
+Descrição: Gráfico de barras com a quantidade de artigos por tipo de acesso aberto.
+
+Arquivo: 09_acesso_aberto/03_boxplot_citacoes_oa.png
+Descrição: Box plot comparando distribuição de citações entre diferentes tipos de acesso aberto.
+
+Arquivo: 10_redes/01_rede_coautoria.png
+Descrição: Rede de co-autoria dos 50 autores mais produtivos. Nós representam autores, arestas indicam co-autoria. Cores representam comunidades detectadas pelo algoritmo de Louvain.
+
+Arquivo: 10_redes/02_centralidade_grau.png
+Descrição: Gráfico de barras horizontais com os 15 autores com maior centralidade de grau na rede de co-autoria.
+
+Arquivo: 10_redes/03_centralidade_intermediacao.png
+Descrição: Gráfico de barras horizontais com os 15 autores com maior centralidade de intermediação (betweenness) na rede.
+
+Arquivo: 10_redes/04_scatter_publicacoes_centralidade.png
+Descrição: Gráfico de dispersão relacionando publicações com centralidade de grau. Tamanho indica grau (conexões). Cores indicam comunidades.
+
+Arquivo: 10_redes/05_distribuicao_comunidades.png
+Descrição: Gráfico de pizza com a distribuição de autores por comunidade detectada na rede de co-autoria.
+
+Arquivo: 10_redes/06_tabela_nos_rede.png
+Descrição: Tabela com métricas de cada autor na rede: publicações, comunidade, grau, centralidade de grau e intermediação.
+
+Arquivo: 11_categorias/01_top_categorias_wos.png
+Descrição: Gráfico de barras horizontais com as 20 categorias WoS mais frequentes.
+
+Arquivo: 11_categorias/02_treemap_categorias.png
+Descrição: Treemap (mapa de árvore) das 30 categorias mais frequentes. A área de cada bloco é proporcional ao número de artigos.
+
+Arquivo: 11_categorias/03_areas_pesquisa.png
+Descrição: Gráfico de barras horizontais com as 20 áreas de pesquisa (Research Areas SC) mais frequentes.
