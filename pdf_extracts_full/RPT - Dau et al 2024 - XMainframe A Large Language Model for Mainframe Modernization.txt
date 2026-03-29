@@ -1,0 +1,969 @@
+Pages: 16
+
+=== PAGE 1 ===
+Technical Report
+XMainframe: A LARGE LANGUAGE MODEL FOR
+MAINFRAME MODERNIZATION
+Anh T. V. Dau, Hieu Trung Dao, Anh Tuan Nguyen, Hieu Trung Tran
+Phong X. Nguyen, Nghi D. Q. Bui∗
+FPT Software AI Center, Vietnam
+https://github.com/FSoft-AI4Code/XMainframe
+ABSTRACT
+Mainframe operating systems, despite their inception in the 1940s, continue to sup-
+port critical sectors like finance and government. However, these systems are often
+viewed as outdated, requiring extensive maintenance and modernization. Address-
+ing this challenge necessitates innovative tools that can understand and interact
+with legacy codebases. To this end, we introduce XMainframe, a state-of-the-art
+large language model (LLM) specifically designed with knowledge of mainframe
+legacy systems and COBOL codebases. Our solution involves the creation of an
+extensive data collection pipeline to produce high-quality training datasets, en-
+hancing XMainframe ’s performance in this specialized domain. Additionally, we
+present MainframeBench, a comprehensive benchmark for assessing mainframe
+knowledge, including multiple-choice questions, question answering, and COBOL
+code summarization. Our empirical evaluations demonstrate that XMainframe con-
+sistently outperforms existing state-of-the-art LLMs across these tasks. Specifically,
+XMainframe achieves 30% higher accuracy than DeepSeek-Coder on multiple-
+choice questions, doubles the BLEU score of Mixtral-Instruct 8x7B on question
+answering, and scores six times higher than GPT-3.5 on COBOL summarization.
+Our work highlights the potential of XMainframe to drive significant advancements
+in managing and modernizing legacy systems, thereby enhancing productivity and
+saving time for software developers.
+1
+INTRODUCTION
+Large Language Models for code (CodeLLMs) excel in processing and understanding source code
+across various programming languages such as Python, C++, Java, C#, Rust, Go, etc., as well as
+descriptive texts Qin et al. (2023); Touvron et al. (2023); Roziere et al. (2023); Jiang et al. (2024);
+Team (2024); Manh et al. (2023); Zheng et al. (2024); Li et al. (2023); Wang et al. (2023b); Feng
+et al. (2020); Wang et al. (2021); Bui et al. (2023). Their ability to recognize patterns, syntax, and
+semantics makes them highly effective at tasks such as code completion, bug detection, and generating
+human-readable explanations. These models can bridge the gap between code and documentation by
+comprehending and generating natural language descriptions
+Mainframe Modernization: Mainframe software systems are crucial to the daily operations of many
+of the world’s largest corporations, including numerous Fortune 1000 companies. These systems are
+used extensively in domains such as banking, finance, and government, where they manage large-
+scale user bases and applications. Despite their origins in the 1950s, COBOL (Common Business
+Oriented Language) remains widely used in mainframe applications. It is estimated that over 220
+billion lines of COBOL code are currently in use, with 1.5 billion lines written annually Taulli (2020).
+Additionally, COBOL systems manage USD 3 trillion in commerce daily Cassel (2017). However,
+the retirement of many COBOL developers and mainframe experts poses a significant challenge for
+maintaining and modernizing these systems. In 2014, American Banker reported that banks face
+difficulties in attracting young tech talent and there is a shortage of professionals with mainframe and
+COBOL skills Crosman (2014). This highlights the urgent need for innovative solutions to bridge the
+∗Corresponding author: Nghi D. Q. Bui (nghibdq@fpt.com)
+1
+arXiv:2408.04660v3  [cs.CL]  26 Aug 2024
+
+=== PAGE 2 ===
+Technical Report
+gap between legacy COBOL systems and modern technologies, denoted as mainframe modernization.
+There is recent interest in adapting mainstream CodeLLMs to modernize legacy systems written in
+aging languages like COBOL into modern languages such as C++ and Java to address the shortage
+and retirement of COBOL developers and mainframe experts.
+Challenges: Integrating mainstream CodeLLMs into current mainframe systems for modernization
+presents significant challenges:
+• Limited training on mainframe languages: Existing CodeLLMs, despite being trained on a vast
+array of languages (both natural languages and programming languages), are not properly trained
+on languages that run on mainframes, such as COBOL. The amount of COBOL code available on
+the Internet is much smaller compared to other languages, resulting in low-quality understanding
+and reasoning of COBOL code by these models Puri et al. (2021).
+• Lack of proper benchmarks: There is a lack of proper benchmarks to evaluate the quality of
+the results provided by the LLMs due to the absence of comprehensive documentation and clear
+business goals for such systems. This makes it difficult to measure the effectiveness and reliability
+of CodeLLMs when applied to mainframe modernization tasks.
+• Complexity beyond code generation: Existing CodeLLMs are trained mostly for code generation,
+which is also the most popular use case when adapting CodeLLMs into software engineering tasks.
+However, the nature of mainframe modernization does not prioritize COBOL code generation, as
+organizations want to modernize or migrate their systems to other languages. As such, CodeLLMs
+are required to pursue knowledge beyond code generation to effectively modernize such systems.
+These challenges underscore the need for specialized approaches when applying CodeLLMs to
+mainframe modernization. To better understand the potential of CodeLLMs in addressing these
+challenges, it is crucial to examine the critical tasks in mainframe software systems from a business-
+oriented perspective:
+• Mainframe System Understanding: Managing the complexity of mainframe systems requires a
+deep understanding of their operations. System managers must comprehend the reasons, functions,
+and methods behind these operations. This task is challenging due to the vast size of the systems,
+lack of design documents, limited human expertise, and the low expressiveness of legacy code.
+CodeLLMs can assist by providing automated question-answering systems that analyze these
+systems and provide accurate answers to managers’ inquiries. These systems can synthesize
+information from vast amounts of code and documentation, making it easier for managers to gain
+insights into system operations.
+• Legacy Code Interpretation: Developers today face significant challenges when working with
+code written in outdated and legacy languages. These legacy systems often lack comprehensive
+documentation, making it difficult to understand the original intent and functionality of the code.
+Additionally, the original developers may no longer be available, creating a substantial knowledge
+gap. To address this, AI systems that assist developers in interpreting legacy codebases must be
+capable of understanding code at a repository-level scale Phan et al. (2024); Zhang et al. (2023a); Liu
+et al. (2024). Such tools can provide accurate summaries and descriptions of legacy code, enabling
+developers to work with these systems more effectively. By generating detailed explanations
+and summaries, CodeLLMs help bridge the knowledge gap, facilitating the interpretation and
+maintenance of complex legacy code.
+• System Maintenance: Given the business-critical nature of mainframe systems, maintenance and
+upgrades are frequent and crucial. Developers need to integrate new features into existing systems,
+but limited knowledge of the existing system’s architecture, codebase, and interfaces can lead
+to errors, inefficiencies, and longer development times. CodeLLMs can analyze the system and
+suggest code modifications, providing developers with deeper insights into the system’s structure.
+This ensures consistency, reduces the likelihood of introducing bugs, and accelerates development
+processes. CodeLLMs can also predict potential issues and offer solutions, enhancing the overall
+maintenance process.
+• Accurate Assessment of Migrated Modules: Ensuring the correctness and functionality of
+modules that have been migrated from COBOL to modern programming languages is crucial.
+While manual efforts can facilitate this translation, verifying that the migrated code faithfully
+replicates the behavior of the original COBOL modules is essential. The absence of rigorous
+2
+
+=== PAGE 3 ===
+Technical Report
+assessment mechanisms may lead to errors and system failures. Given the mission-critical nature
+of mainframe applications in sectors like banking, finance, and government, automated validation
+and verification tools powered by LLMs are necessary. These tools can compare the original
+and migrated code, identify discrepancies, and ensure that the new modules meet the required
+specifications and business logic. Effective assessment minimizes the risk of introducing bugs and
+ensures a smooth transition, preserving the integrity of the system’s operations.
+Contributions: As we believe that the current mainstream CodeLLMs do not possess sufficient
+knowledge to address the challenges of mainframe modernization, we propose XMainframe, a
+foundation language model for code that is specialized with knowledge in mainframe systems.
+This model can serve as the foundational knowledge base, offering specific capabilities related to
+mainframe modernization tasks, such as understanding and summarizing COBOL code better than
+other models. It also has the capability to reason and answer questions related to mainframe systems
+more effectively due to the rigorous training process using our specific pipeline to collect data related
+to mainframes and COBOL. In addition, we introduce MainframeBench, a benchmark to evaluate
+mainframe knowledge for LLMs that includes three subtasks: Multiple Choice Questions (MCQ),
+Question Answering, and COBOL code summarization. In our evaluation pipeline, XMainframe
+significantly outperforms other state-of-the-art CodeLLMs such as DeepSeek-Coder Guo et al. (2024)
+and Mixtral-Instruct 8x7B Jiang et al. (2023) on MainframeBench. In summary, our work makes the
+following contributions:
+1. We introduce XMainframe, a state-of-the-art LLMs for mainframe operating systems and COBOL
+legacy code.
+2. XMainframe is built on top of DeepSeek-Coder and is available in two versions:
+• XMainframe-base: the foundation model specifically designed for mainframe systems and
+COBOL codebases.
+• XMainframe-instruct: the instruction-tuned model for understanding mainframe instructions
+and COBOL programs.
+3. We propose a data collection pipeline within XMainframe to produce high-quality datasets. This
+pipeline enhances XMainframe ’s capabilities to leverage knowledge for understanding this
+particular domain.
+4. We provide MainframeBench, a standard benchmark for mainframe knowledge, which includes
+three subtasks: Multiple Choice Questions, Question Answering, and COBOL code summariza-
+tion.
+5. In our benchmark evaluation, XMainframe outperforms state-of-the-art publicly available LLMs
+on all three tasks. Specifically, our instruction-tuned XMainframe surpasses DeepSeek-Coder-
+instruct with a 30% increase in accuracy on the multiple-choice question set. For question
+answering, XMainframe achieves a BLEU score of 22.02, which is double that of Mixtral-Instruct
+8x7B and five times better than DeepSeek-Coder-instruct 33B. Additionally, the BLEU score of
+our LLM on the COBOL summarization task is six-fold that of GPT 3.5 and other open code
+LLMs.
+2
+RELATED WORK
+2.1
+CODE LARGE LANGUAGE MODELS
+Numerous Code-LLMs have been trained on massive datasets, leading to significant advancements
+across various coding tasks, including code generation Roziere et al. (2023); Touvron et al. (2023);
+Li et al. (2023); Jiang et al. (2024); Feng et al. (2020), code summarization Ahmed & Devanbu
+(2022); Lu et al. (2021); Gao et al. (2023); Su & McMillan (2024); To et al. (2023); Bui & Jiang
+(2018); Nguyen et al. (2022), and program repair Xia & Zhang (2022); Wei et al. (2023); Xia et al.
+(2023); Bui et al. (2022). These models have also demonstrated unexpected capabilities, such as
+adapting to different domains through discrete prompting, without requiring parameter modifications.
+Human-crafted or LLM-generated prompts, which include instructions and relevant context, are used
+to refine the generation process Luo et al. (2023); Wang et al. (2023a). Related to instruction tuning
+is chain-of-thought prompting, where models are encouraged to explain their reasoning when faced
+3
+
+=== PAGE 4 ===
+Technical Report
+with complex problems, increasing the likelihood of correct answers Wei et al. (2022). Recently,
+several studies have explored multi-agent collaborations, where each agent specializes in a unique
+task—such as code generation or task planning—to enhance the effectiveness of LLM-based code
+generation Chen et al. (2023); Qian et al. (2023); Huang et al. (2023).
+2.2
+LLMS FOR DOMAIN-SPECIFIC TASKS
+While general LLMs are trained to cover a wide range of topics, they are often outperformed by
+smaller models trained exclusively on domain-specific data in tasks within those domains Wu et al.
+(2023); Pal et al. (2024); Arefeen et al. (2024). This has led to the development of specialized LLMs
+in various areas, such as finance Wu et al. (2023); Yang et al. (2023), law Cui et al. (2023), health
+Yang et al. (2022); Peng et al. (2023), and IT operations Guo et al. (2023). The success of these
+models underscores the benefits and necessity of tailoring AI models to specific fields.
+In the context of mainframe systems, which are critical yet underrepresented in AI research, there
+are very few AI models designed to support tasks in this domain. Granite Mishra et al. (2024)
+from IBM is the first model developed for this purpose. However, Granite has limitations: it only
+supports IBM’s Z-system and focuses primarily on documents rather than source code, resulting
+in suboptimal performance on coding tasks for legacy systems, such as code completion or code
+summarization of COBOL codebases. Another model, Mainframer from BloopAI Gordon-Hall
+(2024), is one of the few models designed to support coding tasks for legacy COBOL systems,
+achieving good performance in COBOL code completion. However, it is trained solely on a dataset
+specific to code completion, rendering it nearly ineffective for other tasks like question answering or
+code summarization. In contrast, our goal is to build a universal model that excels across various
+tasks in this domain, delivering high performance consistently.
+2.3
+BENCHMARK FOR COBOL AND MAINFRAME SYSTEMS
+Code-related datasets have been developed to facilitate empirical research across various programming
+languages and address challenges in multiple areas of software engineering Odena et al. (2021);
+Iyer et al. (2018); Chen et al. (2021); Nguyen et al. (2023). However, low-resource languages like
+COBOL have received limited attention from the scientific and academic communities, creating a
+significant barrier to training LLMs for COBOL on a large scale. OpenCBS Lee et al. (2022) is
+one of the pioneering efforts in this space, leveraging public forums to create a COBOL dataset for
+defect detection. Another dataset, X-COBOL Ali et al. (2023), consists of 84 COBOL repositories
+collected from GitHub. Despite undergoing a data extraction pipeline, this dataset falls short in quality
+because the authors relied on GitHub stars for filtering repositories, which is not a reliable metric
+for determining repository quality Borges & Valente (2018). More recently, BloopAI announced
+COBOLEval Gordon-Hall (2024), a benchmark designed to evaluate legacy code completion tasks. It
+consists of 146 coding problems converted into COBOL from the HumanEval benchmark Chen et al.
+(2021), originally a Python dataset. However, this approach is unrealistic, as COBOL is primarily
+used in business and finance systems, not for solving general programming challenges. To the best of
+our knowledge, there is no dataset that comprehensively covers diverse tasks related to the COBOL
+language and legacy systems.
+3
+DATA CONSTRUCTION
+Data quality plays a vital role in training large language models, which directly affects their per-
+formance Shi et al. (2022); Dau et al. (2024). Although training datasets for language and code
+are popular and high-quality Laurençon et al. (2022); Nguyen et al. (2023), finding a dataset to
+support various tasks within mainframe system understanding and legacy coding is challenging. To
+support fine-tuning XMainframe, we build from scratch our own dataset specific to this domain. In
+the following sections, we introduce our Mainframe-Training Dataset 3.1 and Mainframe-Instruct
+Dataset. 3.2, which are used for training and instruction tuning, respectively.
+4
+
+=== PAGE 5 ===
+Technical Report
+Figure 1: Data Augmentation Pipeline.
+Question: z/OS is an operating system developed by:?
+  A: IBM
+  B: Microsoft
+  C: Apple
+  D: Google
+Answer: A: IBM
+Question: Which of these is an example of a common
+error message in mainframe applications? 
+  A: HTTP 404 Not Found
+  B: SQL0104N
+  C: 2021-07-06T15:30:00Z
+  D: 0x00010001
+Answer: B: SQL0104N
+Figure 2: Examples for Multiple Choice Question task.
+3.1
+DATASET FOR PRETRAINING
+This section details the data extraction process for training XMainframe. We utilized two different
+sources: using the GitHub API to collect COBOL projects hosted on GitHub and gathering online
+document data relevant to mainframes.
+We initially retrieved all GitHub repositories containing COBOL and Mainframe system code,
+amassing approximately 4GB of data. To ensure high-quality training samples, we removed overly
+short repositories and files, eliminated alphanumeric character fractions, binary data, JSON, XML
+data, and node modules, resulting in 40,960 COBOL files. We further refined our dataset using
+MinHash and Locality Sensitive Hashing (LSH) to detect and remove near-duplicates [citation].
+This process involved document shingling and fingerprinting, using locality-sensitive hashing to
+group similar documents, detecting actual duplicates, and removing them. The final COBOL dataset
+consists of 33,561 files, encompassing 228 million tokens in 8 million Lines of Code (LoCs). For
+Mainframe documents, we extracted data from public books and websites related to Mainframe and
+COBOL, ensuring minimal noise and maximum data cleanliness. We extracted main content from
+HTML pages and eliminated unnecessary parts using specific tags, IDs, and keywords, resulting in
+14,274 documents containing approximately 8 million tokens.
+In total, the training dataset consists of 236 million tokens from documents about the mainframe
+technology and COBOL constructs. This data collection phase is not only foundational in pretraining
+LLMs for COBOL and mainframe systems but also a robust groundwork for the model’s subsequent
+instruction fine-tuning, promising significant improvement in its predictive and generative capabilities
+within this specialized domain.
+3.2
+DATASET FOR MODEL INSTRUCT
+In order to maintain a high-quality synthetic dataset, we employ a pipeline to construct the Instruction
+dataset, which consists of five distinct phases and is shown in Figure 1.
+5
+
+=== PAGE 6 ===
+Technical Report
+Train
+Validation
+Test
+Multiple Choice Questions
+13.894
+1.544
+1.931
+Question Answering
+18.692
+2.078
+2.598
+COBOL Summarization
+9.081
+1.010
+2.523
+Table 1: Statistics of the Instruction Dataset. The test set is the MainframeBench benchmark, which
+is used consistently throughout our evaluation pipeline.
+Question: What is the purpose of the DATA DIVISION?
+Answer: The DATA DIVISION declares the data items
+used in the program, such as variable and tables
+Question: What is the role of mainframe computers in
+modernizing COBOL applications?
+Answer: Mainframe computers play a significant role in
+modernizing COBOL applications, particularly in the
+financial services, government, and telecommunications
+sectors. Mainframes are designed for high performance,
+security, and reliability, which are often required for
+legacy COBOL applications.
+Figure 3: Examples for Question Answering task.
+In the initial stage, 300 seed data instances about Mainframe and COBOL are gathered and annotated
+by our domain experts in the QA formats Zhang et al. (2023b). They include knowledge-based
+question answering, deployment, syntax, COBOL code summarization, and other aspects. To cover
+various practical scenarios, we design long and short versions with different styles of instruction
+prompts for each type of question, assisting with our large language model’s supervised instruction-
+tuning process. Then, we use OpenAI GPT-4-turbo to generate more than 200 sub-topics within the
+Mainframe and COBOL fields. This step is designed to ensure the generated content is firmly rooted
+in our specific domain. All of them serve as the foundation for data augmentation, enhancing the
+scale and diversity of our dataset.
+Besides using LLMs to solve tasks, recent works have treated LLMs as data generators Ye et al. (2022;
+2023); Yu et al. (2024). With only a few examples, LLMs are able to generate more high-quality data
+through in-context learning and prompting. The experiments showed that task-specific models trained
+on generated data can beat the performance of original LLMs while maintaining a low inference cost.
+Inspired by the self-instruct approach Ouyang et al. (2022), we further enrich Mainframe-Instruct
+from the seed data by harnessing the capabilities of popular LLMs, including OpenAI GPT-3.5-turbo,
+Mistral-Instruct 7B Jiang et al. (2023), Neural-Chat 7B Intel (2023), and Mixtral-Instruct 8x7B model
+Jiang et al. (2024), which are trained on numerous languages and achieved high performance on
+various NLP and software benchmarks. Below are the examples of prompts that we use to generate
+data from a sub-topic and seed data:
+Prompt to generate data from sub-topic: You have been provided with a Mainframe-related
+topic, specifically [sub-topic]. Your task is to produce a comprehensive list of question-answer
+pairs adhering to the following guidelines:
+1. All generated questions must pertain to the specified topic.
+2. The question should be detailed.
+3. The answers must accurately address the corresponding question, eliminating unnecessary
+details while retaining essential information.
+4. Format: You are allowed to provide only a list of parsable JSON format data. Each entry
+should include:
+"question" field containing the question related to the given topic;
+"answer" field containing a clear, short, and concise response to the question
+6
+
+=== PAGE 7 ===
+Technical Report
+TIME-RTN.                                        
+      *    ***<<   時間処理    >>***         
+           DISPLAY 'ENTERTIME:'.                         
+          
+           ACCEPT  WK-INPUT-IME.            
+           UNSTRING WK-INPUT-TIME DELIMITED BY ':'       
+           INTO WK-HH, WK-MM, WK-SS.                    
+      *    ***<<   時間の編集    >>***                  
+           IF  WK-HH < 10                            
+               MOVE '0' TO WK-HH-FORMATTED            
+               MOVE WK-HH TO WK-HH-FORMATTED(2:2).    
+           ELSE                                       
+               MOVE WK-HH TO WK-HH-FORMATTED.      
+           END-IF.                                   
+           IF  WK-MM < 10                         
+               MOVE '0' TO WK-MM-FORMATTED         
+               MOVE WK-MM TO WK-MM-FORMATTED(2:2). 
+           ELSE                                 
+               MOVE WK-MM TO WK-MM-FORMATTED.   
+           END-IF.                             
+           IF  WK-SS < 10                      
+               MOVE '0' TO WK-SS-FORMATTED     
+               MOVE WK-SS TO WK-SS-FORMATTED(2:2).      
+           ELSE                                      
+               MOVE WK-SS TO WK-SS-FORMATTED.      
+           END-IF.                                 
+           STRING WK-HH-FORMATTED, WK-MM-FORMATTED,     
+                      WK-SS-FORMATTED    
+           DELIMITED BY ':' INTO WK-TIME-FORMATTED.     
+TIME-RTN-X.
+COBOL Code Function
+Summarization
+The provided Cobol code is designed to accept a time
+input from the user, and then edit and format the input
+time. The code accepts the time input, unstrings it into
+hours, minutes, and seconds, and then adds leading zeros
+to each part if necessary. Finally, it concatenates the
+formatted time parts using a colon delimiter.
+Figure 4: Examples for COBOL summarization task.
+7
+
+=== PAGE 8 ===
+Technical Report
+Prompt to generate data from seed data: I need to build a high-quality COBOL dataset,
+where each sample is a COBOL paragraph-summary pair.
+Try to generate multiple examples when possible following this requirement:
+1. The generated example must include the COBOL paragraph and the corresponding
+summary.
+2. Format: You are allowed to provide only a list of parsable JSON format data. Each entry
+should include:
+"source" field contains the COBOL paragraph;
+"summary" field includes a clear, short, and concise summary of the corresponding COBOL
+code.
+Follow the below example to generate more data:
+Example:
+"source": [source]
+"summary": [summary]
+To ensure a strict standard of data quality, we combine OpenAI GPT-4-turbo with careful manual
+validation. These steps improve the overall quality of our created data while guaranteeing its integrity
+and dependability. GPT-4 is utilized as an evaluator to judge model responses, scoring the outputs
+and ranking responses in a pairwise manner. We design prompts meticulously for this task, making
+GPT-4 easier to locate and remove any instances of poor-quality data. Finally, the dataset undergoes a
+rule-based filter and manual inspection by our domain experts. All entries that do not fit our standard
+are fixed or deleted from the dataset. The prompt used for GPT-4 is presented below:
+Quality Prompt: You are given a list of question-answer pairs that are related to Mainframe
+Migration and COBOL legacy. By thinking step by step to give the final answer, please help
+me rate the following pairs according to my requirements.
+Require:
+1. Scoring perspective: whether the question is related to my topic, the answer should be
+exactly to the corresponding question.
+2. Point scale: 10-point scale, from 1-very poor to 10-excellent.
+3. Format: At the end of your response, you need to add a list of integers, corresponding the
+final score for each question-answer pair.
+Now, please follow the above requirements to annotate the following data and return your
+annotated results in a list at the end.
+Consequently, the final version of Mainframe-Instruct comprises a total of 53,351 entries and is
+divided into three tasks: Multiple Choice Questions, Question Answering, and COBOL summariza-
+tion. Figure 2, 3, and 4 are examples corresponding to three tasks. The statistic of this dataset is
+shown in Table 1. MainframeBench, our benchmark for mainframe knowledge, is the testing set in
+Mainframe-Instruct Dataset
+4
+OVERVIEW OF XMAINFRAME
+In this section, we detail the selection of the backbone mode 4.1, our training process 4.2, and the
+method to scale up the backbone model 4.3.
+4.1
+PRETRAINED MODEL
+We utilize the pre-trained weights DeepSeek-Coder Guo et al. (2024) as our base model. DeepSeek-
+Coder’s architecture is based on a decoder-only Transformer and is pre-trained on a high-quality
+project-level code corpus comprising 87 programming languages. It also incorporates Rotary Position
+Embedding (RoPE) Su et al. (2024), which extends the context window to 16K, enhancing its ability
+to handle extended context lengths.
+8
+
+=== PAGE 9 ===
+Technical Report
+Figure 5: Overview of training process.
+Input
+Output
+30 Layers
+Input
+Output
+30 Layers
+Input
+Output
+24 Layers
+6 Layers
+Input
+Output
+24 Layers
+6 Layers
+Input
+Output
+24 Layers
+24 Layers
+Input
+Output
+48 Layers
+Copy
+Merge
+Continue
+Pretraining
+Step 1: Up-Scaling
+Step 2: Continued-Pretraining
+Figure 6: Depth up-scaling process.
+4.2
+TRAINING DETAILS
+We train XMainframe through two stages: pre-training and instruction tuning, as illustrated in Figure
+5. In the first stage, XMainframe-base is initially trained on top of DeepSeek-Coder-base 7B using
+data from our Mainframe-Training Dataset combined with SlimOrca-Dedup Lian et al. (2023). This
+combination enriches the model’s mainframe knowledge while retaining its general capabilities. We
+employ standard autoregressive sequence modeling to predict the next token and utilize the efficient
+optimization of FlashAttention 2 Dao et al. (2022) for training. Subsequently, in the second stage,
+the model undergoes instruction tuning on our Mainframe-Instruct Dataset for three epochs. This
+tuning process enhances the model’s ability to comprehend and execute natural language instructions,
+resulting in XMainframe-instruct.
+4.3
+MODEL UPSCALE
+Inspired by Kim et al. (2023), we employ the depth up-scaling method to expand the base model
+without introducing additional modules or dynamic expert selection methods like Mixture of Experts
+(MoE) Shazeer et al. (2017); Komatsuzaki et al. (2022). This approach maintains high efficiency
+during both training and inference. The depthwise scaling process, illustrated in Figure 6, involves
+two steps: expanding the base model and continuing pretraining. First, the base model, consisting
+of n layers, is duplicated. We then remove the last m layers from the original model and the first
+m layers from its duplicate, creating two separate models with n −m layers each. These parts are
+combined to form a scaled model with s = 2(n −m) layers. For our purposes, we choose m = 6.
+With n = 30, m = 6, s = 48, this process is depicted in Step 1 of Figure 6. As a result, we scale up
+DeepSeek-Coder 7B, originally with 30 layers, to a 10.5B model with 48 layers.
+9
+
+=== PAGE 10 ===
+Technical Report
+Previous experiments have shown that depthwise scaled models initially perform worse than their base
+counterparts Komatsuzaki et al. (2022); Kim et al. (2023). However, the authors of Kim et al. (2023)
+found that the depthwise scaling method isolates the heterogeneity in the scaled model, enabling quick
+performance recovery. This finding aligns with our experimental results. Therefore, we continue to
+train the scaled model on our Mainframe-Training Dataset and fine-tune it on the Mainframe-Instruct
+Dataset, as shown in Figure 5, resulting in XMainframe-Instruct 10.5B.
+5
+EXPERIMENTS
+5.1
+EXPERIMENTAL SETTINGS
+We conduct a comparison with other popular LLMs on MainframeBench, comprising three subsets:
+Multiple Choice Questions, Question Answering, and COBOL summarization. Our LLMs are
+compared with a range of previous state-of-the-art LLMs, including GPT 3.5, GPT-4, Mistral 7B,
+Mixtral 8x7B, Neural-Chat, DeepSeek Coder 6.7B and 33B. We evaluate these LLMs using zero-shot
+prompting and fixing the temperature hyperparameter to approximately 0, leading to more exploitation
+of the model’s current knowledge.
+5.2
+METRICS
+Metrics for Multiple Choice Question task: Because it involves the direct model to select a single
+answer from the provided options (A, B, C, D), it is considered a classification task. We use Accuracy
+to report the performance of methods on multiple-choice questions.
+Metrics for Question Answering and COBOL Summarization task: We use various metrics in
+NLP, including MAP, F1-Score, BertScore, RougeL, Meteor, BLEU-4, as the evaluation metrics for
+these tasks. These metrics are commonly used to assess the quality and similarity of generated text
+compared to reference texts.
+5.3
+EXPERIMENT RESULTS ON MAINFRAMEBENCH.
+5.3.1
+MULTIPLE CHOICE QUESTION
+Table 2 presents the accuracy scores of various models on a multiple-choice question task.
+XMAiNframe-Instruct-10.5B stands out with an accuracy score of 77.89%, which is notably higher
+than most other models in the comparison. GPT 4 and GPT 3.5 show competitive accuracies of 73.9%
+and 74.56%, respectively. Mixtral-Instruct 8x7B, Mistral-Instruct 7B, and Neural-Chat follow with
+accuracies ranging from 66.35% to 69.29%. Although XMainframe-Instruct-7B achieves an accuracy
+of only 68.5%, it is 20% higher than the base model, DeepSeek-Coder-Instruct 7B, and 15% higher
+than DeepSeek-Coder-Instruct 33B. It suggests that XMainframe-Instruct performs exceptionally well
+on the multiple-choice question task, demonstrating its effectiveness and reliability in this specific
+domain.
+Model
+Accuracy (%)
+GPT-4
+73.90
+GPT-3.5
+74.56
+Mixtral-Instruct 8x7B
+68.12
+Mistral-Instruct 7B
+69.29
+Neural-Chat
+66.35
+DeepSeek-Coder-Instruct 6.7B
+47.49
+DeepSeek-Coder-Instruct 33B
+53.29
+XMainframe-Instruct 7B
+68.57
+XMainframe-Instruct 10.5B
+77.89
+Table 2: Results on Multiple-Choice Question.
+10
+
+=== PAGE 11 ===
+Technical Report
+Models
+MAP
+F1-Score
+BERTScore
+RougeL
+Meteor
+BLEU-4
+GPT 4
+0.12
+0.19
+0.88
+0.18
+0.34
+5.71
+GPT 3.5
+0.14
+0.22
+0.89
+0.21
+0.38
+7.36
+Mixtral-Instruct 8x7B
+0.27
+0.31
+0.9
+0.29
+0.38
+11.39
+Mistral-Instruct 7B
+0.12
+0.19
+0.87
+0.18
+0.34
+5.74
+Neural-Chat
+0.13
+0.21
+0.88
+0.2
+0.36
+6.45
+DeepSeek-Coder-Instruct 6.7B
+0.09
+0.15
+0.86
+0.14
+0.30
+4.09
+DeepSeek-Coder-Instruct 33B
+0.09
+0.15
+0.86
+0.15
+0.31
+4.41
+XMainframe-Instruct 7B
+0.45
+0.42
+0.92
+0.4
+0.42
+20.43
+XMainframe-Instruct 10.5B
+0.43
+0.42
+0.92
+0.4
+0.42
+20.93
+Table 3: Results on Question Answering.
+Models
+BERTScore
+RougeL
+Meteor
+BLEU-4
+GPT 4
+0.85
+0.22
+0.34
+7.42
+GPT 3.5
+0.88
+0.28
+0.34
+11.37
+Mistral-Instruct 7B
+0.85
+0.12
+0.15
+3.61
+Neural-Chat
+0.88
+0.27
+0.34
+11.07
+DeepSeek-Coder-Instruct 6.7B
+0.85
+0.22
+0.32
+7.72
+DeepSeek-Coder-Instruct 33B
+0.85
+0.21
+0.31
+7.55
+XMainframe-Instruct 7B
+0.89
+0.41
+0.56
+22.23
+XMainframe-Instruct 10.5B
+0.96
+0.74
+0.74
+62.58
+Table 4: Results on COBOL Code Summarization.
+5.3.2
+QUESTION ANSWERING
+XMainframe-Instruct demonstrates exceptional effectiveness on the question-answering task, as
+shown in Table 3. With a remarkable MAP of 0.45 and an F1-Score of 0.42, XMainframe-Instruct
+surpasses all other models in this comparison. Its BLEU-4 score of 20.43 is +9 higher than Mixtral-
+Instruct 8x7B, which has parameters six times greater than XMainframe-Instruct’s. This substantial
+improvement in scores highlights XMAiNframe-Instruct’s ability to provide accurate and contextually
+relevant answers, making it a highly effective model for question-answering tasks.
+5.3.3
+COBOL SUMMARIZATION
+Based on our observations, developers tend to favor concise and comprehensive summary sentences
+for COBOL code functions over lengthy ones. As a result, the COBOL summarization set in
+MainframeBench is tailored to reflect this preference. XMainframe-Instruct has the ability to
+recognize and apply this observation, producing concise and comprehensive summaries. In contrast,
+other LLMs often generate longer responses that may not align as closely with developers’ preferences
+for summaries. Comparing these models, Table 4 shows that XMainframe-Instruct outperforms the
+others by a significant margin, achieving notably higher scores on all metrics. Particularly, it achieves
+a much higher BLEU-4 score, surpassing GPT 3.5 and Neural Chat by approximately six-fold and
+outperforming GPT-4, DeepSeek-Coder-Instruct 6.7B, and 33B by nine times. This indicates a
+substantial improvement in the quality and similarity of its generated text compared to the references.
+While other models show competitive scores, XMainframe-Instruct stands out as the model that
+excels marginally in this task, showcasing its effectiveness and superior performance on COBOL
+code understanding.
+6
+CONCLUSION
+In this paper, we present XMainframe, an LLM specifically designed for mainframe operating systems
+and COBOL legacy codebases. Additionally, we introduce a pipeline to collect and produce high-
+quality datasets, resulting in a mainframe benchmark that includes three downstream tasks: question
+answering, multiple choice questions, and COBOL code summarization. Our experiments reveal
+11
+
+=== PAGE 12 ===
+Technical Report
+that XMainframe outperforms existing state-of-the-art LLMs across multiple tasks, demonstrating
+significant improvements in accuracy and BLEU scores. With its advanced capabilities in knowledge
+understanding and documentation assistance, XMainframe can boost productivity and transform
+developers’ interaction with and maintenance of mainframe systems and COBOL codebase. Our
+work not only highlights the benefits of XMainframe but also sets the stage for promoting innovation
+and efficiency in the management and modernization of legacy systems.
+REFERENCES
+Toufique Ahmed and Premkumar Devanbu.
+Few-shot training llms for project-specific code-
+summarization. In Proceedings of the 37th IEEE/ACM International Conference on Automated
+Software Engineering, pp. 1–5, 2022.
+Mir Sameed Ali, Nikhil Manjunath, and Sridhar Chimalakonda. X-cobol: A dataset of cobol
+repositories. arXiv preprint arXiv:2306.04892, 2023.
+Md Adnan Arefeen, Biplob Debnath, and Srimat Chakradhar. Leancontext: Cost-efficient domain-
+specific question answering using llms. Natural Language Processing Journal, 7:100065, 2024.
+Hudson Borges and Marco Tulio Valente. What’s in a github star? understanding repository starring
+practices in a social coding platform. Journal of Systems and Software, 146:112–129, 2018.
+Nghi DQ Bui and Lingxiao Jiang. Hierarchical learning of cross-language mappings through
+distributed vector representations for code. In Proceedings of the 40th International Conference
+on Software Engineering: New Ideas and Emerging Results, pp. 33–36, 2018.
+Nghi DQ Bui, Yue Wang, and Steven Hoi. Detect-localize-repair: A unified framework for learning
+to debug with codet5. arXiv preprint arXiv:2211.14875, 2022.
+Nghi DQ Bui, Hung Le, Yue Wang, Junnan Li, Akhilesh Deepak Gotmare, and Steven CH Hoi. Codetf:
+One-stop transformer library for state-of-the-art code llm. arXiv preprint arXiv:2306.00029, 2023.
+David Cassel. Cobol is everywhere. who will maintain it?, 2017. URL https://thenewstack.io/
+cobol-everywhere-will-maintain/.
+Mark Chen, Jerry Tworek, Heewoo Jun, Qiming Yuan, Henrique Ponde de Oliveira Pinto, Jared
+Kaplan, Harri Edwards, Yuri Burda, Nicholas Joseph, Greg Brockman, et al. Evaluating large
+language models trained on code. arXiv preprint arXiv:2107.03374, 2021.
+Weize Chen, Yusheng Su, Jingwei Zuo, Cheng Yang, Chenfei Yuan, Chen Qian, Chi-Min Chan, Yujia
+Qin, Yaxi Lu, Ruobing Xie, et al. Agentverse: Facilitating multi-agent collaboration and exploring
+emergent behaviors in agents. arXiv preprint arXiv:2308.10848, 2023.
+Penny
+Crosman.
+Wanted
+at
+banks:
+Young
+tech
+pros
+with
+old-
+tech
+smarts?,
+2014.
+URL
+https://www.americanbanker.com/news/
+wanted-at-banks-young-tech-pros-with-old-tech-smarts?utm_source=the+new+
+stack&utm_medium=referral&utm_content=inline-mention&utm_campaign=tns+
+platform.
+Jiaxi Cui, Zongjian Li, Yang Yan, Bohua Chen, and Li Yuan. Chatlaw: Open-source legal large
+language model with integrated external knowledge bases. arXiv preprint arXiv:2306.16092, 2023.
+Tri Dao, Dan Fu, Stefano Ermon, Atri Rudra, and Christopher Ré. Flashattention: Fast and memory-
+efficient exact attention with io-awareness. Advances in Neural Information Processing Systems,
+35:16344–16359, 2022.
+Anh Dau, Jin L.c. Guo, and Nghi Bui. DocChecker: Bootstrapping code large language model for
+detecting and resolving code-comment inconsistencies. In Nikolaos Aletras and Orphee De Clercq
+(eds.), Proceedings of the 18th Conference of the European Chapter of the Association for Compu-
+tational Linguistics: System Demonstrations, pp. 187–194, St. Julians, Malta, March 2024. Associ-
+ation for Computational Linguistics. URL https://aclanthology.org/2024.eacl-demo.20.
+12
+
+=== PAGE 13 ===
+Technical Report
+Zhangyin Feng, Daya Guo, Duyu Tang, Nan Duan, Xiaocheng Feng, Ming Gong, Linjun Shou, Bing
+Qin, Ting Liu, Daxin Jiang, et al. Codebert: A pre-trained model for programming and natural
+languages. arXiv preprint arXiv:2002.08155, 2020.
+Shuzheng Gao, Cuiyun Gao, Yulan He, Jichuan Zeng, Lunyiu Nie, Xin Xia, and Michael Lyu. Code
+structure–guided transformer for source code summarization. ACM Transactions on Software
+Engineering and Methodology, 32(1):1–32, 2023.
+Gabriel
+Gordon-Hall.
+Evaluating
+llms
+on
+cobol.
+https://bloop.ai/blog/
+evaluating-llms-on-cobol, 2024.
+Daya Guo, Qihao Zhu, Dejian Yang, Zhenda Xie, Kai Dong, Wentao Zhang, Guanting Chen, Xiao
+Bi, Y Wu, YK Li, et al. Deepseek-coder: When the large language model meets programming–the
+rise of code intelligence. arXiv preprint arXiv:2401.14196, 2024.
+Hongcheng Guo, Jian Yang, Jiaheng Liu, Liqun Yang, Linzheng Chai, Jiaqi Bai, Junran Peng,
+Xiaorong Hu, Chao Chen, Dongfeng Zhang, et al. Owl: A large language model for it operations.
+arXiv preprint arXiv:2309.09298, 2023.
+Dong Huang, Qingwen Bu, Jie M Zhang, Michael Luck, and Heming Cui. Agentcoder: Multi-agent-
+based code generation with iterative testing and optimisation. arXiv preprint arXiv:2312.13010,
+2023.
+Intel. Neural chat 7b v1.1. https://huggingface.co/Intel/neural-chat-7b-v1-1, 2023.
+Srinivasan Iyer, Ioannis Konstas, Alvin Cheung, and Luke Zettlemoyer. Mapping language to code
+in programmatic context. CoRR, abs/1808.09588, 2018. URL http://arxiv.org/abs/1808.
+09588.
+Albert Q Jiang, Alexandre Sablayrolles, Arthur Mensch, Chris Bamford, Devendra Singh Chaplot,
+Diego de las Casas, Florian Bressand, Gianna Lengyel, Guillaume Lample, Lucile Saulnier, et al.
+Mistral 7b. arXiv preprint arXiv:2310.06825, 2023.
+Albert Q Jiang, Alexandre Sablayrolles, Antoine Roux, Arthur Mensch, Blanche Savary, Chris
+Bamford, Devendra Singh Chaplot, Diego de las Casas, Emma Bou Hanna, Florian Bressand, et al.
+Mixtral of experts. arXiv preprint arXiv:2401.04088, 2024.
+Dahyun Kim, Chanjun Park, Sanghoon Kim, Wonsung Lee, Wonho Song, Yunsu Kim, Hyeonwoo
+Kim, Yungi Kim, Hyeonju Lee, Jihoo Kim, et al. Solar 10.7 b: Scaling large language models with
+simple yet effective depth up-scaling. arXiv preprint arXiv:2312.15166, 2023.
+Aran Komatsuzaki, Joan Puigcerver, James Lee-Thorp, Carlos Riquelme Ruiz, Basil Mustafa, Joshua
+Ainslie, Yi Tay, Mostafa Dehghani, and Neil Houlsby. Sparse upcycling: Training mixture-of-
+experts from dense checkpoints. arXiv preprint arXiv:2212.05055, 2022.
+Hugo Laurençon, Lucile Saulnier, Thomas Wang, Christopher Akiki, Albert Villanova del Moral,
+Teven Le Scao, Leandro Von Werra, Chenghao Mou, Eduardo González Ponferrada, Huu Nguyen,
+et al. The bigscience roots corpus: A 1.6 tb composite multilingual dataset. Advances in Neural
+Information Processing Systems, 35:31809–31826, 2022.
+Dylan Lee, Austin Z Henley, Bill Hinshaw, and Rahul Pandita. Opencbs: An open-source cobol
+defects benchmark suite. In 2022 IEEE International Conference on Software Maintenance and
+Evolution (ICSME), pp. 246–256. IEEE, 2022.
+Raymond Li, Loubna Ben Allal, Yangtian Zi, Niklas Muennighoff, Denis Kocetkov, Chenghao Mou,
+Marc Marone, Christopher Akiki, Jia Li, Jenny Chim, et al. Starcoder: may the source be with
+you! arXiv preprint arXiv:2305.06161, 2023.
+Wing Lian, Guan Wang, Bleys Goodson, Eugene Pentland, Austin Cook, Chanvichet Vong,
+"Teknium", and Nathan Hoos. Slimorca dedup: A deduplicated subset of slimorca, 2023. URL
+https://huggingface.co/datasets/Open-Orca/SlimOrca-Dedup/.
+13
+
+=== PAGE 14 ===
+Technical Report
+Xiangyan Liu, Bo Lan, Zhiyuan Hu, Yang Liu, Zhicheng Zhang, Wenmeng Zhou, Fei Wang, and
+Michael Shieh. Codexgraph: Bridging large language models and code repositories via code graph
+databases. arXiv preprint arXiv:2408.03910, 2024.
+Shuai Lu, Daya Guo, Shuo Ren, Junjie Huang, Alexey Svyatkovskiy, Ambrosio Blanco, Colin B.
+Clement, Dawn Drain, Daxin Jiang, Duyu Tang, Ge Li, Lidong Zhou, Linjun Shou, Long Zhou,
+Michele Tufano, Ming Gong, Ming Zhou, Nan Duan, Neel Sundaresan, Shao Kun Deng, Shengyu
+Fu, and Shujie Liu. Codexglue: A machine learning benchmark dataset for code understanding
+and generation. CoRR, abs/2102.04664, 2021.
+Ziyang Luo, Can Xu, Pu Zhao, Qingfeng Sun, Xiubo Geng, Wenxiang Hu, Chongyang Tao, Jing
+Ma, Qingwei Lin, and Daxin Jiang. Wizardcoder: Empowering code large language models with
+evol-instruct. arXiv preprint arXiv:2306.08568, 2023.
+Dung Nguyen Manh, Nam Le Hai, Anh TV Dau, Anh Minh Nguyen, Khanh Nghiem, Jin Guo, and
+Nghi DQ Bui. The vault: A comprehensive multilingual dataset for advancing code understanding
+and generation. arXiv preprint arXiv:2305.06156, 2023.
+Mayank Mishra, Matt Stallone, Gaoyuan Zhang, Yikang Shen, Aditya Prasad, Adriana Meza So-
+ria, Michele Merler, Parameswaran Selvam, Saptha Surendran, Shivdeep Singh, et al. Gran-
+ite code models: A family of open foundation models for code intelligence. arXiv preprint
+arXiv:2405.04324, 2024.
+Dung Nguyen, Le Nam, Anh Dau, Anh Nguyen, Khanh Nghiem, Jin Guo, and Nghi Bui. The
+vault: A comprehensive multilingual dataset for advancing code understanding and genera-
+tion. In Houda Bouamor, Juan Pino, and Kalika Bali (eds.), Findings of the Association for
+Computational Linguistics: EMNLP 2023, pp. 4763–4788, Singapore, December 2023. As-
+sociation for Computational Linguistics.
+doi: 10.18653/v1/2023.findings-emnlp.316.
+URL
+https://aclanthology.org/2023.findings-emnlp.316.
+Minh Huynh Nguyen, Nghi DQ Bui, Truong Son Hy, Long Tran-Thanh, and Tien N Nguyen.
+Hierarchynet: Learning to summarize source code with heterogeneous representations. arXiv
+preprint arXiv:2205.15479, 2022.
+Augustus Odena, Charles Sutton, David Martin Dohan, Ellen Jiang, Henryk Michalewski, Jacob
+Austin, Maarten Paul Bosma, Maxwell Nye, Michael Terry, and Quoc V. Le. Program synthesis
+with large language models. In n/a, pp. n/a, n/a, 2021. n/a.
+Long Ouyang, Jeffrey Wu, Xu Jiang, Diogo Almeida, Carroll Wainwright, Pamela Mishkin, Chong
+Zhang, Sandhini Agarwal, Katarina Slama, Alex Ray, et al. Training language models to follow
+instructions with human feedback. Advances in neural information processing systems, 35:27730–
+27744, 2022.
+Soumen Pal, Manojit Bhattacharya, Sang-Soo Lee, and Chiranjib Chakraborty. A domain-specific
+next-generation large language model (llm) or chatgpt is required for biomedical engineering and
+research. Annals of Biomedical Engineering, 52(3):451–454, 2024.
+Cheng Peng, Xi Yang, Aokun Chen, Kaleb E Smith, Nima PourNejatian, Anthony B Costa, Cheryl
+Martin, Mona G Flores, Ying Zhang, Tanja Magoc, et al. A study of generative large language
+model for medical research and healthcare. NPJ digital medicine, 6(1):210, 2023.
+Huy N Phan, Hoang N Phan, Tien N Nguyen, and Nghi DQ Bui. Repohyper: Better context retrieval
+is all you need for repository-level code completion. arXiv preprint arXiv:2403.06095, 2024.
+Ruchir Puri, David S Kung, Geert Janssen, Wei Zhang, Giacomo Domeniconi, Vladimir Zolotov,
+Julian Dolby, Jie Chen, Mihir Choudhury, Lindsey Decker, et al. Codenet: A large-scale ai for
+code dataset for learning a diversity of coding tasks. arXiv preprint arXiv:2105.12655, 2021.
+Chen Qian, Xin Cong, Cheng Yang, Weize Chen, Yusheng Su, Juyuan Xu, Zhiyuan Liu, and Maosong
+Sun. Communicative agents for software development. arXiv preprint arXiv:2307.07924, 2023.
+Chengwei Qin, Aston Zhang, Zhuosheng Zhang, Jiaao Chen, Michihiro Yasunaga, and Diyi
+Yang. Is chatgpt a general-purpose natural language processing task solver?
+arXiv preprint
+arXiv:2302.06476, 2023.
+14
+
+=== PAGE 15 ===
+Technical Report
+Baptiste Roziere, Jonas Gehring, Fabian Gloeckle, Sten Sootla, Itai Gat, Xiaoqing Ellen Tan, Yossi
+Adi, Jingyu Liu, Tal Remez, Jérémy Rapin, et al. Code llama: Open foundation models for code.
+arXiv preprint arXiv:2308.12950, 2023.
+Noam Shazeer, Azalia Mirhoseini, Krzysztof Maziarz, Andy Davis, Quoc Le, Geoffrey Hinton, and
+Jeff Dean. Outrageously large neural networks: The sparsely-gated mixture-of-experts layer. arXiv
+preprint arXiv:1701.06538, 2017.
+Lin Shi, Fangwen Mu, Xiao Chen, Song Wang, Junjie Wang, Ye Yang, Ge Li, Xin Xia, and Qing Wang.
+Are we building on the rock? on the importance of data preprocessing for code summarization. In
+Proceedings of the 30th ACM Joint European Software Engineering Conference and Symposium
+on the Foundations of Software Engineering, pp. 107–119, 2022.
+Chia-Yi Su and Collin McMillan. Distilled gpt for source code summarization. Automated Software
+Engineering, 31(1):22, 2024.
+Jianlin Su, Murtadha Ahmed, Yu Lu, Shengfeng Pan, Wen Bo, and Yunfeng Liu. Roformer: Enhanced
+transformer with rotary position embedding. Neurocomputing, 568:127063, 2024.
+Tom Taulli. Cobol language: Call it a comeback?, 2020. URL https://www.forbes.com/sites/
+tomtaulli/2020/07/13/cobol-language-call-it-a-comeback/#536cd2897d0f.
+CodeGemma Team.
+Codegemma:
+Open code models based on gemma.
+arXiv preprint
+arXiv:2406.11409, 2024.
+Hung Quoc To, Nghi DQ Bui, Jin Guo, and Tien N Nguyen. Better language models of code through
+self-improvement. arXiv preprint arXiv:2304.01228, 2023.
+Hugo Touvron, Louis Martin, Kevin Stone, Peter Albert, Amjad Almahairi, Yasmine Babaei, Nikolay
+Bashlykov, Soumya Batra, Prajjwal Bhargava, Shruti Bhosale, et al. Llama 2: Open foundation
+and fine-tuned chat models. arXiv preprint arXiv:2307.09288, 2023.
+Yizhong Wang, Yeganeh Kordi, Swaroop Mishra, Alisa Liu, Noah A. Smith, Daniel Khashabi, and
+Hannaneh Hajishirzi. Self-instruct: Aligning language models with self-generated instructions. In
+Anna Rogers, Jordan Boyd-Graber, and Naoaki Okazaki (eds.), Proceedings of the 61st Annual
+Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pp. 13484–
+13508, Toronto, Canada, July 2023a. Association for Computational Linguistics. doi: 10.18653/
+v1/2023.acl-long.754. URL https://aclanthology.org/2023.acl-long.754.
+Yue Wang, Weishi Wang, Shafiq Joty, and Steven CH Hoi. Codet5: Identifier-aware unified pre-trained
+encoder-decoder models for code understanding and generation. arXiv preprint arXiv:2109.00859,
+2021.
+Yue Wang, Hung Le, Akhilesh Deepak Gotmare, Nghi DQ Bui, Junnan Li, and Steven CH Hoi.
+Codet5+: Open code large language models for code understanding and generation. arXiv preprint
+arXiv:2305.07922, 2023b.
+Jason Wei, Xuezhi Wang, Dale Schuurmans, Maarten Bosma, brian ichter, Fei Xia, Ed Chi, Quoc V
+Le, and Denny Zhou. Chain-of-thought prompting elicits reasoning in large language mod-
+els.
+In S. Koyejo, S. Mohamed, A. Agarwal, D. Belgrave, K. Cho, and A. Oh (eds.), Ad-
+vances in Neural Information Processing Systems, volume 35, pp. 24824–24837. Curran Asso-
+ciates, Inc., 2022. URL https://proceedings.neurips.cc/paper_files/paper/2022/file/
+9d5609613524ecf4f15af0f7b31abca4-Paper-Conference.pdf.
+Yuxiang Wei, Chunqiu Steven Xia, and Lingming Zhang. Copiloting the copilots: Fusing large
+language models with completion engines for automated program repair. In Proceedings of the
+31st ACM Joint European Software Engineering Conference and Symposium on the Foundations
+of Software Engineering, pp. 172–184, 2023.
+Shijie Wu, Ozan Irsoy, Steven Lu, Vadim Dabravolski, Mark Dredze, Sebastian Gehrmann, Prabhan-
+jan Kambadur, David Rosenberg, and Gideon Mann. Bloomberggpt: A large language model for
+finance. arXiv preprint arXiv:2303.17564, 2023.
+15
+
+=== PAGE 16 ===
+Technical Report
+Chunqiu Steven Xia and Lingming Zhang. Less training, more repairing please: revisiting automated
+program repair via zero-shot learning. In Proceedings of the 30th ACM Joint European Software
+Engineering Conference and Symposium on the Foundations of Software Engineering, ESEC/FSE
+2022, pp. 959–971, New York, NY, USA, 2022. Association for Computing Machinery. ISBN
+9781450394130. doi: 10.1145/3540250.3549101. URL https://doi.org/10.1145/3540250.
+3549101.
+Chunqiu Steven Xia, Yuxiang Wei, and Lingming Zhang. Automated program repair in the era of
+large pre-trained language models. In 2023 IEEE/ACM 45th International Conference on Software
+Engineering (ICSE), pp. 1482–1494. IEEE, 2023.
+Hongyang Yang, Xiao-Yang Liu, and Christina Dan Wang. Fingpt: Open-source financial large
+language models. arXiv preprint arXiv:2306.06031, 2023.
+Xi Yang, Aokun Chen, Nima PourNejatian, Hoo Chang Shin, Kaleb E Smith, Christopher Parisien,
+Colin Compas, Cheryl Martin, Anthony B Costa, Mona G Flores, et al. A large language model
+for electronic health records. NPJ digital medicine, 5(1):194, 2022.
+Jiacheng Ye, Jiahui Gao, Qintong Li, Hang Xu, Jiangtao Feng, Zhiyong Wu, Tao Yu, and Lingpeng
+Kong. ZeroGen: Efficient zero-shot learning via dataset generation. In Yoav Goldberg, Zornitsa
+Kozareva, and Yue Zhang (eds.), Proceedings of the 2022 Conference on Empirical Methods in
+Natural Language Processing, pp. 11653–11669, Abu Dhabi, United Arab Emirates, December
+2022. Association for Computational Linguistics. doi: 10.18653/v1/2022.emnlp-main.801. URL
+https://aclanthology.org/2022.emnlp-main.801.
+Jiacheng Ye, Chengzu Li, Lingpeng Kong, and Tao Yu. Generating data for symbolic language with
+large language models. In Houda Bouamor, Juan Pino, and Kalika Bali (eds.), Proceedings of
+the 2023 Conference on Empirical Methods in Natural Language Processing, pp. 8418–8443,
+Singapore, December 2023. Association for Computational Linguistics. doi: 10.18653/v1/2023.
+emnlp-main.523. URL https://aclanthology.org/2023.emnlp-main.523.
+Yue Yu, Yuchen Zhuang, Jieyu Zhang, Yu Meng, Alexander J Ratner, Ranjay Krishna, Jiaming Shen,
+and Chao Zhang. Large language model as attributed training data generator: A tale of diversity
+and bias. Advances in Neural Information Processing Systems, 36, 2024.
+Fengji Zhang, Bei Chen, Yue Zhang, Jacky Keung, Jin Liu, Daoguang Zan, Yi Mao, Jian-Guang Lou,
+and Weizhu Chen. Repocoder: Repository-level code completion through iterative retrieval and
+generation. arXiv preprint arXiv:2303.12570, 2023a.
+Shengyu Zhang, Linfeng Dong, Xiaoya Li, Sen Zhang, Xiaofei Sun, Shuhe Wang, Jiwei Li, Runyi
+Hu, Tianwei Zhang, Fei Wu, et al. Instruction tuning for large language models: A survey. arXiv
+preprint arXiv:2308.10792, 2023b.
+Tianyu Zheng, Ge Zhang, Tianhao Shen, Xueling Liu, Bill Yuchen Lin, Jie Fu, Wenhu Chen, and
+Xiang Yue. Opencodeinterpreter: Integrating code generation with execution and refinement. arXiv
+preprint arXiv:2402.14658, 2024.
+16

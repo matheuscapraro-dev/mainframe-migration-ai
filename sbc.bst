@@ -45,7 +45,11 @@ STRINGS { s t }
 FUNCTION {output.nonnull}
 { 's :=
   output.state mid.sentence =
-    { ", " * write$ }
+    { duplicate$ empty$
+        { pop$ }
+        { ", " * write$ }
+      if$
+    }
     { output.state after.block =
         { add.period$ write$
           newline$

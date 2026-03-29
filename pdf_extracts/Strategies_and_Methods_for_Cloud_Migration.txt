@@ -1,0 +1,256 @@
+Pages: 10
+================================================================================
+International Journal of Automation and Computing
+11(2), April 2014, 143-152
+DOI: 10.1007/s11633-014-0776-7
+Strategies and Methods for Cloud Migration
+Jun-Feng Zhao
+Jian-Tao Zhou
+College of Computer Science, Inner Mongolia University, Hohhot 010021, China
+Abstract:
+Legacy system migration to the cloud brings both great challenges and beneﬁts, so there exist various academic research
+and industrial applications on legacy system migration to the cloud. By analyzing the research achievements and application status,
+we divide the existing migration methods into three strategies according to the cloud service models integrally. Diﬀerent processes
+need to be considered for diﬀerent migration strategies, and diﬀerent tasks will be involved accordingly. The similarities and diﬀerences
+between the migration strategies are discussed, and the challenges and future work about legacy system migration to the cloud are
+proposed. The aim of this paper is to provide an overall presentation for legacy system migration to the cloud and identify important
+challenges and future research directions.
+Keywords:
+Migration, legacy system, cloud, infrastructure as a service (IaaS), platform as a service (PaaS), software as a service
+(SaaS).
+1
+Introduction
+Clouds are a large pool of easily usable and accessible
+virtualized resources such as hardware, development plat-
+forms, and services[1]. These resources can be dynamically
+re-conﬁgured to adjust to a variable load, allowing for op-
+timal resource utilization[2]. According to the virtualized
+resources, three cloud service models emerged: infrastruc-
+ture as a service (IaaS), platform as a service (PaaS) and
+software as a service (SaaS)[3−5]. The business model of the
+cloud is pay-as-you-go, so enterprises can reduce capital ex-
+penditure by leveraging the cloud service[6−8].
+Based on
+these characteristics, cloud computing provides many ben-
+eﬁts needed by enterprise, such as no up-front investment,
+lower operating cost, high scalability, and so on[9]. Software
+migration is the process of switching from one operating en-
+vironment to another that in most cases is considered to be
+better[10]. A legacy system is an outdated computer system
+that remains in use even after more modern technology has
+emerged either because the organization may have invested
+considerable time and money in it or the legacy system
+holds valuable data. In order to take advantage of cloud
+computing and protect the existing investment to legacy
+system, enterprise are eager to migrate legacy systems to
+the cloud. As a result, the study in academia and the prac-
+tice in industry on migrating legacy systems to cloud com-
+puting are very widespread today.
+So far, much research has been done in this ﬁeld. Some
+works[11−15] focus on decision making support for cloud mi-
+gration in enterprise, since beneﬁts, risks, costs, and orga-
+nizational and socio-technical factors must be considered
+before migration.
+More researchers concentrate on mi-
+gration methods, mainly about how to eﬃciently migrate
+legacy system to the cloud[16−21]. Some organizations de-
+Manuscript received July 31, 2013; revised December 30, 2013
+This work was supported by National Natural Science Foundation
+of China (No. 61262082), Key Project of Chinese Ministry of Ed-
+ucation (No. 212025), Inner Mongolia Science Foundation for Dis-
+tinguished Young Scholars (No. 2012JQ03), Inner Mongolia Natu-
+ral Science Foundation of Inner Mongolia (No. 2011MS0911), Post-
+graduate Scientiﬁc Research Innovation Project of Inner Mongolia
+(No. 1402020201013).
+vote themselves to providing development tool for migrating
+legacy system to the cloud[22−25]. Up to now, some innova-
+tive methods have been proposed, related tools have been
+developed, and lots of organizations have made some trials
+in migrating legacy systems to cloud computing.
+In this paper, we review the research achievements and
+application status on cloud migration, make a comprehen-
+sive analysis of existing migration methods, classify them
+into ﬁve migration strategies, and ﬁnally identify the cor-
+responding considerations of each respective strategy. Mi-
+gration strategy is used to classify cloud migration on the
+whole. According to the cloud service model, the migration
+to the cloud is classiﬁed into three strategies integrally in
+this paper. Diﬀerent migration strategy focuses on diﬀerent
+tasks, ﬁts special migration scenarios and possesses charac-
+teristic virtues. To the practitioner of migration, the ana-
+lytic results above will beneﬁt them. In the end, we present
+some challenges and research topics for future, which may
+provide some guideline to the research beginner in cloud
+migration.
+The rest of this paper is organized as follows.
+In Sec-
+tion 2, existing migration strategies are reviewed, and a
+classiﬁcation is proposed.
+Section 3 surveys the existing
+methods of migration to IaaS and PaaS, and analyzes the
+similarities and diﬀerences of tasks in these two strategies.
+Section 4 investigates the work about migration to SaaS
+and compares the proposed migration strategies from dif-
+ferent aspects. The related development tools are reviewed
+in Section 5. Section 6 discusses the challenges and future
+research topics in cloud migration. Finally, the paper con-
+cludes in Section 7.
+2
+Migration strategy
+With regard to the migration classiﬁcation, there exist
+diﬀerent classiﬁcation cases in diﬀerent literature. Binz et
+al.[17] classiﬁed the migration into three types: Standard-
+ized Format Migration, Component Format Migration and
+Holistic Migration. The component implemented in stan-
+dardized, self-contained format is migrated in Standardized
+Format Migration such as VMware or Open Virtualization
+144
+International Journal of Automation and Computing 11(2), April 2014
+is Format images. The format of the respective component
+transformed into another format in the second type, for ex-
+ample, transforming a virtual machine image or enabling
+the execution of scripting languages on PaaS. Holistic mi-
+gration aims to realize migration to complete application
+built out of multiple components by migrating each com-
+ponent separately. According to the holistic migration, the
+authors proposed the cloud motion framework that could
+leverage existing application models and provide support
+to migrate composite applications to cloud[17]. Reference
+[18] identiﬁed four migration types that could cloud-enable
+applications by adaptation. The ﬁrst type replaces compo-
+nents with cloud oﬀerings, which is the least invasive type
+of migration. The second describes the case that migrates
+some of the application functionality to the cloud.
+The
+third is the classic migration case where the whole software
+stack of the application is migrated to the cloud. The last
+is complete migration of the application, which requires the
+migration of data and business logic for the cloud. While
+Gartner[26] suggests information technology (IT) organiza-
+tions consider the following ﬁve options when they seek to
+move legacy systems to the cloud: rehost on infrastruc-
+ture as a service, refactor for platform as a service, revise
+for IaaS or PaaS, rebuild on PaaS and replace with soft-
+ware as service. However, Cisco considers three application
+migration options including SaaS, PaaS and IaaS in white
+paper for migration of enterprise application to the cloud.
+They think the migration to SaaS is no longer an applica-
+tion migration but more of a replacement of the existing
+application with a SaaS. Migration to PaaS is an option
+for migrating business applications that are based on stan-
+dard application server software such as JavaEE or .net
+platforms. Migration to IaaS involves deploying the appli-
+cation on the cloud service provider′s servers. In addition,
+the criteria that are used for considering every application
+migration are discussed[27].
+Similarly, Solentive software
+proposed three main approaches for migrating legacy sys-
+tem to the cloud in a white paper, namely Iaas, PaaS and
+SaaS. The white paper looks at these approaches in detail
+and analyzes the beneﬁts and disadvantages of each[28].
+Through comparing and analyzing, we can categorize
+the migration into three strategies integrally: migration to
+IaaS, migration to PaaS and migration to SaaS. The ﬁrst
+strategy implements migration only by porting legacy sys-
+tem to the cloud by using IaaS. The legacy system will be
+migrated to the cloud by system refactoring according to
+the platform of PaaS in the second strategy. As to the mi-
+gration to SaaS, it can be divided into three sub-strategies
+concretely, namely replacing by SaaS, revising based on
+SaaS and reengineering to SaaS. To the ﬁrst sub-strategy,
+legacy systems will be completely replaced by commercial
+software delivered as a cloud service. Based on the second
+sub-strategy, some functionality of legacy systems will be
+replaced by cloud service. To the third sub-strategy, legacy
+systems will be reengineered to cloud service. In reality, en-
+terprises often migrate their legacy systems to cloud plat-
+form by adopting the ﬁrst strategy. To this strategy, the
+migration is relatively easy to implement and has good cost-
+beneﬁt. But the migration could not take full advantage of
+cloud platform. To the second strategy, legacy systems need
+to be adapted according to the target platform, which can
+bring disadvantages include missing capabilities, transitive
+risk, and framework lock-in. To the SaaS related strategy, if
+legacy system is replaced by commercial software delivered
+as a service, the migration eﬀort will be reduced greatly and
+reengineering is unnecessary. When replacing some business
+logic with existing cloud service, the adaption to the legacy
+system is necessary.
+But to reengineer legacy system to
+cloud service, the related work will be very challenging, and
+may require reverse engineering, structure redesign, service
+generation, and so on. After comparing and analyzing, we
+map the migration methods mentioned above to these ﬁve
+speciﬁc strategies. The mapping result is showed in Table
+1.
+The proposed strategies realize classiﬁcation to cloud mi-
+gration in essence, which can cover all migration cases.
+Through mapping existing migration methods to the pro-
+posed strategies, the migration methods can be better un-
+derstood and compared explicitly.
+3
+Migration to IaaS and PaaS
+3.1
+Migration to IaaS
+Infrastructure as a service is a form of hosting, which in-
+cludes network access, routing services, and storage. IaaS
+provider generally provides hardware and administrative
+services used to store applications and a platform for run-
+ning applications. A virtual machine is built for an applica-
+tion, which is loaded with all the software that will eventu-
+ally run in the cloud. Then the virtual machine is uploaded
+to IaaS vendor′s hosting environment and deployed to run.
+IaaS is the best choice for moving applications to the cloud
+when there is no time to reengineer the applications for a
+cloud[29].
+With respect to migration method,
+cloud comput-
+ing service providers, such as Amazon and Cisco, pro-
+vide the details for migrating legacy systems to their
+platforms[27, 30].
+Zhang[31] conducted migration studies
+by migrating Hadoop and RUBiS to EC2 cloud platform.
+Table 1
+Mapping existing migration methods to proposed strategies
+Migrate to IaaS
+Migrate to PaaS
+Replace by SaaS
+Revise based on SaaS
+Reengineer to SaaS
+Reference [17]
+type I, type III
+type II, type III
+−
+type III
+−
+Reference [18]
+type III
+type I,type II
+−
+type I, type IV
+type IV
+Reference [26]
+rehost, revise
+refactor, revise, rebuild
+replace
+−
+−
+Reference [27]
+to IaaS
+to PaaS
+to SaaS
+−
+−
+Reference [28]
+to IaaS
+to PaaS
+to SaaS
+−
+−
+J. F. Zhao and J. T. Zhou / Strategies and Methods for Cloud Migration
+145
+Through experiments, the installation mistakes and conﬁg-
+uration errors were identiﬁed as the two major sources of
+errors in migration. Then a migration management frame-
+work was proposed for providing the installation automa-
+tion an

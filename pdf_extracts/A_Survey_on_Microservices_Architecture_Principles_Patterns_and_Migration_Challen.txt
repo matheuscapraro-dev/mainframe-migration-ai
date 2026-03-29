@@ -1,0 +1,203 @@
+Pages: 20
+================================================================================
+Received 14 July 2023, accepted 3 August 2023, date of publication 15 August 2023, date of current version 23 August 2023.
+Digital Object Identifier 10.1109/ACCESS.2023.3305687
+A Survey on Microservices Architecture:
+Principles, Patterns and Migration Challenges
+VICTOR VELEPUCHA
+AND PAMELA FLORES
+Departamento de Informática y Ciencias de la Computación, Escuela Politécnica Nacional, Quito 170517, Ecuador
+Corresponding author: Victor Velepucha (victor.velepucha@epn.edu.ec)
+ABSTRACT
+Microservices architecture is a new trend embraced by many organizations as a way to
+modernize their legacy applications. However, although there is work related to the migration process,
+there is a gap in the body of knowledge related to the principles they should adopt when implementing a
+microservices architecture. This work presents a comprehensive survey, gathering literature that explores
+the fundamental principles underlying the object-oriented approach and how these concepts are related
+to monolithic and microservices architectures. In addition, our research encompasses both monolithic
+architectures and microservices, along with an investigation into the design patterns and principles utilized
+within microservices. Our contribution is present a list of patterns used in microservices architecture,
+the comparation between the principles expounded by the experts in the decomposition of microservices
+architectures, Martin Fowler and Sam Neuman, and the forerunner of the Principle of Information Hiding,
+David Parnas, who discusses modularization as a mechanism to improve flexibility and understanding
+of a system. Additionally, we expose the advantages and disadvantages of monolithic and microservices
+architectures obtained from the literature review carried out in summary form, which can help as a reference
+for researchers from academia and industry and finally reveal the trends of microservices architectures today.
+INDEX TERMS Microservices, monolithic, decomposition, principles, patterns, migration.
+I. INTRODUCTION
+An application with monolithic architecture is one that,
+although it can be composed of several modules, has a
+single executable. On the other hand, an application with
+microservices architecture is a distributed application where
+all its modules or elements are microservices and can be run
+independently [1], [2]. Organizations can make the decision
+to maintain their monolithic applications by only updating
+the SDK and/or programming language version. However,
+another path followed by many companies is to undergo a
+migration process towards microservices architectures [3],
+[4], [5]. This migration process can have several factors that
+can influence the migration to microservices. For example,
+the complexity of the monolithic architecture, complexity of
+the data repository, organizational culture of the company,
+experience of the software development team in creating
+microservices, and the ability to make a proper division
+The associate editor coordinating the review of this manuscript and
+approving it for publication was Francisco J. Garcia-Penalvo
+.
+of the monolithic architecture to create the microservices.
+Then, migrating monolithic applications to a microservices
+architecture can be a challenging process. There is some work
+done in this regard; however, to date, there is no consensus
+on how to conduct this process successfully [6]. Some
+works recommend migrating a monolithic application to
+microservices only if it has many modules and its architecture
+is complex [6], [7], [8]. Migration case studies are reported,
+where a refactoring of a monolith system has been carried
+out, organizing it by business functionality, there are also
+recommendations towards reorganizing those monolithic
+applications that are small into components since they do not
+consider it convenient to migrate it towards a microservices
+architecture [9]. From the literature review conducted, few
+studies make migrations based on theoretical guidelines that
+guide towards a microservices architecture [10], [11]. Based
+on this research gap, we set the following research questions:
+• RQ1. Are there principles that support the decomposi-
+tion of monolithic applications towards microservices?
+VOLUME 11, 2023
+This work is licensed under a Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 License.
+For more information, see https://creativecommons.org/licenses/by-nc-nd/4.0/
+88339
+V. Velepucha, P. Flores: Survey on Microservices Architecture: Principles, Patterns and Migration Challenges
+• RQ2. What are the advantages and disadvantages of
+monolithic architectures and microservices?
+To answer the first research question RQ1, it is proposed to
+correlate the principles put forward by authors Martin Fowler
+and Sam Neuman, scholars of microservices architecture, and
+the forerunner of the Principle of Information Hiding, David
+Parnas. Our contribution is comparing and correlate these
+principles proposed by each author and the expected benefits.
+To answer the second research question RQ2, we perform
+some literature review regarding about the advantages and
+disadvantages of monolithic architectures and microservices
+and we our contribution is provide a summary list with
+an analysis of each item. Finally, case studies and success
+stories of using microservices exposed in the literature by
+authors from academia and industry are presented. The article
+proceeds as follows. Sections II and III present concepts and
+foundations of monolith, microservice, and different patterns
+of architecture and design are indicated. In Section IV
+the fundamentals of software engineering are exposed; in
+Section V the principles that guide the development of
+microservices are studied. In Section VI, a correlation is made
+between the principles for the decomposition of systems
+into modules proposed by Parnas and the principles that
+guide the development of microservices indicated by Fowler
+and Newman. In Section VII a study of the advantages and
+disadvantages of developing microservices in a monolithic
+and microservices architecture is carried out. In addition,
+Section VIII indicates case studies and success stories in
+migrating monolithic applications to microservices. Finally,
+in Section IX the conclusions and future work are presented.
+II. BACKGROUND
+Software Engineering is the study of methodologies and prin-
+ciples used for the development of computer systems [12].
+It is a discipline formed by a set of methods, techniques,
+and tools. It is essential to use software engineering when
+creating computer systems, since hand in hand with the
+software development life cycle, the needs that a client has,
+the elicitation of requirements, analysis, design, construction
+of the software, functional and non-functional tests to finally
+deploy the system in a productive environment to be used
+by the end-user and continue with the incorporation of
+improvements and maintenance of the software. Without
+Software Engineering, creating applications would be a
+messy process, having a high probability of failures and
+failed attempts [13]. Currently, most software products have
+been developed mainly in two paradigms, the structured
+and the object-oriented. According to a study conducted
+by Ponce et al. [14], 90% of monolithic applications being
+migrated to a microservices architecture have traditionally
+been written using object-oriented programming languages,
+due to the fact that objects allow for greater malleability, and
+probably when migrating to microservices architectures, they
+will continue under the same object-oriented paradigm [15].
+Therefore, we are going to indicate some concepts used
+in object-oriented approach and their relationship with
+monolithic and microservice architectures.
+A. FOUNDATIONS OF THE OBJECT-ORIENTED APPROACH
+There are several foundations found in the literature that
+guides the object-oriented approach, some state as principles
+the concepts of encapsulation, abstraction, polymorphism,
+and inheritance [16], while other authors extend these
+concepts to decomposition and information hiding [17], [18].
+The foundations mentioned above are used both in monolithic
+and microservices architectures. In the next subsection we
+explain in detail each one of these concepts:
+1) DECOMPOSITION
+Decomposition in software consists of dividing a complex
+system into parts that are easier to understand, program, and
+maintain over time. In structured programming, algorithmic
+decomposition breaks a process into well-defined stages.
+In object-oriented programming, decomposition consists of
+dividing a large system into small classes that are responsible
+for solving a particular business rule or problem [19].
+A decomposition paradigm in computer programming is a
+strategy for organizing a program as several pieces, and it
+usually involves a specific way of organizing a program text.
+Generally, using a decomposition paradigm is to optimize
+some metrics related to the complexity of the program, for
+example, the modularity of the program or its maintenance.
+Most decomposition paradigms suggest breaking a program
+into parts to minimize static dependencies between parts and
+maximize the cohesion of each part. Some popular decompo-
+sition paradigms are modules, procedural and object-oriented
+abstract data types. [18], [19] The functional, object-oriented,
+and database-level decompositions are described in detail
+below:
+The functional or structured decomposition consists of
+creating functions and sub-functions that reduce the com-
+plexity of software. These subfunctions can be decomposed
+into smaller ones until they reach the degree of primitive
+functions, and this process is known as refinement. This
+paradigm is based on the idea of ‘‘divide and conquers’’ [20].
+In structured decomposition, the decomposition of the system
+into small functions, according to steps or functionalities,
+can be generated with tools obtaining a structured diagram
+that shows the relationships between various functional
+elements of an application [18]. A schematic of a functional
+decomposition can be seen in Figure 1. Some use cases where
+functional decomposition can be applied are in software
+development to divide large systems in small modules or
+functions. Functional decomposition is also an effective
+approach for analyzing and designing complex systems,
+breaking down the system into functional components,
+it becomes easier to understand.
+Oriented Decomposition refers to decomposing based on
+the domain of a problem by identifying objects and their
+relationships (messages) between them. By having objects
+88340
+VOLUME 11, 2023
+V. Velepucha, P. Flores: Survey on Microservices Architecture: Principles, Patterns and Migration Challenges
+FIGURE 1. Functional decomposition example.
+FIGURE 2. Object-Oriented decomposition example.
+with unique behaviors and capable of solving a specific
+problem, this form of decomposition for many is simpler,
+both to understand and to use since the way to interact is by
+sending messages between objects [18]. Several tools on the
+market can generate a class diagram and their relationships
+from a conceptual model; some of these tools also serve
+to obtain these diagrams through reverse engineering, one
+of the best-known being Power Designer. An example of
+object-oriented decomposition can be seen in Figure 2.
+According to experiences, Functional vs Object Oriented
+Decomposition are valid ways of decomposing, however
+when complex systems are built, object-oriented decom-
+position has advantages over functional decomposition,
+since it reduces complexity, which helps to understand it,
+an object can be defined through its attributes and behavior,
+which allows it to evolve and make changes to it [18].
+Both functional and object-oriented programming, we can
+create microservices. For example, if we program with
+JavaScript using functions, along with Node.js and the
+Express package, we can create a microservice that performs
+CRUD operations. Alternatively, we can use ASP

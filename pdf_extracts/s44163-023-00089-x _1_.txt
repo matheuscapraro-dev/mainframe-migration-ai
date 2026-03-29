@@ -1,0 +1,225 @@
+Pages: 78
+================================================================================
+Vol.:(0123456789)
+Discover Artificial Intelligence            (2023) 3:43  
+| https://doi.org/10.1007/s44163-023-00089-x
+1 3
+Discover Artificial Intelligence
+Review
+A comprehensive literature review of the applications of AI techniques 
+through the lifecycle of industrial equipment
+Mahboob Elahi1 · Samuel Olaiya Afolaranmi1 · Jose Luis Martinez Lastra1 · Jose Antonio Perez Garcia2
+Received: 16 October 2023 / Accepted: 12 November 2023
+© The Author(s) 2023 
+ 
+OPEN
+Abstract
+Driven by the ongoing migration towards Industry 4.0, the increasing adoption of artificial intelligence (AI) has empowered smart 
+manufacturing and digital transformation. AI enhances the migration towards industry 4.0 through AI-based decision-making 
+by analyzing real-time data to optimize different processes such as production planning, predictive maintenance, quality control 
+etc., thus guaranteeing reduced costs, high precision, efficiency and accuracy. This paper explores AI-driven smart manufacturing, 
+revolutionizing traditional approaches and unlocking new possibilities throughout the major phases of the industrial equipment 
+lifecycle. Through a comprehensive review, we delve into a wide range of AI techniques employed to tackle challenges such as 
+optimizing process control, machining parameters, facilitating decision-making, and elevating maintenance strategies within the 
+major phases of an industrial equipment lifecycle. These phases encompass design, manufacturing, maintenance, and recycling/
+retrofitting. As reported in the 2022 McKinsey Global Survey (https://​www.​mckin​sey.​com/​capab​iliti​es/​quant​umbla​ck/​our-​insig​
+hts/​the-​state-​of-​ai-​in-​2022-​and-a-​half-​decade-​in-​review), the adoption of AI has witnessed more than a two-fold increase since 
+2017. This has contributed to an increase in AI research within the last six years. Therefore, from a meticulous search of relevant 
+electronic databases, we carefully selected and synthesized 42 articles spanning from 01 January 2017 to 20 May 2023 to high-
+light and review the most recent research, adhering to specific inclusion and exclusion criteria, and shedding light on the latest 
+trends and popular AI techniques adopted by researchers. This includes AI techniques such as Convolutional Neural Networks 
+(CNN), Generative Adversarial Networks (GAN), Bayesian Networks, Support Vector Machines (SVM) etc., which are extensively 
+discussed in this paper. Additionally, we provide insights into the advantages (e.g., enhanced decision making) and challenges 
+(e.g., AI integration with legacy systems due to technical complexities and compatibilities) of integrating AI across the major 
+stages of industrial equipment operations. Strategically implementing AI techniques in each phase enables industries to achieve 
+enhanced productivity, improved product quality, cost-effectiveness, and sustainability. This exploration of the potential of AI 
+in smart manufacturing fosters agile and resilient processes, keeping industries at the forefront of technological advancements 
+and harnessing the full potential of AI-driven solutions to improve manufacturing processes and products.
+Keywords  Artificial Intelligence · Industrial Equipment lifecycle · AI techniques · Smart Manufacturing
+ *  Samuel Olaiya Afolaranmi, samuel.afolaranmi@tuni.fi; Mahboob Elahi, mahboob.elahi@tuni.fi; Jose Luis Martinez Lastra, 
+jose.martinezlastra@tuni.fi; Jose Antonio Perez Garcia, japerez@uvigo.gal | 1FAST‑Lab Faculty of Engineering and Natural Sciences, Tampere 
+University, Tampere, Finland. 2Design and Fabrication in Industrial Engineering, University of Vigo, Vigo, Spain.
+Vol:.(1234567890)
+Review	
+Discover Artificial Intelligence            (2023) 3:43  
+| https://doi.org/10.1007/s44163-023-00089-x
+1 3
+1  Introduction
+The present era of manufacturing is characterized by intense market competition, intricate and dynamic production 
+processes, uncertain conditions, and a volatile market. To thrive in this globally competitive landscape, manufacturing 
+companies are compelled to offer customized products while simultaneously reducing costs, shortening time-to-market, 
+maintaining product quality, and ensuring customer satisfaction [1, 2]. To achieve these manufacturing objectives, numer-
+ous developed countries are actively promoting the use of advanced technologies as part of their national manufacturing 
+strategies and initiatives. Examples include China’s Made in China 2025 strategy, Germany’s Industry 4.0, UK’s Industry 
+2050 strategy, the USA’s Industrial Internet, South Korea’s manufacturing innovation 3.0, and Japan’s society 5 [3]. At the 
+heart of these strategies lies the concept of intelligent manufacturing, which emphasizes the seamless integration of 
+artificial intelligence (AI) and advanced manufacturing techniques [4].
+In an era driven by smart manufacturing strategies and advanced sensor technologies, manufacturing operations gener-
+ate an immense amount of data, reaching around 1000 Exabytes yearly. This data contains valuable insights about various 
+aspects of the manufacturing process, from critical events and alerts to production line activities [5]. Unfortunately, many 
+manufacturing companies aren’t fully utilizing this valuable resource. Within this vast data pool lies the untapped potential 
+to uncover profound insights about machinery, processes, and systems. By using advanced data processing and analysis 
+techniques, transformative insights can revolutionize how we understand and optimize manufacturing methods.
+The advent of Industry 4.0 introduces a transformative era powered by groundbreaking technologies such as Blockchain 
+(BC), Big Data Analysis (BDA), Artificial Intelligence (AI), Digital Twin (DT), Digital Twin Triplet (DT3), Internet of Things (IoT), Addi-
+tive Manufacturing (AM), and Cyber-Physical Systems (CPS) [6–8]. The advent of Industry 4.0 introduces a transformative era 
+powered by groundbreaking technologies such as Blockchain (BC), Big Data Analysis (BDA), Artificial Intelligence (AI), Digital 
+Twin (DT), Digital Twin Triplet (DT3), Internet of Things (IoT), Additive Manufacturing (AM), and Cyber-Physical Systems (CPS) [9].
+Throughout the intricate journey of a product or industrial equipment, which spans design, manufacturing, mainte-
+nance, and the cycles of recycling, reuse, and retrofitting, a diverse array of data emerges. This reservoir of data encap-
+sulates the entire lifecycle’s footprint. In the realm of Industry 4.0, the concept of Product Lifecycle Management (PLM) 
+has gained prominence. PLM excels in orchestrating a product’s existence, guiding it from inception through maturity 
+and gracefully into its twilight [10]. Encompassing the domain of Industry 4.0, a symphony of technologies led by the 
+likes of AI, IoT, Big Data (BD), and cloud computing are transforming advanced manufacturing. The convergence of 
+these technological marvels paints a portrait of a manufacturing renaissance, where insights are illuminated, efficiency 
+is elevated, and the very essence of how we craft and steward the life of a product is redefined [11]. The main contribu-
+tion of this comprehensive literature review is that it provides valuable insights into the extensive applications of AI 
+techniques throughout the lifecycle of industrial equipment.
+Figure 1 visually depicts the paper’s organizational framework. The paper’s structure is as follows: Sect. 2 outlines the 
+research methodology, including the literature review protocol and search query strings. Section 3 provides concise 
+insights into modern production and the product lifecycle. Section 4 offers a brief overview of AI. Section 5 delves into 
+popular AI techniques and their applications across industrial equipment lifecycles. Section 6 lists the benefits and chal-
+lenges of integrating AI in industrial equipment lifecycles. Finally, Sect. 7 presents the research conclusion.
+It is important to clarify our understanding of generic products and industrial equipment/components before com-
+mencing the literature review. Industrial equipment is a specific kind of generic product, customized for industrial applica-
+tions. A generic product encompasses a wide range of items serving a function without industry-specific tailoring. These 
+products are versatile and commonly mass-produced for various uses, like chairs providing seating in homes, offices, 
+and restaurants. In contrast, industrial equipment includes machinery, tools, and systems created for industrial settings 
+like factories and construction sites. Industrial equipment can be used standalone as a self-contained component or as 
+part of other devices or machinery for use in industrial settings. These items are optimized for efficiency, durability, and 
+performance in demanding environments. While both serve a function, industrial equipment is specialized for industrial 
+needs, forming a focused subset of generic products designed for industry requirements.
+The commonly used terms in this paper, such as AI (artificial intelligence), AM (additive manufacturing), PdM (predic-
+tive maintenance), etc. are abbreviated in Table 1, which furnishes a complete list of abbreviations and their meanings.
+Vol.:(0123456789)
+Discover Artificial Intelligence            (2023) 3:43  
+| https://doi.org/10.1007/s44163-023-00089-x	
+Review
+1 3
+2  Research methodology
+The objective of this literature review is to provide a thorough examination of the utilization of AI techniques through-
+out the various phases of the product/industrial equipment lifecycle. The review aims to identify the predominant AI 
+techniques employed to address production challenges at each phase and determine their popularity. Additionally, it 
+aims to explore how the application of AI at different lifecycle stages enhances collaboration along the manufacturing 
+chain and the overall product lifecycle. Each publication included in this review has been meticulously analyzed and 
+compiled to offer a comprehensive overview of the current state of the art and its potential for future advancements.
+Fig. 1   Organization of the paper
+Vol:.(1234567890)
+Review	
+Discover Artificial Intelligence            (2023) 3:43  
+| https://doi.org/10.1007/s44163-023-00089-x
+1 3
+Table 1   Abbreviations used in article and their meanings
+Abbreviation Meaning
+Abbreviation Meaning
+Abbreviation
+Meaning
+AI
+Artificial Intelligence
+TO
+Topology Optimization
+PolyReg
+Polynomial Regression
+ML
+Machine Learning
+BEGAN
+Boundary Equilibrium Generative Adversarial 
+Network
+MRR
+Material Removal Rate
+DL
+Deep Learning
+VaDE
+Variational Deep Embedding
+PSO
+Particle Swarm Optimization
+BC
+Blockchain
+DGMs
+Deep Generative Models
+FF-BPNN
+Feedforward Backpropagation Neural Network
+CPS
+Cyber-Physical Systems
+NN
+Neural Network
+TLBO
+Teaching–Learning Based Optimization
+BDA
+Big Data Analysis
+SRM
+Switched Reflectance Motor
+ABC
+Artificial Bee Colony
+DT
+Digital Twin
+GRNN
+Generalized Regression Neural Network
+LR
+Linear Regression
+DT3
+Digital Twin Triplet
+FEA
+Finite Element Analysis
+MCTS
+Monte Carlo Tree Search
+IoT
+Internet of Things
+FFOA
+Fruit Fly Optimization Algorithm
+DSS
+Decision Support System
+AM
+Additive Manufacturing
+PMSMs
+Permanent Magnet Synchronous Motors
+RFID
+Radio-Frequency Identification
+BD
+Big Data
+ELM
+Extreme Learning Machines
+LinProg
+Linear Programming
+SM
+Subtractive Manufacturing
+GWOA
+Gray Wolf Optimizer Algorithm
+Range-GAN
+Range-Constrained GAN
+I4.0
+Industry 4.0
+SVR
+Support Vector Regression
+LAMSTAR-NN Large Memory Storage Retrieval Neural 
+Network
+PLM
+Product Lifecycle Management
+DCN
+DeepConvNets
+SDA
+Stacked Denoising Autoencoder
+CNN
+Convolutional Neural Network
+FDM
+Fused Deposition Modeling
+SDAE
+Stacked Denoising Autoencoder
+GANs
+Generative Adversarial Networks
+SLA
+Stereolithography
+MDSVC
+Multimodal Deep Support Vector Classification
+RL
+Reinforcement Learning
+SLS
+Selective Laser Sintering
+LogReg
+Logarithm Regression
+NLP
+Natural Language Process
+SLM
+Selective Laser Melting
+LDA
+Linear Decrement Analys

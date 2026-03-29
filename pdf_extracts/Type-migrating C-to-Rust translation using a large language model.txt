@@ -1,0 +1,166 @@
+Pages: 38
+================================================================================
+Empirical Software Engineering (2025) 30:3
+https://doi.org/10.1007/s10664-024-10573-2
+Type-migrating C-to-Rust translation using a large language
+model
+Jaemin Hong1
+· Sukyoung Ryu1
+Accepted: 10 October 2024 / Published online: 17 October 2024
+© The Author(s) 2024
+Abstract
+Rust, a modern system programming language, introduces new types that prevent memory
+bugs and data races. This makes translating legacy system programs from C to Rust a promis-
+ing approach to enhance their reliability. Since manual code translation is time-consuming, it
+is desirable to automate the translation. To yield satisfactory results, the translator should have
+the ability to perform type migration, i.e., removing C types and introducing Rust types in the
+code. In this work, we aim to automatically port an entire C program to Rust by translating
+each C function to a Rust function with a signature containing proper Rust types through type
+migration. This goal is challenging because (1) type migration cannot be achieved through
+syntactic mappings between type names, and (2) after type migration, function bodies should
+be correctly restructured based on the precise understanding of the functions’ behavior. To
+address these difﬁculties, we leverage large language models (LLMs), which possess knowl-
+edge of program semantics and programming idioms. However, naïvely instructing LLMs to
+translate each function produces unsatisfactory Rust code, containing unmigrated or improp-
+erly migrated types and a huge number of type errors. To resolve these issues, we propose
+three techniques: (1) generating candidate signatures, (2) providing translated callees’ signa-
+tures to LLMs, and (3) iteratively ﬁxing type errors using compiler feedback. Our evaluation
+shows that the proposed approach yields a 63.5% increase in migrated types and a 71.5%
+decrease in type errors compared to the baseline (the naïve LLM-based translation) with
+modest performance overhead.
+Keywords Rust · Code translation · Type migration · Large language model
+1 Introduction
+Rust, a relatively new system programming language, tackles the limitations of C by empha-
+sizing both performance and reliability (Matsakis and Klock 2014; Rust 2022).
+Communicated by: Justyna Petke
+B Jaemin Hong
+jaemin.hong@kaist.ac.kr
+Sukyoung Ryu
+sryu.cs@kaist.ac.kr
+1
+School of Computing, KAIST, Daejeon 34141, South Korea
+123
+3
+Page 2 of 38
+Empirical Software Engineering (2025) 30 :3
+C programs often encounter invalid memory accesses and concurrency bugs, such as data
+races, even after passing type checking. This has led to legacy system programs written in C
+suffering from severe bugs and security vulnerabilities (Chen et al. 2011). Conversely, Rust
+provides a type system and library types that are formally proven to ensure the absence of
+memory bugs and data races (Jung et al. 2017).
+Due to the advantages of Rust, the translation of legacy system programs from C to
+Rust emerges as a promising approach to enhance their reliability. Developers can unveil
+previously unknown bugs in their legacy codebases by rewriting the existing C code in Rust
+and type-checking it Hutt (2021). This approach also mitigates the risk of introducing new
+bugs while incorporating additional features into the software following the transition to
+Rust.
+Recognizing this potential, the system programming community has embraced this prac-
+tice, starting the translation of critical system programs to Rust. Mozilla’s development of
+Servo, a web browser written in Rust, is a prime example, as modules from Servo have
+replaced those of Firefox (Goregaokar 2017). Furthermore, Linux has introduced support for
+Rust in kernel development with its recent release (De Simone 2022).
+Since manual code translation requires signiﬁcant efforts from programmers, automating
+the translation process is highly desirable. However, automatic C-to-Rust translation presents
+challenges beyond merely rewriting C code using Rust syntax. It necessitates a deep under-
+standing of the code and the ability to perform type migration, i.e., removing C types and
+introducing Rust types. Although it is still possible to use C types in Rust code, doing so
+compromises the safety guarantees of the Rust type checker. Rust introduces new types that
+do not exist in C, and safety can be ensured by utilizing these types. Therefore, to maximize
+the beneﬁts of translation, the translator must appropriately migrate types.
+In this work, we focus on the problem of migrating types in function signatures (parameter
+and return types) during automatic C-to-Rust translation. Our goal is to port an entire C
+program to Rust by translating each C function to a Rust function with a signature containing
+appropriate Rust types. Although types in function bodies also require migration, migrating
+types in signatures already poses several challenges. This work makes a signiﬁcant step
+towards a type-migrating translation by addressing the difﬁculties in signature type migration.
+The ﬁrst challenge is that type migration cannot be achieved through syntactic mappings
+between type names. This hinders the adoption of existing API mapping mining tech-
+niques (Zhong et al. 2010; Nguyen et al. 2014), which automatically extract type mappings
+from existing codebases. API mapping mining has proven useful for Java-to-C# translation
+due to the one-to-one correspondence between most Java types and their C# counterparts.
+Once the mappings are constructed, a translator can migrate types by syntactically replac-
+ing a Java type with its corresponding C# type. In contrast, C-to-Rust translation involves
+an m-to-n correspondence. Depending on the context, a single C type can be migrated to
+multiple Rust types, and multiple C types can be migrated to a single Rust type. To migrate
+types, a translator must understand the semantics of functions and choose proper Rust types
+according to Rust idioms.
+The second challenge arises from restructuring the bodies of a function and its callers
+after migrating types in the signature. Restructuring bodies requires a precise understanding
+of how parameters are used and how the return value is constructed in the function, as well
+as how arguments are constructed and the return value is used in the caller. This cannot be
+accomplished by simply replacing function names used by library function calls.
+Due to these difﬁculties, existing C-to-Rust translators exhibit signiﬁcantly limited type
+migration capabilities. They focus only on a few Rust types by using static analysis to decide
+whether these types can be introduced in signatures. For example, C2Rust (Wingerter 2022)
+123
+Empirical Software Engineering (2025) 30 :3
+Page 3 of 38
+3
+introducesthenevertype(Rust2023d);Laertes(Emreetal.2021, 2023)and Crown(Zhang
+et al. 2023) introduces pointer types; and Concrat (Hong and Ryu 2023) introduces guard
+types. Even when used all together, they introduce less than ten Rust types as a result of type
+migration, leaving most C types unmigrated in the signatures.
+Although these techniques have shown promising results for their target Rust types, this
+approach of utilizing specialized static analysis for each of Rust’s numerous types is imprac-
+tical. Rust offers over 600 types, comprising primitive and library types (Rust 2023b). In our
+investigation of ten most-starred Rust projects on GitHub, we found that Rust programmers
+employ at least 120 of these types in function signatures. Given the challenges in the devel-
+opment of the existing tools, designing static analysis for over a hundred remaining Rust
+types would demand tremendous research efforts.
+To address this problem, this work proposes leveraging large language models (LLMs),
+such as ChatGPT (Ouyang et al. 2022; OpenAI 2022), for C-to-Rust translation. LLMs are
+trained on vast collections of human-written code, providing an intuitive understanding of
+program semantics and programming idioms. This understanding includes knowledge of
+which Rust type should replace a certain C type in a signature. Consequently, LLMs have
+the potential to translate C functions to Rust while migrating the types in their signatures.
+Unfortunately, simply requesting LLMs to translate each C function does not yield satis-
+factory results for various reasons. First, they often retain a C type as it is or migrate a C type
+to a Rust type not following Rust idioms. Second, they frequently fail to properly restructure
+the function bodies due to the lack of information about how the types in the signatures of
+their callees are migrated. Third, since current LLMs have limited ability to handle formal
+reasoning tasks, they often produce code that does not adhere to Rust’s strict typing rules.
+These problems collectively result in generating Rust functions with unmigrated or improp-
+erly migrated types and a huge number of type errors. Such results signiﬁcantly harm the
+usability of the translator, as programmers have to manually migrate more types and ﬁx type
+errors to obtain safe and compilable Rust code. Therefore, naïvely applying LLMs to the type
+migration problem does not form an effective solution. We need techniques to effectively
+utilize LLMs for C-to-Rust translation by bringing out their capabilities at the maximum.
+As a solution, we propose techniques to address these limitations and achieve effective
+type-migrating C-to-Rust translation using LLMs. First, to increase the possibility of migrat-
+ing each C type to a proper Rust type, we explicitly instruct the LLM to perform the following
+steps: (1) generate multiple candidate Rust signatures for each C function; (2) translate the
+function using each candidate signature; and (3) select the most idiomatic translation. Second,
+to facilitate proper restructuring of function bodies, we translate callees before their callers
+and provide the translated callees’ signatures to the LLM when translating the callers. Third,
+to aid the LLM in producing code that adheres to the typing rules, we leverage compiler
+feedback. When the compiler suggests a ﬁx in an error message, we apply it to the code;
+otherwise, we provide the error message to the LLM, enabling it to generate ﬁxed code. Our
+techniques allow the translator to produce Rust code with more migrated types and fewer
+type errors compared to the naïve application of LLMs, signiﬁcantly reducing the burden on
+programmers for manual code ﬁxes after automatic translation.
+Overall, our contributions are as follows:
+– We propose using LLMs for type-migrating C-to-Rust translation and identify the
+challenges in this approach. We also propose techniques to address these challenges.
+(Section 3)
+– We concretize the proposed approach as a tool, Tymcrat (Type-migrating C-to-Rust
+automatic translator), and evaluate it with 39 GNU programs written in C. We observe
+123
+3
+Page 4 of 38
+Empirical Software Engineering (2025) 30 :3
+a 63.5% increase in migrated types and a 71.5% decrease in type errors compared to the
+baseline (the naïve LLM-based translation) with modest performance overhead. (Sec-
+tion 4)
+We then discuss related work (Section 5) and conclude (Section 6).
+2 Background
+In this section, we explain the difﬁculties of type migration for function signatures in C-to-
+Rust translation (Section 2.1) and discuss the limitations of exsiting approaches (Section 2.2).
+2.1 Difficulties of Type Migration
+Type migration in C-to-Rust translation is challenging for various reasons. The primary
+issue arises from the m-to-n correspondence between C and Rust types, making it difﬁcult
+to determine the appropriate Rust type to replace a given C type. Even worse, a type may
+change its location in the signature during migration. To illustrate this, we present two C
+functions with the same pointer type in their signatures and their respective translations. In
+one function, the pointer type should be migrated to a reference type; in the other, it should
+be migrated to an Option type, while also adjusting its location.
+We ﬁrst see a case where a C point

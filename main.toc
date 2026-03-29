@@ -1,0 +1,26 @@
+\babel@toc {brazilian}{}\relax 
+\contentsline {section}{\numberline {1}Introdução}{4}{}%
+\contentsline {section}{\numberline {2}Fundamentação Teórica}{4}{}%
+\contentsline {subsection}{\numberline {2.1}Taxonomias e estratégias clássicas de modernização}{5}{}%
+\contentsline {subsection}{\numberline {2.2}Migração para nuvem e microsserviços}{5}{}%
+\contentsline {subsection}{\numberline {2.3}Processos e \emph {frameworks} de modernização}{5}{}%
+\contentsline {subsection}{\numberline {2.4}Engenharia reversa orientada a modelos}{5}{}%
+\contentsline {subsection}{\numberline {2.5}Inteligência artificial aplicada à modernização}{6}{}%
+\contentsline {section}{\numberline {3}Problematização}{6}{}%
+\contentsline {section}{\numberline {4}Enquadramento Epistemológico e Perguntas de Pesquisa}{7}{}%
+\contentsline {subsection}{\numberline {4.1}Domínio de conhecimento e epistemologia}{7}{}%
+\contentsline {subsection}{\numberline {4.2}Objeto de pesquisa}{7}{}%
+\contentsline {subsection}{\numberline {4.3}Perguntas de pesquisa}{8}{}%
+\contentsline {subsection}{\numberline {4.4}Correlação entre Computação e Sociedade}{8}{}%
+\contentsline {section}{\numberline {5}Métodos na Literatura}{8}{}%
+\contentsline {subsection}{\numberline {5.1}Eixo 1: Estratégias baseadas em regras e engenharia reversa}{8}{}%
+\contentsline {subsection}{\numberline {5.2}Eixo 2: Abordagens baseadas em LLMs}{8}{}%
+\contentsline {subsection}{\numberline {5.3}Eixo 3: Abordagens híbridas e multi-agente}{9}{}%
+\contentsline {section}{\numberline {6}Modelagem e Hipótese}{9}{}%
+\contentsline {subsection}{\numberline {6.1}Conceitos e relações}{9}{}%
+\contentsline {subsection}{\numberline {6.2}Fatores e variáveis}{9}{}%
+\contentsline {subsection}{\numberline {6.3}Simplificações e limites}{9}{}%
+\contentsline {subsection}{\numberline {6.4}Hipótese}{10}{}%
+\contentsline {subsection}{\numberline {6.5}Cenário de investigação}{10}{}%
+\contentsline {section}{\numberline {7}Direções da Proposta e Comunidade Alvo}{10}{}%
+\contentsline {section}{\numberline {8}Considerações Finais}{10}{}%

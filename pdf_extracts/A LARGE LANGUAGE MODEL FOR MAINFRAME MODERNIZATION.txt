@@ -1,0 +1,158 @@
+Pages: 16
+================================================================================
+Technical Report
+XMainframe: A LARGE LANGUAGE MODEL FOR
+MAINFRAME MODERNIZATION
+Anh T. V. Dau, Hieu Trung Dao, Anh Tuan Nguyen, Hieu Trung Tran
+Phong X. Nguyen, Nghi D. Q. Bui∗
+FPT Software AI Center, Vietnam
+https://github.com/FSoft-AI4Code/XMainframe
+ABSTRACT
+Mainframe operating systems, despite their inception in the 1940s, continue to sup-
+port critical sectors like finance and government. However, these systems are often
+viewed as outdated, requiring extensive maintenance and modernization. Address-
+ing this challenge necessitates innovative tools that can understand and interact
+with legacy codebases. To this end, we introduce XMainframe, a state-of-the-art
+large language model (LLM) specifically designed with knowledge of mainframe
+legacy systems and COBOL codebases. Our solution involves the creation of an
+extensive data collection pipeline to produce high-quality training datasets, en-
+hancing XMainframe ’s performance in this specialized domain. Additionally, we
+present MainframeBench, a comprehensive benchmark for assessing mainframe
+knowledge, including multiple-choice questions, question answering, and COBOL
+code summarization. Our empirical evaluations demonstrate that XMainframe con-
+sistently outperforms existing state-of-the-art LLMs across these tasks. Specifically,
+XMainframe achieves 30% higher accuracy than DeepSeek-Coder on multiple-
+choice questions, doubles the BLEU score of Mixtral-Instruct 8x7B on question
+answering, and scores six times higher than GPT-3.5 on COBOL summarization.
+Our work highlights the potential of XMainframe to drive significant advancements
+in managing and modernizing legacy systems, thereby enhancing productivity and
+saving time for software developers.
+1
+INTRODUCTION
+Large Language Models for code (CodeLLMs) excel in processing and understanding source code
+across various programming languages such as Python, C++, Java, C#, Rust, Go, etc., as well as
+descriptive texts Qin et al. (2023); Touvron et al. (2023); Roziere et al. (2023); Jiang et al. (2024);
+Team (2024); Manh et al. (2023); Zheng et al. (2024); Li et al. (2023); Wang et al. (2023b); Feng
+et al. (2020); Wang et al. (2021); Bui et al. (2023). Their ability to recognize patterns, syntax, and
+semantics makes them highly effective at tasks such as code completion, bug detection, and generating
+human-readable explanations. These models can bridge the gap between code and documentation by
+comprehending and generating natural language descriptions
+Mainframe Modernization: Mainframe software systems are crucial to the daily operations of many
+of the world’s largest corporations, including numerous Fortune 1000 companies. These systems are
+used extensively in domains such as banking, finance, and government, where they manage large-
+scale user bases and applications. Despite their origins in the 1950s, COBOL (Common Business
+Oriented Language) remains widely used in mainframe applications. It is estimated that over 220
+billion lines of COBOL code are currently in use, with 1.5 billion lines written annually Taulli (2020).
+Additionally, COBOL systems manage USD 3 trillion in commerce daily Cassel (2017). However,
+the retirement of many COBOL developers and mainframe experts poses a significant challenge for
+maintaining and modernizing these systems. In 2014, American Banker reported that banks face
+difficulties in attracting young tech talent and there is a shortage of professionals with mainframe and
+COBOL skills Crosman (2014). This highlights the urgent need for innovative solutions to bridge the
+∗Corresponding author: Nghi D. Q. Bui (nghibdq@fpt.com)
+1
+arXiv:2408.04660v3  [cs.CL]  26 Aug 2024
+Technical Report
+gap between legacy COBOL systems and modern technologies, denoted as mainframe modernization.
+There is recent interest in adapting mainstream CodeLLMs to modernize legacy systems written in
+aging languages like COBOL into modern languages such as C++ and Java to address the shortage
+and retirement of COBOL developers and mainframe experts.
+Challenges: Integrating mainstream CodeLLMs into current mainframe systems for modernization
+presents significant challenges:
+• Limited training on mainframe languages: Existing CodeLLMs, despite being trained on a vast
+array of languages (both natural languages and programming languages), are not properly trained
+on languages that run on mainframes, such as COBOL. The amount of COBOL code available on
+the Internet is much smaller compared to other languages, resulting in low-quality understanding
+and reasoning of COBOL code by these models Puri et al. (2021).
+• Lack of proper benchmarks: There is a lack of proper benchmarks to evaluate the quality of
+the results provided by the LLMs due to the absence of comprehensive documentation and clear
+business goals for such systems. This makes it difficult to measure the effectiveness and reliability
+of CodeLLMs when applied to mainframe modernization tasks.
+• Complexity beyond code generation: Existing CodeLLMs are trained mostly for code generation,
+which is also the most popular use case when adapting CodeLLMs into software engineering tasks.
+However, the nature of mainframe modernization does not prioritize COBOL code generation, as
+organizations want to modernize or migrate their systems to other languages. As such, CodeLLMs
+are required to pursue knowledge beyond code generation to effectively modernize such systems.
+These challenges underscore the need for specialized approaches when applying CodeLLMs to
+mainframe modernization. To better understand the potential of CodeLLMs in addressing these
+challenges, it is crucial to examine the critical tasks in mainframe software systems from a business-
+oriented perspective:
+• Mainframe System Understanding: Managing the complexity of mainframe systems requires a
+deep understanding of their operations. System managers must comprehend the reasons, functions,
+and methods behind these operations. This task is challenging due to the vast size of the systems,
+lack of design documents, limited human expertise, and the low expressiveness of legacy code.
+CodeLLMs can assist by providing automated question-answering systems that analyze these
+systems and provide accurate answers to managers’ inquiries. These systems can synthesize
+information from vast amounts of code and documentation, making it easier for managers to gain
+insights into system operations.
+• Legacy Code Interpretation: Developers today face significant challenges when working with
+code written in outdated and legacy languages. These legacy systems often lack comprehensive
+documentation, making it difficult to understand the original intent and functionality of the code.
+Additionally, the original developers may no longer be available, creating a substantial knowledge
+gap. To address this, AI systems that assist developers in interpreting legacy codebases must be
+capable of understanding code at a repository-level scale Phan et al. (2024); Zhang et al. (2023a); Liu
+et al. (2024). Such tools can provide accurate summaries and descriptions of legacy code, enabling
+developers to work with these systems more effectively. By generating detailed explanations
+and summaries, CodeLLMs help bridge the knowledge gap, facilitating the interpretation and
+maintenance of complex legacy code.
+• System Maintenance: Given the business-critical nature of mainframe systems, maintenance and
+upgrades are frequent and crucial. Developers need to integrate new features into existing systems,
+but limited knowledge of the existing system’s architecture, codebase, and interfaces can lead
+to errors, inefficiencies, and longer development times. CodeLLMs can analyze the system and
+suggest code modifications, providing developers with deeper insights into the system’s structure.
+This ensures consistency, reduces the likelihood of introducing bugs, and accelerates development
+processes. CodeLLMs can also predict potential issues and offer solutions, enhancing the overall
+maintenance process.
+• Accurate Assessment of Migrated Modules: Ensuring the correctness and functionality of
+modules that have been migrated from COBOL to modern programming languages is crucial.
+While manual efforts can facilitate this translation, verifying that the migrated code faithfully
+replicates the behavior of the original COBOL modules is essential. The absence of rigorous
+2
+Technical Report
+assessment mechanisms may lead to errors and system failures. Given the mission-critical nature
+of mainframe applications in sectors like banking, finance, and government, automated validation
+and verification tools powered by LLMs are necessary. These tools can compare the original
+and migrated code, identify discrepancies, and ensure that the new modules meet the required
+specifications and business logic. Effective assessment minimizes the risk of introducing bugs and
+ensures a smooth transition, preserving the integrity of the system’s operations.
+Contributions: As we believe that the current mainstream CodeLLMs do not possess sufficient
+knowledge to address the challenges of mainframe modernization, we propose XMainframe, a
+foundation language model for code that is specialized with knowledge in mainframe systems.
+This model can serve as the foundational knowledge base, offering specific capabilities related to
+mainframe modernization tasks, such as understanding and summarizing COBOL code better than
+other models. It also has the capability to reason and answer questions related to mainframe systems
+more effectively due to the rigorous training process using our specific pipeline to collect data related
+to mainframes and COBOL. In addition, we introduce MainframeBench, a benchmark to evaluate
+mainframe knowledge for LLMs that includes three subtasks: Multiple Choice Questions (MCQ),
+Question Answering, and COBOL code summarization. In our evaluation pipeline, XMainframe
+significantly outperforms other state-of-the-art CodeLLMs such as DeepSeek-Coder Guo et al. (2024)
+and Mixtral-Instruct 8x7B Jiang et al. (2023) on MainframeBench. In summary, our work makes the
+following contributions:
+1. We introduce XMainframe, a state-of-the-art LLMs for mainframe operating systems and COBOL
+legacy code.
+2. XMainframe is built on top of DeepSeek-Coder and is available in two versions:
+• XMainframe-base: the foundation model specifically designed for mainframe systems and
+COBOL codebases.
+• XMainframe-instruct: the instruction-tuned model for understanding mainframe instructions
+and COBOL programs.
+3. We propose a data collection pipeline within XMainframe to produce high-quality datasets. This
+pipeline enhances XMainframe ’s capabilities to leverage knowledge for understanding this
+particular domain.
+4. We provide MainframeBench, a standard benchmark for mainframe knowledge, which includes
+three subtasks: Multiple Choice Questions, Question Answering, and COBOL code summariza-
+tion.
+5. In our benchmark evaluation, XMainframe outperforms state-of-the-art publicly available LLMs
+on all three tasks. Specifically, our instruction-tuned XMainframe surpasses DeepSeek-Coder-
+instruct with a 30% increase in accuracy on the multiple-choice question set. For question
+answering, XMainframe achieves a BLEU score of 22.02, which is double that of Mixtral-Instruct
+8x7B and five times better than DeepSeek-Coder-instruct 33B. Additionally, the BLEU score of
+our LLM on the COBOL summarization task is six-fold that of GPT 3.5 and other open code
+LLMs.
+2
+RELATED WORK
+2.1
+CODE LARGE LANGUAGE MODELS
+Numerous Code-LLMs have been trained on massive datasets, leading to significant advancements
+across various coding tasks, including code generation Roziere et al. (2023); Touvron et al. (2023);
+Li et al. (2023); Jiang et al. (2024); Feng et al. (2020), code summarization Ahmed & Devanbu
+(2022); Lu et al. (2021); Gao et al. (2023); Su & McMillan (2024); To et al. (2023); Bui & Jiang
+(2018); Nguyen et al. (2022), and program repair Xia & Zhang (2022); Wei et al. (2023); Xia et al

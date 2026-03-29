@@ -1,0 +1,254 @@
+Pages: 9
+================================================================================
+0740-7459/99/$10.00 © 1999 IEEE
+September/ October 1999
+IEEE Software
+1 0 3
+Nuts
+Nuts
+Bolts
+Bolts
+egacy information systems are typically the backbone of an organization’s
+information ﬂow and the main vehicle for consolidating business infor-
+mation. They are thus mission critical, and their failure can have a serious
+impact on business.1 In fact, a LIS can be deﬁned as “any information sys-
+tem that signiﬁcantly resists modiﬁcation and evolution.”2 They can cause host or-
+ganizations several problems:
+♦LISs usually run on obsolete hardware that is slow and expensive to maintain.
+♦Software maintenance can also be expensive, because documentation and
+understanding of system details is often lacking and tracing faults is costly and time-
+consuming.
+♦A lack of clean interfaces makes integrating LISs with other systems difﬁcult.
+♦LISs are also difﬁcult, if not impossible, to extend.
+Jesús Bisbal, Deirdre Lawless, Bing Wu, and Jane Grimson,
+TRINITY COLLEGE DUBLIN
+NUTS & BOLTS: Karl Wiegers and Dave Card, editors • kwiegers@acm.org / card@computer.org
+L
+A legacy information system represents a massive, long-term
+business investment. Unfortunately, such systems are often brittle,
+slow, and nonextensible. Capturing legacy system data in a way
+that can support organizations into the future is an important 
+but relatively new research area. The authors offer an overview 
+of existing research and present two promising methodologies 
+for legacy information system migration.
+Legacy Information
+Systems: Issues 
+and Directions
+Several solutions have been proposed to these
+problems. These solutions fall generally into three
+categories: redevelopment, which rewrites existing
+applications; wrapping, which provides a new in-
+terface to a component, making it more easily ac-
+cessible by other software components; and migra-
+tion, which moves the LIS to a more flexible
+environment, while retaining the original system’s
+data and functionality.
+Given the scale, complexity, and risk of failure in
+LIS projects, a well deﬁned, easily implemented, and
+detailed methodology is essential to project suc-
+cess. However, few comprehensive LIS migration
+methodologies are available, and a general ap-
+proach has yet to be agreed on.Existing approaches
+are either too high level or have yet to be applied in
+practice.3–5Although partial solutions such as wrap-
+ping are widely adopted, such solutions are short-
+term and can actually complicate LIS maintenance
+and management over the long term. On the other
+hand, redevelopment approaches tend to be too
+risky for most organizations. We thus advocate mi-
+gration as a sound strategy for contending with LISs.
+Here, we offer an overview of existing LIS strategies,
+then discuss migration issues and present two
+promising approaches for migrating LIS data.
+LIS COPING STRATEGIES
+Figure 1 shows different approaches commonly
+used to cope with LISs. We add maintenance only
+for completeness,because it is part of every system’s
+life cycle. In fact, if a software system can be main-
+tained within an acceptable budget it is usually not
+considered a LIS.6 As the figure shows, each ap-
+proach varies in terms of changes required and costs
+and risks involved.Redevelopment leads to the most
+changes (system revolution) and wrapping the least
+(system evolution).
+However, given a concrete LIS problem, it is not
+always possible to categorize the solution accord-
+ing to one approach. For example, wrapping can be
+seen as a maintenance activity that aims to make
+other components oblivious to changes in the
+wrapped component; migration can involve wrap-
+ping part of the system, maintaining another part,
+and redeveloping still another, and so on. Thus, al-
+though we describe these approaches as being ap-
+plied at a system level, they are typically applied at
+a component level.
+We divide the various approaches into three
+general categories. The first, redevelopment,
+requires the LIS to be shut down either during de-
+velopment or during cut-over to the replacement
+system. In this category, we include both redevel-
+opment and reengineering, as the sidebar “Clas-
+sifying Terms”explains. The second approach, wrap-
+ping, is less drastic, but often serves only as a
+short-term solution. The third approach, migration,
+is a middle ground, offering a long-term solution
+while mitigating the risk of system shutdown.
+1 0 4
+IEEE Software
+September/ October 1999
+Nuts
+Nuts
+Bolts
+Bolts
+Wrapping
+Maintenance
+Migration
+Redevelopment
+System
+evolution
+System
+revolution
+Number
+of changes
+to legacy
+(−)      Impact on system      (+)
+Operational activity
+Figure 1. Solutions to LIS problems range from the relatively mild
+wrapping to redevelopment, which can completely change the sys-
+tem or create an entirely new system.
+Much research and consulting attention has been given to the problem of organizations attempting to reinvent themselves.
+But what about those whose businesses are successful but need to adapt to meet the challenges of evolving technology and
+market requirements? Many of these organizations have substantial investments in legacy information systems. Replacing
+these systems involves not only the direct ﬁnancial cost of software development but also the expense of rediscovering their
+accumulated knowledge about business rules and processes.This article describes several practical approaches to leverag-
+ing an organization’s legacy investments so that it can evolve, rather than having to reinvent itself entirely.
+David N. Card and Karl Wiegers, Nuts & Bolts editors
+Redevelopment
+Redevelopment, commonly referred to as Big
+Bang and also known as Cold Turkey,2redevelops the
+LIS from scratch using a new hardware platform and
+modern architecture, tools, and databases. As an ex-
+ample, the Renaissance research project is aimed at
+developing a systematic method for system evolu-
+tion and reengineering.4 The project deﬁnes a set of
+activities and tasks to support an overall reengineer-
+ing project and the control ﬂow between the identi-
+ﬁed activities, which drives the cooperation among
+tasks. Renaissance identiﬁes generic activities that
+can be specialized for both the organization and the
+system it is implementing.
+Scott Tilley proposes a high-level framework for
+LIS reengineering from several perspectives.3 For
+each perspective, Tilley divides the reengineering
+problem into phases, listing pertinent issues for
+each one. Although this approach does offer some
+guidance, it is far too high level to be practically
+applied.
+Narsim Ganti and William Brayman7propose gen-
+eral guidelines for transforming from a centralized
+legacy environment to a distributed environment.In
+this approach, select business processes are reengi-
+neered as required and then linked to LISs,which pro-
+vide valued data and business logic to the new en-
+vironment. New applications are then developed to
+ﬁt these processes.This approach recognizes that LIS
+migration should cause as little disruption as possi-
+ble in the current business environment.However,it
+is not clear how cut-over to a separately developed
+target system would be handled.
+In reality, the risk of failure is usually too great for
+organizations to seriously contemplate a redevel-
+opment approach. Another very real concern stems
+from the fact that technology and business require-
+ments are constantly changing. Thus, at the end of
+a long process,an organization might ﬁnd itself with
+a redeveloped system based on obsolete technol-
+ogy that no longer meets its business needs.
+Wrapping
+Given the drawbacks of redevelopment, many
+organizations are forced to seek alternative ways to
+cope with their LISs. Most practical solutions focus
+on wrapping, which surrounds existing data, indi-
+vidual programs,application systems,and interfaces
+with new interfaces. In essence, this gives old com-
+ponents new operations or a “new and improved”
+look.6The wrapped component acts as a server,per-
+forming some function required by an external
+client that does not need to know how the service
+is implemented.8 Wrapping lets organizations reuse
+well-tested components that they trust and lever-
+age their massive investments in the LIS.
+The most widely used implementation of wrap-
+ping is screen scraping, which replaces a LIS’s char-
+acter-based front end with a client-based graphical
+user interface.1 Implementing the GUI cheaply and
+effectively leverages legacy data and lets users em-
+ploy common graphical data manipulation tools to
+September/ October 1999
+IEEE Software
+1 0 5
+C L A S S I F Y I N G T E R M S
+Although “reengineering” is often used as a synonym for migra-
+tion,1,2 we include it in the redevelopment category as most reengi-
+neering efforts propose complete system reimplementation. In our
+view, to reengineer a system is to examine (understand) and alter a sys-
+tem so as to reconstitute it in a new form.3 Thus, reengineering ulti-
+mately leads to an (almost) complete reimplementation of the LIS.4–6
+The resulting system might or might not run in a different computing
+environment.Also,although redevelopment involves developing a sys-
+tem from scratch, it requires a thorough understanding of the existing
+system and thus involves many reengineering activities.
+We thus view reengineering as closer to redevelopment than to mi-
+gration, which aims to avoid the long and costly implementation
+process. Migration seeks to reuse as much of the LIS as possible, in-
+cluding implementation, design, speciﬁcation, and requirements. Also,
+the target system resulting from a migration process runs in a different
+computing environment, whether it is a different programming lan-
+guage or a completely new architecture and technology.
+If most of the LIS must be discarded, the engineer will be facing a
+redevelopment project, not a migration project. Ultimately, in our view,
+reengineering is not a solution to the LIS problem per se, but rather a
+technology to be used in migration or redevelopment projects.
+REFERENCES
+1. H.M. Sneed, “Encapsulating Legacy Software for Use in Client/Server Systems,”
+Proc. Third Working Conf. Reverse Eng., IEEE Computer Society Press, Los
+Alamitos, Calif., 1996, pp. 104–119.
+2. D. Aebi, “Data Reengineering: A Case Study,” C.J. van Rijsbergen, ed., Proc.
+Advances in Databases and Information Systems (ADBIS97), Springer Verlag,
+Berlin, 1997.
+3. E.J. Chikofsky and J.H. Cross II, “Reverse Engineering and Design Recovery: A
+Taxonomy,” IEEE Software, Jan./Feb. 1990, pp. 13–17.
+4. N. Ganti and W. Brayman, Transition of Legacy Systems to a Distributed
+Architecture, John Wiley and Sons, New York, 1995.
+5. S.R. Tilley and D.B. Smith, Perspectives on Legacy System Reengineering,
+Software Eng. Inst., Carnegie Mellon Univ., Pittsburgh, 1996.
+6. “Renaissance Project—Methods and Tools for the Evolution and
+Reengineering of Legacy Systems,” Esprit Project, Lancaster University,
+Lancaster, UK, 1997; http://www.comp.lancs.ac.uk/computing/research/cseg/
+projects/renaissance/RenaissanceWeb/ (current, July 1999).
+Nuts
+Nuts
+Bolts
+Bolts
+input data and process system output.
+Despite screen scraping’s commercial success, it
+is still very much a short-term solution.Implementing
+a GUI in a LIS does not address many of the serious
+problems such systems face, including overloading,
+static functionality, and high maintenance costs. In
+many cases,screen scraping actually compounds an
+organization’s maintenance problems, as the func-
+tionally superﬂuous screen-scraping software will it-
+self require maintenance.
+MIGRATION
+When redevelopment is unacceptably risky and
+wrapping is unsuitable,migrating the LIS to an open
+environment can be the best alternative. Although
+it is a much more complex undertaking than wrap-
+ping, if successful, migration’s long-term benefits
+are also greater. For example, migration offers more
+ﬂexibility,better system understanding,easier main-
+tenance, and reduced costs.
+Although migrating LISs is a major research and
+business issue, there are few comprehensive ap-
+proaches to migration. Given th

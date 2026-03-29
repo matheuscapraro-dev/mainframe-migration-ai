@@ -1,4 +1,4 @@
-\documentclass[12pt]{article}
+\documentclass[12pt,a4paper]{article}
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
@@ -10,15 +10,13 @@
 \providecommand{\inst}[1]{\textsuperscript{#1}}
 \providecommand{\email}[1]{\texttt{#1}}
 
-\sloppy
+\title{Framework de Orquestração de LLMs para\\Modernização de Sistemas Legados Mainframe}
 
-\title{Modernização de Sistemas Mainframe COBOL\\com Inteligência Artificial}
-
-\author{Matheus Capraro\inst{1}}
+\author{Matheus Capraro\inst{1} \and Ana Cristina Barreiras Kochem Vendramin\inst{1}}
 
 \address{Programa de Pós-Graduação em Computação Aplicada (PPGCA)\\
-  Universidade Tecnológica Federal do Paraná (UTFPR) -- Curitiba, PR -- Brasil
-  \email{matheuscapraro@alunos.utfpr.edu.br}
+  Universidade Tecnológica Federal do Paraná (UTFPR) -- Curitiba, PR -- Brasil\\
+  \email{matheuscapraro@alunos.utfpr.edu.br} \quad \email{criskochem@utfpr.edu.br}
 }
 
 \begin{document}
@@ -26,247 +24,273 @@
 \maketitle
 
 \begin{resumo}
-Sistemas mainframe programados em COBOL seguem sustentando operações
-críticas em setores como o financeiro e o governamental, processando
-grande parte das transações bancárias realizadas diariamente no mundo.
-Estima-se que mais de 220 bilhões de linhas de código COBOL permaneçam
-em produção. Apesar dessa relevância, esses sistemas enfrentam problemas
-crescentes: a escassez de profissionais que dominam a linguagem, os
-custos elevados de manutenção e a dificuldade de integração com
-plataformas modernas como nuvem e microsserviços. As abordagens
-tradicionais de migração --- como reescrita manual, encapsulamento e
-reengenharia dirigida por modelos --- são caras, demoradas e sujeitas
-à perda de lógica de negócio. Nos últimos anos, o avanço da inteligência
-artificial, sobretudo dos modelos de linguagem de grande escala (LLMs),
-trouxe possibilidades novas para automatizar a compreensão e a tradução
-de código legado. Este trabalho propõe investigar como técnicas de IA
-podem ser empregadas na modernização de sistemas mainframe COBOL da IBM,
-com foco na preservação da lógica de negócio e na redução dos riscos
-associados à migração. O domínio de conhecimento situa-se entre a
-Engenharia de Software e a Inteligência Artificial Aplicada. A pergunta
-de pesquisa central é: de que forma a IA pode contribuir para uma
-migração eficaz de sistemas COBOL para plataformas modernas, mantendo a
-integridade da lógica de negócio original? A fundamentação bibliográfica
-parte de trabalhos consolidados sobre sistemas legados, engenharia reversa
-dirigida por modelos, migração para microsserviços e estratégias de
-migração para nuvem.
+Sistemas legados baseados em COBOL, executados em arquiteturas
+mainframe, sustentam infraestruturas de grande relevância social, porém
+apresentam resistência crescente à modificação. Este trabalho propõe o
+desenvolvimento e a avaliação de um \emph{framework} de orquestração de
+modelos de linguagem de grande escala (LLMs) para apoiar a modernização
+automatizada dessas aplicações. O \emph{framework} é concebido como um
+\emph{pipeline} estruturado, agnóstico a modelos, no qual agentes
+especializados são coordenados para executar tarefas de compreensão de
+código legado, geração de documentação, extração de regras de negócio e
+transformação guiada por \emph{templates} arquiteturais --- abrangendo
+tanto o código-fonte quanto as estruturas de base de dados associadas.
+O objetivo é investigar em que medida a orquestração de múltiplos LLMs,
+aliada a estratégias de decomposição de tarefas, validação intermediária
+e uso de \emph{templates}, pode melhorar a qualidade, consistência e
+confiabilidade do processo de modernização.
 \end{resumo}
 
-\textbf{Palavras-chave:} sistemas legados, COBOL, mainframe, inteligência
-artificial, migração de software
+\begin{abstract}
+COBOL-based legacy systems running on mainframe architectures underpin
+infrastructures of great social relevance yet exhibit increasing
+resistance to modification. This paper proposes the development and
+evaluation of a large language model (LLM) orchestration framework to
+support the automated modernization of such applications. The framework
+is conceived as a model-agnostic structured pipeline in which
+specialized agents are coordinated to perform legacy code comprehension,
+documentation generation, business rule extraction, and transformation
+guided by architectural templates --- encompassing both source code and
+associated database structures. The goal is to investigate the extent to
+which the orchestration of multiple LLMs, combined with task
+decomposition, intermediate validation, and template-driven
+transformation, can improve the quality, consistency, and reliability of
+the modernization process.
+\end{abstract}
 
-\section{Introdução} \label{sec:intro}
+\textbf{Palavras-chave:} legacy systems, COBOL, mainframe, large
+language models, LLM orchestration, software modernization, multi-agent
+pipeline
 
-A modernização de sistemas legados é um tema consolidado na Engenharia de
-Software, mas que ganhou novo impulso com os avanços recentes em
-inteligência artificial. Um levantamento bibliométrico realizado na Web of
-Science, usando termos relacionados a migração de mainframe, COBOL, sistemas
-legados e inteligência artificial, identificou 220 artigos publicados entre
-1984 e 2026. A produção científica sobre o tema cresceu de forma expressiva
-nos últimos anos: somente em 2024 e 2025 foram publicados 92 artigos, o que
-corresponde a 42\% de todo o corpus. As palavras-chave mais frequentes ---
-\textit{machine learning} (36), \textit{artificial intelligence} (31),
-\textit{legacy systems} (22) e \textit{migration} (14) --- confirmam a
-convergência entre IA e modernização de software como tendência central.
+%% ====================================================================
+\section{Introdução e Problematização} \label{sec:intro}
+%% ====================================================================
 
-Entre os trabalhos mais influentes do campo, destacam-se: a categorização
-das estratégias de modernização de sistemas legados por Bisbal et al.
-\cite{bisbal1999}, o framework de engenharia reversa MoDisco
-\cite{bruneliere2014}, os métodos especializados de migração de De Lucia et
-al. \cite{delucia2008}, as estratégias de migração para nuvem de Zhao e
-Zhou \cite{zhao2014}, e o estudo empírico de Fritzsch et al. sobre migração
-para microsserviços na indústria \cite{fritzsch2019}.
+Sistemas legados, definidos por Bisbal et al. \cite{bisbal1999} como
+sistemas computacionais que resistem significativamente a modificação e
+evolução embora permaneçam desempenhando funções essenciais,
+constituem um problema persistente e multidimensional na Engenharia de
+Software. Dentre esses, sistemas baseados em COBOL executados em
+arquiteturas mainframe representam o caso de maior expressão: estimativas
+indicam que entre 200 e 220 bilhões de linhas de código COBOL
+permanecem em operação ativa, com 1,5 bilhão de novas linhas escritas
+anualmente \cite{dau2024, bandarupalli2025}. Esses sistemas processam
+aproximadamente 30 bilhões de transações diárias e sustentam operações
+críticas em múltiplos setores --- serviços financeiros,
+telecomunicações, saúde, manufatura, seguros e administração pública
+\cite{khandelwal2025, dau2024, melo2025, bandarupalli2025,
+adepoju2024}. De modo ilustrativo, 71\% das empresas listadas na
+Fortune 500 mantêm dependência operacional de plataformas mainframe
+\cite{khandelwal2025}, e levantamento do \emph{Government
+Accountability Office} (GAO) dos Estados Unidos identificou que ao menos
+dez agências federais operam sistemas legados com mais de cinco décadas
+de uso \cite{melo2025}.
 
-Apesar desse volume crescente de pesquisa, a aplicação específica de
-modelos de linguagem de grande escala (LLMs) à tradução e compreensão de
-código COBOL em mainframes IBM ainda é pouco explorada. Este trabalho
-propõe investigar como essas técnicas de IA podem contribuir para a
-modernização desses sistemas, preservando a lógica de negócio e reduzindo
-os riscos da migração.
+A complexidade técnica desses sistemas agrava o problema. Programas
+COBOL em produção acumulam camadas sobrepostas de lógica de negócio
+frequentemente não documentada, com código de apresentação, aplicação e
+acesso a dados fortemente acoplados \cite{delucia2008}. Além da
+complexidade estrutural do código, a própria arquitetura mainframe impõe
+limitações de desempenho: projetados para processamento transacional,
+esses ambientes apresentam latência até 780\% superior à de plataformas
+em nuvem na execução de cargas analíticas, e processamentos em lote
+requerem em média 14,7 horas para tarefas concluídas em 3,5 horas em
+ambientes contemporâneos \cite{khandelwal2025}. Essas limitações
+arquiteturais traduzem-se em custos operacionais elevados: o custo total
+de propriedade de instalações mainframe de médio porte atinge em média
+US\$ 36,5 milhões em cinco anos, com despesas entre US\$ 2.150 e
+US\$ 5.700 por MIPS ao ano \cite{khandelwal2025}.
 
+Esse cenário é agravado por uma crise de capital humano: a força de
+trabalho especializada em COBOL reduziu-se a aproximadamente 5\% dos
+desenvolvedores ativos \cite{bandarupalli2025}, e a aposentadoria
+massiva de especialistas em mainframe produz uma lacuna de conhecimento
+técnico que compromete a capacidade de manutenção
+\cite{dau2024, melo2025}. Organizações alocam entre 60\% e 75\% de
+seus orçamentos anuais de TI exclusivamente à manutenção de sistemas
+mainframe, restringindo recursos para inovação
+\cite{khandelwal2025, bandarupalli2025}. Singh \cite{singh2025}
+documentou que o custo computacional de manutenção desses sistemas
+consome aproximadamente 45\% dos orçamentos de TI, com custo médio
+anual de US\$ 4,7 milhões por organização.
 
-\section{Análise Bibliográfica} \label{sec:biblio}
+Estratégias clássicas de modernização --- encapsulamento
+(\emph{wrapping}), migração incremental e reescrita completa
+\cite{bisbal1999} --- foram progressivamente estendidas para contemplar
+migração para nuvem \cite{zhao2014}, decomposição em microsserviços
+\cite{fritzsch2019, velepucha2023} e \emph{frameworks} de priorização
+baseados em análise de riscos \cite{ponnusamy2023, adepoju2024}. Não
+obstante, todas essas abordagens mantêm dependência substancial de
+intervenção humana especializada --- recurso que, conforme exposto,
+torna-se progressivamente escasso.
 
-Para fundamentar esta pesquisa, foi realizado um levantamento bibliométrico
-a partir da base Web of Science \textit{(WoS)}, combinando termos relativos a
-sistemas legados, migração de mainframe, COBOL e inteligência artificial. O
-corpus resultante contém 220 artigos publicados entre 1984 e 2026, de 843
-autores vinculados a 199 instituições de 67 países, distribuídos em 167
-periódicos. A Figura~\ref{fig:visao_geral} apresenta um resumo dessas
-métricas.
+Nesse contexto, a emergência de modelos de linguagem de grande escala
+(LLMs) especializados em código mainframe --- que superam modelos
+generalistas em tarefas de compreensão e tradução de COBOL
+\cite{lyu2025, dau2024} --- e a evidência de que paradigmas de
+colaboração humano-IA produzem resultados superiores a abordagens
+puramente manuais ou inteiramente automatizadas \cite{melo2024}
+introduzem uma nova perspectiva ao problema. A presente proposta parte
+dessa problemática para investigar o desenvolvimento de um
+\emph{framework} de orquestração de LLMs voltado à modernização
+automatizada de sistemas mainframe COBOL.
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/visao_geral.png}
-\caption{Visão geral do dataset bibliométrico.}
-\label{fig:visao_geral}
-\end{figure}
+%% ====================================================================
+\section{Fundamentação Bibliográfica} \label{sec:fund}
+%% ====================================================================
 
+A pesquisa situa-se na interseção de três subáreas da Engenharia de
+Software --- manutenção e evolução de software, engenharia reversa e
+inteligência artificial aplicada ---, o que lhe confere caráter
+multidisciplinar ao mobilizar também conceitos de processamento de
+linguagem natural e arquitetura de sistemas distribuídos.
 
-\subsection{Produção científica ao longo do tempo}
+No plano das estratégias clássicas, Bisbal et al. \cite{bisbal1999}
+estabeleceram taxonomia de referência (\emph{wrapping}, migração e
+\emph{redevelopment}), distinguindo metodologias incrementais e abruptas
+com diferentes compromissos de risco. De Lucia et al. \cite{delucia2008}
+propuseram métodos para migração de sistemas COBOL não-decomponíveis
+apoiada em \emph{middleware}, validados em sistema industrial com 613 mil
+linhas de código. Zhao e Zhou \cite{zhao2014} sistematizaram estratégias
+de migração para nuvem, enquanto Fritzsch et al. \cite{fritzsch2019}
+identificaram, por estudo empírico, que organizações frequentemente
+optam pela reescrita completa pela ausência de abordagens adequadas de
+decomposição em microsserviços. Velepucha e Flores \cite{velepucha2023}
+complementaram essa perspectiva ao sistematizar padrões arquiteturais
+para microsserviços. Ponnusamy e Eswararaj \cite{ponnusamy2023}
+documentaram obstáculos recorrentes --- complexidade na migração de
+dados, resistência organizacional --- e Adepoju et al.
+\cite{adepoju2024} propuseram \emph{framework} de migração com
+priorização orientada por análise preditiva, validado em setores de
+saúde, finanças e manufatura.
 
-A produção permaneceu esparsa até 2018, com uma média inferior a 3 artigos
-por ano. A partir de 2019, o volume cresceu de forma acentuada: 18 artigos
-em 2019, 37 em 2024 e 55 em 2025 --- este último sendo o ano mais produtivo
-do corpus. A Figura~\ref{fig:pub_ano} ilustra essa evolução.
+No domínio da engenharia reversa orientada a modelos, Brunelière et al.
+\cite{bruneliere2014} apresentaram o MoDisco, reconhecido pela OMG como
+implementação de referência de \emph{Architecture-Driven Modernization}.
+Boronat e Mustafa \cite{boronat2025} estenderam essa linha ao integrar
+LLMs com \emph{Retrieval-Augmented Generation} (RAG), atingindo
+F1-\emph{score} de 0,935 na recuperação de diagramas UML a partir de
+código-fonte.
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/pub_citacoes_ano.png}
-\caption{Publicações e citações por ano.}
-\label{fig:pub_ano}
-\end{figure}
+Quanto à IA aplicada, Dau et al. \cite{dau2024} demonstraram que o
+treinamento em corpora específicos de mainframe produz \emph{score} BLEU
+seis vezes superior ao GPT-3.5 em sumarização de COBOL. Lyu et al.
+\cite{lyu2025} desenvolveram LLM especializado para análise,
+documentação e tradução de código mainframe. Bandarupalli
+\cite{bandarupalli2025} alcançou 93\% de precisão em tradução
+COBOL--Java integrando ASTs, redes LSTM e validação intermediária. Diggs
+et al. \cite{diggs2025} demonstraram viabilidade na geração automática
+de documentação de código legado, embora com limitações para linguagens
+de montagem. Melo, Polónia e Teixeira \cite{melo2024} consolidaram
+evidências de que colaboração humano-IA supera abordagens puramente
+manuais ou automatizadas. Singh \cite{singh2025} sistematizou desafios
+de integração em 750 organizações, demonstrando que abordagens faseadas
+apresentam 67,2\% maior taxa de sucesso. Khandelwal
+\cite{khandelwal2025} documentou taxa de sucesso de 94,2\% em
+modernizações faseadas orientadas por IA. Elahi et al. \cite{elahi2023}
+identificaram que a integração de IA com sistemas legados via APIs e
+\emph{middleware} constitui direção promissora para indústrias com
+infraestruturas estabelecidas.
 
-A Figura~\ref{fig:pub_acum} mostra o crescimento acumulado, evidenciando
-que mais da metade dos artigos foi publicada nos últimos três anos, o que
-indica um campo em aceleração.
+%% ====================================================================
+\section{Proposta de Pesquisa} \label{sec:proposta}
+%% ====================================================================
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/pub_acumuladas.png}
-\caption{Publicações acumuladas ao longo do tempo.}
-\label{fig:pub_acum}
-\end{figure}
+A pesquisa propõe o desenvolvimento e a avaliação de um
+\emph{framework} de orquestração de LLMs para apoiar a modernização
+automatizada de sistemas legados em ambientes mainframe, adotando
+\emph{Design Science Research} (DSR) como orientação epistemológica
+\cite{bruneliere2014}. O \emph{framework} é concebido como um
+\emph{pipeline} estruturado no qual múltiplos agentes especializados são
+coordenados para executar tarefas específicas: compreensão de código
+legado COBOL, geração de documentação, extração de regras de negócio e
+transformação para arquiteturas contemporâneas.
 
-Quanto ao tipo de documento, artigos representam 55\% do corpus (121),
-seguidos de \textit{proceedings papers} (64, 29\%) e revisões (27, 12\%).
-A Figura~\ref{fig:tipos_doc} apresenta essa distribuição.
+Como princípio central, o \emph{framework} será projetado de forma
+agnóstica a modelos, desacoplando a lógica de orquestração dos LLMs
+subjacentes, de modo a permitir a substituição, combinação e evolução
+dos modelos ao longo do tempo sem necessidade de mudanças estruturais.
+Essa decisão é sustentada pela rápida evolução dos LLMs disponíveis:
+Dau et al. \cite{dau2024} e Lyu et al. \cite{lyu2025} demonstraram
+que modelos especializados em mainframe superam modelos generalistas,
+mas a velocidade com que novos modelos surgem torna impraticável o
+acoplamento a um modelo específico. Adicionalmente, a etapa de
+transformação será guiada por arquiteturas-alvo previamente definidas e
+baseadas em \emph{templates}, promovendo padronização e aderência a boas
+práticas --- direção corroborada pelos padrões arquiteturais
+sistematizados por Velepucha e Flores \cite{velepucha2023} e pela
+abordagem de \emph{Architecture-Driven Modernization} de Brunelière et
+al. \cite{bruneliere2014}.
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.6\textwidth]{figures/tipos_documento.png}
-\caption{Distribuição por tipo de documento.}
-\label{fig:tipos_doc}
-\end{figure}
+A pergunta de pesquisa é: \emph{em que medida a orquestração de
+múltiplos LLMs, aliada a estratégias de decomposição de tarefas,
+encadeamento de etapas, validação intermediária e uso de
+\emph{templates} arquiteturais, pode melhorar a qualidade, consistência,
+escalabilidade e confiabilidade do processo de modernização de sistemas
+mainframe COBOL?}
 
+A bibliografia sustenta os pilares do \emph{framework}. No eixo de
+compreensão e tradução, Dau et al. \cite{dau2024}, Lyu et al.
+\cite{lyu2025} e Bandarupalli \cite{bandarupalli2025} fornecem
+evidências sobre capacidades de LLMs especializados em código mainframe.
+No eixo de engenharia reversa, Brunelière et al. \cite{bruneliere2014}
+e Boronat e Mustafa \cite{boronat2025} demonstram que a integração de
+LLMs com RAG alcança alta acurácia na recuperação de modelos de domínio.
+No eixo de orquestração e validação, Melo, Polónia e Teixeira
+\cite{melo2024} evidenciam a superioridade da colaboração humano-IA, e
+Singh \cite{singh2025} demonstra que abordagens faseadas com validação
+intermediária apresentam taxas de sucesso significativamente superiores.
 
-\subsection{Palavras-chave e tendências temáticas}
+O cenário de investigação prevê a aplicação do \emph{framework} a
+programas COBOL de complexidade variada, com avaliação por métricas
+quantitativas (acurácia de tradução, \emph{BLEU score}, complexidade
+ciclomática) e qualitativas (avaliação por especialistas humanos).
 
-A análise das palavras-chave dos autores revela os focos temáticos do
-campo. Os termos mais frequentes são \textit{machine learning} (36 ocorrências),
-\textit{artificial intelligence} (31), \textit{legacy systems} (22),
-\textit{migration} (14) e \textit{cloud computing} (12). A presença de termos
-como \textit{large language models} (6) e \textit{code translation} (5) reflete
-a tendência recente de aplicação de IA generativa à modernização de software.
-A Figura~\ref{fig:keywords} mostra as 20 palavras-chave mais frequentes.
+\subsection{Áreas envolvidas e comunidades de interesse}
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/top_keywords.png}
-\caption{Top 20 palavras-chave dos autores.}
-\label{fig:keywords}
-\end{figure}
+A proposta mobiliza múltiplas áreas: Engenharia de Software (manutenção
+e evolução, arquitetura), Inteligência Artificial (modelos de linguagem,
+RAG, orquestração de agentes), Engenharia Reversa (extração de modelos)
+e Processamento de Linguagem Natural (compreensão de código). As
+comunidades de interesse incluem pesquisadores em modernização de
+software (IEEE ICSME, SANER), em IA aplicada à engenharia de software
+(LLM4Code, ICSE) e profissionais de organizações que mantêm
+infraestruturas mainframe nos setores financeiro, governamental e de
+saúde.
 
-A nuvem de palavras (Figura~\ref{fig:nuvem}) oferece uma visualização
-complementar, destacando a predominância dos termos ligados a aprendizado
-de máquina e sistemas legados.
+\subsection{Implicações sociais e profissionais}
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.7\textwidth]{figures/nuvem_palavras.png}
-\caption{Nuvem de palavras das palavras-chave dos autores.}
-\label{fig:nuvem}
-\end{figure}
+No plano social, a modernização inadequada de sistemas mainframe pode
+comprometer a confiabilidade de serviços essenciais dos quais dependem
+populações inteiras --- processamento de aposentadorias, cálculo
+tributário, liquidação financeira \cite{khandelwal2025}. Ao mesmo tempo,
+a manutenção do \emph{status quo} agrava o risco sistêmico associado à
+escassez de especialistas COBOL \cite{singh2025, melo2024}. Um
+\emph{framework} de orquestração agnóstico a modelos contribui para
+mitigar ambos os riscos: ao estruturar o processo em etapas com
+validação intermediária, reduz a probabilidade de falhas na preservação
+de equivalência funcional; ao desacoplar a lógica de orquestração dos
+modelos subjacentes, garante que o processo possa incorporar modelos
+mais capazes à medida que forem disponibilizados. No plano profissional,
+a introdução desse tipo de \emph{framework} reconfigura o perfil de
+competências exigido: de especialista em linguagem legada para
+engenheiro capaz de supervisionar, validar e orquestrar processos
+assistidos por IA \cite{melo2024, diggs2025}.
 
-A rede de co-ocorrência de palavras-chave (Figura~\ref{fig:rede}) permite
-identificar clusters temáticos e suas interconexões, revelando as relações
-entre migração de software, IA e computação em nuvem.
+%% ====================================================================
+\section{Considerações Finais} \label{sec:conclusao}
+%% ====================================================================
 
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/rede_coocorrencia.png}
-\caption{Rede de co-ocorrência de palavras-chave.}
-\label{fig:rede}
-\end{figure}
-
-
-\subsection{Distribuição geográfica}
-
-O Reino Unido lidera a produção com 21 artigos (9,2\%), seguido por Brasil
-(17 artigos, 7,5\%), Alemanha (15) e China (14). Em termos de citações, a
-Alemanha lidera com 343 citações, seguida por França (198) e Reino Unido
-(178). As Figuras~\ref{fig:paises} e~\ref{fig:mapa} apresentam esses dados.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/top_paises.png}
-\caption{Top 20 países por número de publicações.}
-\label{fig:paises}
-\end{figure}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.85\textwidth]{figures/mapa_publicacoes.png}
-\caption{Distribuição geográfica das publicações.}
-\label{fig:mapa}
-\end{figure}
-
-
-\subsection{Periódicos e zonas de Bradford}
-
-A distribuição dos periódicos segue o padrão descrito pela Lei de Bradford:
-23 periódicos do núcleo concentram 72 artigos (33\%), enquanto 74 periódicos
-periféricos publicaram os outros 74 artigos. O periódico mais produtivo é
-o \textit{IEEE Access}, com 12 artigos. A Figura~\ref{fig:periodicos} apresenta
-os periódicos com maior volume, e a Figura~\ref{fig:bradford} mostra as zonas
-de Bradford.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/top_periodicos.png}
-\caption{Top 20 periódicos por número de publicações.}
-\label{fig:periodicos}
-\end{figure}
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.55\textwidth]{figures/bradford_zonas.png}
-\caption{Distribuição dos periódicos nas zonas de Bradford.}
-\label{fig:bradford}
-\end{figure}
-
-
-\subsection{Artigos mais citados}
-
-O artigo mais citado do corpus possui 176 citações. Entre os trabalhos
-diretamente relevantes para esta pesquisa, destacam-se: MoDisco
-\cite{bruneliere2014} com 160 citações, a migração para microsserviços
-\cite{fritzsch2019} com 73 citações, estratégias de migração para nuvem
-\cite{zhao2014} com 48 citações e métodos de migração de sistemas legados
-\cite{delucia2008} com 43 citações. A Figura~\ref{fig:top_citados} resume
-os artigos mais citados.
-
-\begin{figure}[ht]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/top_artigos_citados.png}
-\caption{Artigos mais citados do corpus bibliométrico.}
-\label{fig:top_citados}
-\end{figure}
-
-
-\section{Delineamento da Pesquisa} \label{sec:delineamento}
-
-\begin{itemize}
-  \item \textbf{Tema:} uso de inteligência artificial para modernização
-    de sistemas mainframe COBOL.
-  \item \textbf{Problema:} a migração de COBOL é complexa, cara e
-    arriscada; abordagens tradicionais não escalam frente à quantidade e
-    complexidade da lógica de negócio embutida nesses sistemas.
-  \item \textbf{Domínio:} Engenharia de Software e IA Aplicada.
-  \item \textbf{Objeto:} técnicas baseadas em LLMs para compreensão e
-    tradução de código COBOL.
-  \item \textbf{Pergunta de pesquisa:} como a IA pode contribuir para
-    uma migração eficaz de COBOL, preservando a lógica de negócio?
-\end{itemize}
-
-\section{Considerações Finais} \label{sec:consideracoes}
-
-Este documento apresentou a contextualização e o delineamento inicial de
-uma pesquisa sobre IA aplicada à modernização de mainframes COBOL. A análise
-bibliométrica revelou um campo em crescimento acelerado, com 42\% da
-produção concentrada nos últimos dois anos, sinalizando a relevância e
-a atualidade do tema. Os próximos passos envolvem o aprofundamento da
-revisão bibliográfica e a definição da metodologia experimental.
+Este trabalho apresentou uma proposta de pesquisa centrada no
+desenvolvimento de um \emph{framework} de orquestração de LLMs para a
+modernização de sistemas mainframe COBOL. A fundamentação em 15
+publicações permitiu situar o problema e sustentar os pilares do
+\emph{framework}: agentes especializados em compreensão e tradução de
+código, engenharia reversa com RAG, transformação guiada por
+\emph{templates} arquiteturais e validação intermediária em processo
+híbrido humano-IA. A investigação nas etapas subsequentes concentrar-se-á
+no projeto, na implementação e na avaliação empírica do \emph{framework}
+proposto.
 
 \bibliographystyle{sbc}
 \bibliography{references}

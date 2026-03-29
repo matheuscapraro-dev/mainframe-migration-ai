@@ -1,0 +1,223 @@
+Pages: 5
+================================================================================
+MDRE-LLM: A Tool for Analyzing and Applying
+LLMs in Software Reverse Engineering
+Artur Boronat
+School of Computing and Mathematical Sciences
+University of Leicester
+Leicester, UK
+artur.boronat@leicester.ac.uk
+Jawad Mustafa
+School of Computing and Mathematical Sciences
+University of Leicester
+Leicester, UK
+jm982@student.le.ac.uk
+Abstract—Understanding and maintaining software systems
+often requires extracting high-level abstractions, such as domain
+models, from source code. MDRE-LLM addresses this challenge
+by integrating Large Language Models (LLMs) with traditional
+Model-Driven Reverse Engineering (MDRE) techniques, offering
+an innovative approach to automate and enhance domain model
+recovery. The tool supports flexible granularity strategies and
+validates LLM-generated models against deterministic baselines.
+MDRE-LLM addresses diverse use cases, including analyzing
+legacy systems with minimal documentation, rapidly compre-
+hending large-scale codebases, and validating LLM performance
+in reverse engineering tasks. These capabilities have the potential
+to improve software analysis and refactoring while advance AI-
+driven research and education by fostering systematic experimen-
+tation and collaboration. The tool and a webcast are available at
+https://zenodo.org/uploads/14072106.
+Index Terms—Reverse engineering, domain model recovery,
+large language models, RAG.
+I. INTRODUCTION
+Understanding and maintaining complex software systems
+is one of the most resource-intensive tasks in the software life-
+cycle, particularly in large, evolving codebases. The challenge
+lies in recovering high-level abstractions, such as domain mod-
+els, from low-level source code. A domain model is a high-
+level abstraction that captures the key entities, relationships,
+and rules of a problem domain to facilitate shared understand-
+ing and guide system development [1]. These abstractions are
+critical for program comprehension, architectural analysis, and
+software evolution tasks. Model-Driven Reverse Engineering
+(MDRE) has emerged as a powerful paradigm for addressing
+these challenges by extracting conceptual models, such as
+UML class diagrams, from existing codebases. Traditional
+MDRE tools rely on static analysis, struggle to capture abstract
+concepts, and require significant manual intervention [2].
+LLMs, trained on vast code and text corpora, have shown
+ability to understand code semantics and code generation [3],
+[4], which can be used to generate textual class diagram repre-
+sentations of domain models. In particular, LLMs provide po-
+tential opportunities for enhancing MDRE processes by lever-
+aging LLMs to perform tasks that traditionally require human
+intuition or are beyond the reach of algorithmic approaches [5].
+However, applying LLMs to MDRE tasks presents unique
+challenges. These models often produce hallucinations [6],
+struggle with large-scale architectural abstractions, and require
+effective mechanisms for grounding their outputs in the in-
+put code. To address these limitations, Retrieval-Augmented
+Generation (RAG) techniques [7] offer a promising approach,
+integrating external knowledge sources during generation to
+improve accuracy and mitigate hallucinations.
+In this paper, we introduce MDRE-LLM, a MDRE tool that
+combines LLM capabilities with RAG techniques to automate
+the recovery of domain models from Java codebases. The
+tool integrates three levels of granularity for model recov-
+ery: CLASS, where the LLM processes entire Java files to
+infer fields, references, operations, and parameters holistically;
+COARSE, which groups elements like fields and method sig-
+natures for more structured processing; and FINE, where each
+element—attributes, references, or operations—is extracted
+individually using focused prompts for higher granularity and
+accuracy. It features a user-friendly interface for selecting
+projects, configuring extraction parameters, and visualizing
+generated UML diagrams. Furthermore, the tool includes a
+baseline procedural recovery method, which deterministically
+extracts models using ANTLR, serving as a reference for
+comparison with LLM-based recovery. This enables empir-
+ical evaluation using metrics such as precision, recall, and
+weighted class complexity (WCC) to assess the fidelity and
+structural complexity of the generated models. The tool is
+extensible and, while it provides support for GPT and Gemini
+models, it can be easily extended to support more types
+of LLMs. To the best of our knowledge, this is the first
+MDRE tool that applies RAG-enhanced LLMs for domain
+model recovery, offering a working environment for studying
+language models for automating reverse engineering tasks.
+The following sections outline use cases, architecture, im-
+plementation, and preliminary evaluation.
+II. USE CASES AND PRACTICAL IMPACT
+MDRE-LLM addresses critical challenges in reverse engi-
+neering by focusing on two key use cases: (1) analyzing
+legacy systems and large-scale codebases, and (2) advancing
+the application of LLMs in reverse engineering.
+Legacy systems and large-scale codebases. Legacy systems
+often suffer from incomplete documentation, making it chal-
+lenging to understand their architecture and design. Similarly,
+850
+2025 IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER)
+2640-7574/25/$31.00 ©2025 IEEE
+DOI 10.1109/SANER64311.2025.00090
+2025 IEEE International Conference on Software Analysis, Evolution and Reengineering (SANER) | 979-8-3315-3510-0/25/$31.00 ©2025 IEEE | DOI: 10.1109/SANER64311.2025.00090
+Authorized licensed use limited to: Universidade Tecnologica Federal do Parana. Downloaded on March 22,2026 at 23:47:21 UTC from IEEE Xplore.  Restrictions apply. 
+modern, large-scale systems require scalable tools for tasks
+such as developer onboarding and architectural validation.
+Traditional MDRE tools rely heavily on syntactic analysis
+and often fail to capture the semantic relationships crucial
+for understanding complex systems. MDRE-LLM addresses
+these limitations by leveraging RAG to retrieve relevant code
+fragments, grounding LLM outputs in the source code and
+mitigating issues like hallucination. This approach enables the
+recovery of accurate and semantically rich domain models,
+visualized as UML diagrams to assist in architectural analysis
+and comprehension.
+Advancing LLM-based reverse engineering. The integration
+of LLMs into reverse engineering represents a promising
+but underexplored frontier. While LLMs have demonstrated
+capabilities in generating textual and structural representations
+of software models, their effectiveness in higher-level tasks
+like domain model recovery remains uncertain, particularly at
+the system design level where semantic fidelity is crucial [8].
+Current methods lack systematic validation, making it difficult
+to evaluate the accuracy and completeness of LLM-generated
+outputs [9]. MDRE-LLM provides a systematic framework
+for evaluating LLM-generated models against deterministic
+baselines to quantify model fidelity and structural quality.
+III. SYSTEM ARCHITECTURE AND WORKFLOW
+MDRE-LLM is a modular framework that leverages LLMs
+for the reverse engineering of domain models from Java
+codebases. It integrates semantic capabilities of LLMs with
+traditional reverse engineering principles to provide a struc-
+tured approach for extracting, validating, and comparing do-
+main models. The system comprises four core components
+that implement the workflow to retrieve domain models from
+Java projects (Java Retrieval, LLM-Based Recoverer, Model
+Validator, EMF Projector), shown in Fig. 1, and a separate
+comparison and evaluation component to evaluate the perfor-
+mance of the selected LLM for model recovery.
+A. Java Retrieval
+The Java Retrieval component
+A
+preprocesses Java
+projects to extract the relevant elements required for analysis.
+It employs the ANTLR framework to parse source files and
+generate an abstract syntax tree (AST). By traversing the
+AST, the system identifies key object-oriented constructs,
+including classes, attributes, references, methods, and anno-
+tations. These constructs are normalized by converting them
+into a standardized format aligned with the domain meta-
+model, unifying naming conventions, resolving ambiguities,
+and ensuring consistent data structures for compatibility with
+LLM prompts and validation. Additional metadata, such as
+inline comments and annotations, is preserved to provide
+context for semantic inference by the LLM. Preprocessing
+simplifies Java files for granularity-based analysis, reducing
+noise and enhancing recovery efficiency.
+B. LLM-Based Recoverer
+The LLM-Based Recoverer
+B
+is the core component
+of the system, responsible for generating domain pre-models
+Fig. 1. System Architecture
+from processed Java code. It combines context retrieval with
+generation to ensure accuracy and minimize hallucinations.
+Using prompts tailored to specific constructs (e.g., classes,
+attributes, methods), the recoverer guides the LLM in mapping
+code elements to structured domain entities that conform to
+the intermediate meta-model
+C
+of Figure 2. This approach
+facilitates the integration of new input object-oriented pro-
+gramming languages and the generation of target software
+model representations. Domain pre-models are represented in
+a JSON-based format, capturing structured elements such as
+classes, attributes, references, and methods, with each element
+adhering to a schema defined by the intermediate meta-model.
+The LLM-based Recoverer uses RAG to map code con-
+structs to domain models. The RAG integration enables the
+tool to retrieve relevant context (e.g., class documentation,
+annotations, or relationships) from the input Java codebase
+and use this information as additional input for the LLM.
+The recoverer supports three granularity strategies to bal-
+ance accuracy and computational efficiency: (1) the CLASS
+strategy processes entire Java classes in a single prompt,
+suitable for straightforward cases but prone to overlooking
+finer details; (2) the COARSE strategy separates attributes and
+methods into groups for more focused analysis; and (3) the
+FINE strategy processes individual code elements, such as
+851
+Authorized licensed use limited to: Universidade Tecnologica Federal do Parana. Downloaded on March 22,2026 at 23:47:21 UTC from IEEE Xplore.  Restrictions apply. 
+a single attribute or method, minimizing context for greater
+precision. These strategies enable systematic analysis of how
+effectively an LLM processes class information.
+Fig. 2. Intermediate code knowledge representation.
+C. Model Validator and Repair
+Once the domain pre-model is generated by the LLM-Based
+Recoverer, it is passed to the Model Validator
+D . This
+component ensures the model conforms to the intermediate
+meta-model by identifying and resolving inconsistencies. Vali-
+dation includes detecting undefined classes, incorrect attribute-
+reference classifications, mismatched opposites in bidirectional
+associations, and violations of multiplicity constraints, data
+types, and relationships within the model.
+The validator employs rule-based heuristics to automati-
+cally repair many inconsistencies in the generated pre-models,
+such as substituting undefined elements with placeholders,
+resolving mismatched associations, and converting attributes
+to references (or vice versa) as needed. These repairs address
+structural and syntactic issues solely to ensure compatibility
+with the model comparison tool and do not alter the core
+semantic content of the LLM-generated models.
+D. EMF Projector
+The validated domain model is subsequently translated into
+the Ecore format using the EMF Projector
+E . Ecore is a
+widely adopted meta-modeling standard within the Eclipse
+Modeling Framework (EMF), enabling seamless integration
+with downstream engineering tasks such as model transforma-
+tions, validation, and visualization. The EMF Projector maps
+the domain entities, attributes, references, and operations to
+corresponding Ecore constr

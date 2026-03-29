@@ -35,6 +35,10 @@
   {1.5ex \@plus .2ex}%
   {\normalfont\normalsize\bfseries}}
 
+% Address storage
+\let\@address\@empty
+\newcommand{\address}[1]{\gdef\@address{#1}}
+
 % Title
 \renewcommand{\maketitle}{%
   \begin{center}%
@@ -45,6 +49,10 @@
         \@author
       \end{tabular}\par}%
     \vskip 1em%
+    {\normalsize
+      \begin{tabular}[t]{c}%
+        \@address
+      \end{tabular}\par}%
   \end{center}%
   \par
   \vskip 1.5em}

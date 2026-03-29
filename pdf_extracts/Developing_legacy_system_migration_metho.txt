@@ -1,0 +1,156 @@
+Pages: 32
+================================================================================
+SOFTWARE—PRACTICE AND EXPERIENCE
+Softw. Pract. Exper. 2008; 38:1333–1364
+Published online 26 February 2008 in Wiley InterScience (www.interscience.wiley.com). DOI: 10.1002/spe.870
+Developing legacy system
+migration methods and tools
+for technology transfer
+Andrea De Lucia1,∗,†, Rita Francese1, Giuseppe Scanniello2
+and Genoveffa Tortora1
+1Dipartimento di Matematica e Informatica, University of Salerno,
+Via Ponte Don Melillo, 84084 Fisciano (SA), Italy
+2Dipartimento di Matematica e Informatica, University of Basilicata,
+Viale Dell’Ateneo, Macchia Romana, 85100 Potenza, Italy
+SUMMARY
+This paper presents the research results of an ongoing technology transfer project carried out in coopera-
+tion between the University of Salerno and a small software company. The project is aimed at developing
+and transferring migration technology to the industrial partner. The partner should be enabled to migrate
+monolithic multi-user COBOL legacy systems to a multi-tier Web-based architecture. The assessment of
+the legacy systems of the partner company revealed that these systems had a very low level of decompos-
+ability with spaghetti-like code and embedded control ﬂow and database accesses within the user interface
+descriptions. For this reason, it was decided to adopt an incremental migration strategy based on the
+reengineering of the user interface using Web technology, on the transformation of interactive legacy
+programs into batch programs, and the wrapping of the legacy programs. A middleware framework links
+the new Web-based user interface with the Wrapped Legacy System. An Eclipse plug-in, named MELIS
+(migration environment for legacy information systems), was also developed to support the migration
+process. Both the migration strategy and the tool have been applied to two essential subsystems of the
+most business critical legacy system of the partner company. Copyright © 2008 John Wiley & Sons, Ltd.
+Received 23 March 2007; Revised 12 October 2007; Accepted 3 December 2007
+KEY WORDS:
+legacy systems; migration to the Web; reengineering; technology transfer
+∗Correspondence to: Andrea De Lucia, Dipartimento di Matematica e Informatica, University of Salerno, Via Ponte Don
+Melillo, 84084 Fisciano (SA), Italy.
+†E-mail: adelucia@unisa.it
+Contract/grant sponsor: MiUR (Ministero dell’Universit`a e della Ricerca); contract/grant number: PRIN-2006-2006098097
+Contract/grant sponsor: TOCAI (Tecnologie Orientate alla Conoscenza per Aggregazioni di Impresa in internet); contract/grant
+number: FIRB 2005
+Copyright q
+2008 John Wiley & Sons, Ltd.
+1334
+A. DE LUCIA ET AL.
+1.
+INTRODUCTION
+Many legacy systems are business critical and can operate up to 24 h a day. They are written in
+some legacy language such as COBOL and are often dependent on other applications in their
+environment. Several options are available for replacing such legacy systems. Typical solutions
+include discarding the legacy system and building a replacement system, freezing the system and
+using it as a component of a new larger system, and modifying the system to give it a new
+lease on life. Changes may range from a simpliﬁcation of the system through a reduction in size
+and complexity, to preventive maintenance operations such as redocumentation, restructuring, and
+reengineering, to an adaptive maintenance process entailing interface modiﬁcation, wrapping, and
+migration [1]. These alternatives are not mutually exclusive, and the decision as to which approach,
+or combination of approaches, to take is generally based on an assessment of the quality and
+business value of the system [2–5]. However, often other non-technical factors inﬂuence the decision
+as to how to deal with legacy systems, factors such as the need to move to a modern Internet-
+based infrastructure in order to remain competitive in the global market [6]. In this case, system
+migration is the only viable alternative [6], since the risk of replacing the legacy system might be
+unsustainable [7]. This is mainly due to the effort required to redevelop the system from scratch
+when its documentation is lacking, the business logic is encoded in the programs, and the original
+implementers are no longer available [8].
+Generally, the migration of a legacy system is a complex task, which is inﬂuenced by several
+concerns. One concern, pointed out by Brodie and Stonebraker [8], is that the migration of a
+legacy system depends on its decomposability. A legacy system is classiﬁed as being decomposable,
+semi-decomposable, or non-decomposable, depending on how its user interface, application logic,
+and database software components are separated. Application logic, databases, and user interfaces
+are inseparable in non-decomposable systems, whereas in semi-decomposable systems the user
+interfaces are separated from the application logic and the database. On the other hand, application
+logic, databases, and user interfaces are all separable in decomposable systems. Of course, the
+less the system decomposability, the more difﬁcult the migration will be [8]. The separation of
+the presentation logic from the application logic and the database access logic is a labor-intensive
+activity [9], which depends on the quality of the system and the number of interactive programs. The
+encapsulation of the legacy system using wrapping technologies is a viable alternative to preserving
+past investments and reducing risks and development costs [10–14]. Legacy information systems
+or part of them can be encapsulated in a modernized set of legacy components, thus enabling the
+integration with newly developed or purchased applications through the wrapper interface. This
+approach also enables an incremental migration of the original system [6,8,15–17].
+In this paper, we present the research results of an ongoing technology transfer project conducted
+in cooperation with a small Italian software company—MTSys srl. The project goal is to develop
+and transfer to the partner company methods and tools to migrate multi-user COBOL legacy systems
+to a multi-tier Web-based architecture. To identify the most suitable migration strategy, we ﬁrst
+performed an assessment of the legacy systems of the partner company in terms of business value
+and software quality. The assessment revealed that these systems had a low decomposability level
+and spaghetti-like code. It also unveiled several complex problems, such as embedded control
+ﬂow with database accesses in the user interface description. As a result of the assessment, we
+decided to adopt an incremental migration strategy aimed at wrapping the legacy system at the user
+interface level.
+Copyright q
+2008 John Wiley & Sons, Ltd.
+Softw. Pract. Exper. 2008; 38:1333–1364
+DOI: 10.1002/spe
+DEVELOPING LEGACY SYSTEM MIGRATION METHODS AND TOOLS
+1335
+The adopted migration strategy is based on the reengineering of the user interface using Web
+technology, the transformation of interactive legacy programs into batch programs, and the wrapping
+of the programs. A communication middleware enables the new client to interact with the wrapped
+legacy programs. The middleware is a generic component developed so that it can be used in
+the migration of any legacy system, thus enabling the software engineer to focus only on the
+reengineering of the user interfaces and on the wrapping of the legacy programs. We also decided to
+develop an Eclipse plug-in, named migration environment for legacy information systems (MELIS),
+to fully support the migration of the legacy systems of our partner company according to the phases
+of the proposed strategy. The migration strategy and tool have been then applied within a pilot
+migration project conducted on two essential subsystems of the business partner. The pilot project
+was carried out by two teams, each composed of an academic researcher and a practitioner with
+the purpose of evaluating the migration process and tool in the company environment. Indeed, the
+ﬁnal goal of the project is to make the partner company an owner of the MELIS plug-in and the
+accompanying methods as well.
+The remainder of this paper is organized as follows: related work is discussed in Section 2; the
+proposed migration strategy is described in Section 3; and the migration process and supporting tool
+are outlined in Section 4. The evaluation of the migration process and supporting tool is presented
+in Section 5. Discussion and ﬁnal remarks conclude the paper.
+2.
+RELATED WORK
+Several approaches have been presented during the past two decades for the migration of mono-
+lithic and procedural legacy systems to distributed architectures such as client–server architectures
+[13,18,19], distributed object architectures [11,12,15,20], and Web-based architecture and service-
+oriented architecture (SOA) [9,10,21–25]. Encapsulation is one of the three main alternatives to
+reuse legacy systems within distributed software architectures. The other two are reengineering
+and redevelopment. Encapsulation involves the least costs and the least risks reusing existing
+programs and databases with a minimum of change [7,26]. Encapsulating legacy systems usually
+requires reengineering the legacy user interface using technologies of the new environment in which
+the legacy system has to be accessed. User interface reengineering involves reverse engineering
+to abstract a user interface conceptual model and forward engineering to re-implement the user
+interface. Several approaches based on data-ﬂow analysis [27], state transition diagrams (STDs)
+[10,28], knowledge engineering [29,30], and business process information [31] have been proposed
+to reengineer legacy user interfaces.
+To encapsulate legacy systems at different granularity levels, wrapping techniques can be adopted.
+In general, four kinds of wrappers [32] have been identiﬁed in the literature depending on what is
+being wrapped: database wrappers, system services wrappers, application wrappers, and function
+wrappers. Database wrappers are gateways to existing databases. They allow newly developed appli-
+cations to access data stored in a legacy database. System service wrappers provide a customized
+access to standard system services. User programs can also invoke such services without the knowl-
+edge of their internal interfaces. Application wrappers encapsulate batch processes or online transac-
+tions to allow new client applications to include the legacy components as objects. Finally, function
+wrappers offer an interface to invoke individual functions within a wrapped program. Wrappers
+are also used in the reference architecture proposed by Zdun [25] for bringing a legacy application
+Copyright q
+2008 John Wiley & Sons, Ltd.
+Softw. Pract. Exper. 2008; 38:1333–1364
+DOI: 10.1002/spe
+1336
+A. DE LUCIA ET AL.
+to the Web. This architecture takes into account several other aspects, including authentication,
+session management, dynamic content creation, and presentational abstractions. In this way the
+author provides a conceptual understanding of which components are required for reengineering a
+larger system to the Web.
+The idea of wrapping existing software components for reuse in a new architecture did not come
+out of the research community. Indeed, the idea of encapsulating legacy systems in wrappers comes
+from industry, where it was born as a child of expediency. However, wrapping technologies are
+now mature and include commercial solutions, i.e. WebSphere Studio Enterprise Developer [33]
+offered by IBM. For example, this tool can be used to develop Struts-based Web applications that
+access existing COBOL programs running on CICS.
+As a rule, wrappers should use some kind of communication middleware to connect themselves
+to the user applications. On the input side, the wrapper receives incoming requests, whereas on the
+output side, it takes the results from the Wrapped Legacy System and sends them back to the user
+program. This is, in essence, what wrapping is all about [26]. Different wrapping approaches have
+been presented in the literature, which differ 

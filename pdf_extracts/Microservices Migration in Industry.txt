@@ -1,0 +1,208 @@
+Pages: 10
+================================================================================
+Microservices Migration in Industry:
+Intentions, Strategies, and Challenges
+Jonas Fritzsch∗†, Justus Bogner†∗, Stefan Wagner∗, Alfred Zimmermann†
+∗University of Stuttgart, Germany
+† University of Applied Sciences Reutlingen, Germany
+{jonas.fritzsch, stefan.wagner}@informatik.uni-stuttgart.de
+{justus.bogner, alfred.zimmermann}@reutlingen-university.de
+Abstract—To remain competitive in a fast changing environ-
+ment, many companies started to migrate their legacy appli-
+cations towards a Microservices architecture. Such extensive
+migration processes require careful planning and consideration
+of implications and challenges likewise. In this regard, hands-
+on experiences from industry practice are still rare. To ﬁll this
+gap in scientiﬁc literature, we contribute a qualitative study on
+intentions, strategies, and challenges in the context of migrations
+to Microservices. We investigated the migration process of 14
+systems across different domains and sizes by conducting 16 in-
+depth interviews with software professionals from 10 companies.
+Along with a summary of the most important ﬁndings, we present
+a separate discussion of each case. As primary migration drivers,
+maintainability and scalability were identiﬁed. Due to the high
+complexity of their legacy systems, most companies preferred
+a rewrite using current technologies over splitting up existing
+code bases. This was often caused by the absence of a suitable
+decomposition approach. As such, ﬁnding the right service cut
+was a major technical challenge, next to building the necessary
+expertise with new technologies. Organizational challenges were
+especially related to large, traditional companies that simulta-
+neously established agile processes. Initiating a mindset change
+and ensuring smooth collaboration between teams were crucial
+for them. Future research on the evolution of software systems
+can in particular proﬁt from the individual cases presented.
+Index Terms—microservices, migration, interviews, empirical
+study, refactoring, decomposition, agile transformation, industry
+I. INTRODUCTION
+Monolithic systems that have grown over years or even
+decades can become large and complex and even fossilize in
+later stages [1], making them practically unmaintainable. In
+the course of a modernization, several companies migrate their
+legacy systems towards a Microservices architecture, aiming
+for better maintainability, shorter release cycles, scalability,
+cloud readiness, or high availability. Refactoring a system’s
+architecture to Microservices has many implications, depend-
+ing on the company culture and established processes.
+The importance of a well planned migration arises from its
+high cost, long duration, and involved organizational restruc-
+turings next to the architectural refactoring itself.
+Several publications discuss beneﬁts and challenges of
+adopting Microservices [2], [3], address design aspects [4] or
+patterns [5]. Studies also state that industrial state-of-practice
+has already reached some degree of maturity, while academia
+is still at an early stage [6], [7]. According to Vural et al. it
+equally applies to empirical studies [8]. Moreover, Jamshidi et
+al. note that recently published papers have had “little if any
+impact on microservice practice” [9], which might be caused
+by limited access to industry-scale applications.
+A recent mapping study again conﬁrms a strong industry
+interest in migrating legacy systems [10]. To address this
+gap and to provide additional empirical and industry-focused
+research, we conducted 16 in-depth interviews with software
+professionals based in Germany from 10 different companies.
+We talked with them about 14 Microservice-based systems,
+nine being in the course of a migration, three having migrated
+recently, and one greenﬁeld1 development. Our goal was to
+reveal intentions and strategies for such migrations as well as
+challenges that companies were faced with. By focusing on the
+individual cases separately, we aim to also provide rationales
+and successfully applied practices.
+Next to the research objective presented in this study, our
+conducted interviews covered other topics that can be found
+in two additional publications: insights into used technologies,
+Microservices characteristics, and the impact on software
+quality are presented in [11], while practices and challenges to
+assure the evolvability of Microservices are discussed in [12].
+II. RELATED WORK
+Some case studies report on Microservices migrations in
+a single company [13] or domain [3]. Balalaie et al. extract
+common patterns from three industrial migration projects [14],
+while Di Francesco et al. aimed to achieve more generalizable
+insights on migration activities and challenges by consulting
+18 practitioners [15]. The results focus on activities and faced
+challenges per migration phase. Taibi et al. went one step
+further by deriving a process framework out of 21 interviews
+with experienced practitioners, who already migrated their
+monoliths to Microservices [16]. They identiﬁed maintain-
+ability and scalability as main drivers, while decomposing
+the monolith and splitting the data remained major technical
+challenges. Similar aspects are covered by Knoche et al. [17].
+In their survey among 71 participants, the authors analzye
+their results by industry sector and identify scalability as the
+main driver for early adopters, while traditional businesses
+1a system developed for a new environment, without concerns for integrat-
+ing with legacy systems (opposite is denoted as brownﬁeld)
+481
+2019 IEEE International Conference on Software Maintenance and Evolution (ICSME)
+2576-3148/19/$31.00 ©2019 IEEE
+DOI 10.1109/ICSME.2019.00081
+Authorized licensed use limited to: Universidade Tecnologica Federal do Parana. Downloaded on March 16,2026 at 08:16:33 UTC from IEEE Xplore.  Restrictions apply. 
+rather aim for long-term maintainability. Likewise, the survey
+by Ghofrani and L¨ubke [18] focuses on challenges during a
+migration.
+In summary, two of the studies [15], [16] interviewed groups
+of similar size. With our study we replicate this basic study de-
+sign, but also present additional insights and experiences from
+practitioners through a discussion of each system. In contrast
+to [15], we concentrate on high-level intentions and strategies
+rather than activities performed during a migration. As a result,
+we can substantiate and enhance the aforementioned ﬁndings
+with a holistic view of 14 industrial Microservices migration
+cases that involves organizational aspects as well.
+III. RESEARCH METHOD
+We followed a qualitative approach by conducting semi-
+structured interviews [19], [20]. Qualitative methods aim at
+understanding phenomena within their real life context [19],
+directly deal with existing complexity, and are useful for
+addressing the how question [21]. This seems appropriate for
+intentions, strategies, and challenges of a migration scenario,
+as they are tightly linked to their context. Furthermore, in-
+terviews provide the ﬂexibility to probe for further details
+on speciﬁc aspects, allowing us to focus on participants’
+rationales.
+We followed the guidelines proposed by Runeson and H¨ost
+[22], who advocate the execution of ﬁve steps: 1) Case
+study design, 2) Preparation for data collection, 3) Collecting
+evidence, 4) Analysis of collected data, and 5) Reporting.
+Study design: Our overarching research objective is to
+analyze the migration process from monolithic architectures
+to Microservices on the basis of real-world industry systems.
+To get a holistic view, we aim to identify intentions, applied
+strategies, and challenges, as well as the interplay between
+these concepts. To increase the transparency of our ﬁndings,
+we describe the main aspects for each case individually. This
+objective is framed by the following three research questions:
+RQ1: What are intentions for migrating existing systems to
+Microservices?
+RQ2: Which Microservices migration strategies and
+decomposition approaches do companies apply?
+RQ3: What are the major technical and organizational
+challenges during a Microservices migration?
+Preparation and evidence collection: An interview pream-
+ble [22] was created and sent to the participants beforehand to
+make them familiar with the study. It explained the interview
+process and topic, but also aimed to maintain ethical standards
+by ensuring conﬁdentiality and asking for consent to create
+audio recordings. To ensure comparability of the interviews,
+an interview guide for the moderators was set up. It contained
+the interview questions along with remarks and provided a
+basic structure.
+The ﬁrst two authors conducted the interviews in the fourth
+quarter of 2018. Of the 16 individual interviews, six were
+conducted in person and 10 via remote communication soft-
+ware with screen sharing. Anonymity was ensured, as well as
+the deletion of the recordings after transcription. During the
+interviews of ∼45 to ∼75 minutes, the prepared guide was
+loosely followed and adapted based on participants’ reactions.
+Shortly after each interview, the recording was transcribed and
+sent to the participant for review and ﬁnal approval.
+Data Analysis: We used the software toolkit MAXQDA for
+qualitative data analysis to perform coding of each transcript.
+In a ﬁrst run, all statements answering a speciﬁc interview
+question were coded. This improved navigation in the tran-
+scripts and helped to easily extract e.g. demographic data. Af-
+terwards, a set of codes for the research questions was created.
+The main categories were deﬁned as Intentions, Strategies,
+and Challenges. In the subsequent second run, all transcripts
+were coded using this setting. During the course of it, new
+sub-codes emerged and existing ones were renamed, split, or
+merged as we acquired a better understanding of the cases.
+For interpretation of the coded transcripts, different strategies
+were followed. The encoded parts were reread and statements
+were connected, since different formulations often had the
+same meaning. Based on the coding system, tabulation [22]
+was used to obtain an overview of the data, identify results,
+and draw conclusions. To improve traceability, we provide our
+interview guide, code system, and code frequencies in our
+online repository2.
+IV. INTERVIEW CASE DESCRIPTIONS
+The participants were software professionals in technical
+roles (developer or architect) with signiﬁcant professional
+experience (minimum 5 years) and solid knowledge of service-
+oriented architectures. We required participation in the im-
+plementation of a Microservice-based system, primarily in a
+migration context. The selection of participants was based on
+convenience sampling via inquiries to several companies in
+addition to existing contacts within the research group. All
+participants were based in Germany, even though some of
+the companies were active in several European countries or
+globally. Details of the participating companies (C1–C10) of
+various sizes and domains are shown in Table I. Most of them
+were software & IT services companies that develop systems
+for external clients. Altogether we investigated 14 systems
+(S1–S14, see Table II), which we discuss in the following
+case descriptions based on our participants’ explanations.
+C1-S1, Derivatives Management System: C1, a small ﬁ-
+nancial services company, offers a system for the management
+and search of derivatives as Software as a Service (SaaS).
+The single-tenant solution evolved to a complex monolith over
+time. According to P1, it was hard to make changes in the
+code due to the high complexity and internal dependencies.
+The decreasing maintainability made it difﬁcult to release new
+functionality in a timely manner. Another migration driver was
+the planned scaling of organizational units. The small team
+decided for a gradual migration without involving external
+2https://doi.org/10.6084/m9.ﬁgshare.c.4473038
+482
+Authorized licensed use limited to: Universidade Tecnologica Federal do Parana. Downloaded on March 16,2026 at 

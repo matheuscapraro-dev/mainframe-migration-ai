@@ -1,0 +1,201 @@
+Pages: 21
+================================================================================
+MoDisco: A model driven reverse engineering framework
+Hugo Brunelière a,⇑, Jordi Cabot a, Grégoire Dupé b, Frédéric Madiot c
+a AtlanMod (Inria & LINA), Ecole des Mines de Nantes, 4 rue Alfred Kastler, 44307 Nantes, France
+b Mia-Software, 4 rue du Chateau de l’Eraudière, 44324 Nantes, France
+c Obeo, 7 boulevard Ampère, Espace Performance La Fleuriaye, 44481 Carquefou, France
+a r t i c l e
+i n f o
+Article history:
+Received 18 February 2013
+Received in revised form 3 April 2014
+Accepted 3 April 2014
+Available online 13 April 2014
+Keywords:
+Reverse engineering
+Legacy systems
+Model Driven Engineering (MDE)
+Framework
+Model Driven Reverse Engineering (MDRE)
+a b s t r a c t
+Context: Most companies, independently of their size and activity type, are facing the problem of
+managing, maintaining and/or replacing (part of) their existing software systems. These legacy systems
+are often large applications playing a critical role in the company’s information system and with a
+non-negligible impact on its daily operations. Improving their comprehension (e.g., architecture, features,
+enforced rules, handled data) is a key point when dealing with their evolution/modernization.
+Objective: The process of obtaining useful higher-level representations of (legacy) systems is called
+reverse engineering (RE), and remains a complex goal to achieve. So-called Model Driven Reverse
+Engineering (MDRE) has been proposed to enhance more traditional RE processes. However, generic
+and extensible MDRE solutions potentially addressing several kinds of scenarios relying on different
+legacy technologies are still missing or incomplete. This paper proposes to make a step in this direction.
+Method: MDRE is the application of Model Driven Engineering (MDE) principles and techniques to RE in
+order to generate relevant model-based views on legacy systems, thus facilitating their understanding
+and manipulation. In this context, MDRE is practically used in order to (1) discover initial models from
+the legacy artifacts composing a given system and (2) understand (process) these models to generate
+relevant views (i.e., derived models) on this system.
+Results: Capitalizing on the different MDRE practices and our previous experience (e.g., in real moderni-
+zation projects), this paper introduces and details the MoDisco open source MDRE framework. It also
+presents the underlying MDRE global methodology and architecture accompanying this proposed tooling.
+Conclusion: MoDisco is intended to make easier the design and building of model-based solutions
+dedicated to legacy systems RE. As an empirical evidence of its relevance and usability, we report on its
+successful application in real industrial projects and on the concrete experience we gained from that.
+ 2014 Elsevier B.V. All rights reserved.
+1. Introduction
+Reverse engineering is almost as old as computer science itself.
+Initially targeting hardware analysis [1], it quickly extended its
+scope to mainly focus on software systems [2]. Then, following
+the spectacular expansion and advent of software from the end
+of the 1980s, RE has been usually regarded in the context of dealing
+with legacy systems (i.e., already existing applications) which are
+often still running critical operations for companies.
+In contrast with forward engineering, reverse engineering is
+commonly deﬁned as the process of examining an already imple-
+mented software system in order to represent it in a different form
+or formalism and at a higher abstraction level [2]. The key notion is
+the one of representation, that can be associated to the concept of
+model in the large sense of the word.
+The objective of such representations is to have a better under-
+standing of the current state of a software system, for instance to
+correct it (e.g., to ﬁx bugs or ensure regular maintenance), update
+it (e.g., to align it with the constantly evolving organizational pol-
+icies and rules), upgrade it (e.g., to add new features or additional
+capabilities), reuse parts of it in other systems, or even completely
+re-engineer it. This is happening now more than ever, due to the
+need of not only satisfying new user requirements and expecta-
+tions but also for adapting legacy systems to emerging business
+models, adhering to changing legislation, coping with technology
+innovation (in terms of used environments, frameworks, libraries,
+etc.) and preserving the system structure from deteriorating [3].
+Clearly, given that reverse engineering is a time-consuming and
+error-prone process, any reverse engineering solution that could
+(semi)automate the process would bring precious help to the users
+http://dx.doi.org/10.1016/j.infsof.2014.04.007
+0950-5849/ 2014 Elsevier B.V. All rights reserved.
+⇑Corresponding author. Tel.: +332 51 85 82 21.
+E-mail addresses: hugo.bruneliere@inria.fr (H. Brunelière), jordi.cabot@inria.fr
+(J. Cabot), gdupe@mia-software.com (G. Dupé), frederic.madiot@obeo.fr (F. Madiot).
+Information and Software Technology 56 (2014) 1012–1032
+Contents lists available at ScienceDirect
+Information and Software Technology
+journal homepage: www.elsevier.com/locate/infsof
+(e.g. software architects or engineers) and thus facilitate its larger
+adoption. Nevertheless, such a solution would need to face several
+important problems:
+ Technical heterogeneity of the legacy systems.
+ Structural complexity of these legacy systems.
+ Scalability of the developed solution.
+ Adaptability/portability of this solution.
+Previous attempts in the 1990s to build (semi-)automated
+solutions were ﬁrst based on object-oriented technologies [4].
+Several proposals and tools in that area, e.g., aimed at program
+comprehension [5], appeared around at that time. Among the
+many proposals, some focused on the extraction and analysis of
+relevant information from existing source code or software com-
+ponents in general [6] whereas others focused on relational dat-
+abases [7], compiled code or binary ﬁles [8], etc. However,
+these works were quite speciﬁc to a particular legacy technology
+or a given reverse engineering scenario (e.g., technical migration,
+software analysis).
+With the emergence of Model Driven Engineering (MDE) [9],
+MDE principles and core techniques have been used in order to
+build effective reverse engineering solutions: this is the so-called
+Model Driven Reverse Engineering (MDRE) (cf. Section 2). MDRE
+formalizes the representations (models) derived from legacy sys-
+tems to ensure a common understanding of their contents. These
+models are then used as the starting point of all the reverse engi-
+neering activities. Therefore, MDRE directly beneﬁts from the
+genericity, extensibility, coverage, reusability, integration and
+automation capabilities of MDE technologies to provide a good
+support for reverse engineering. Nevertheless, there is still a lack
+of complete solutions intended to cover full MDRE processes.
+Based on previous works around MDRE plus our own concrete
+experience on software modernization, this paper presents MoDis-
+co as (1) a generic, extensible and global MDRE approach and (2) a
+ready-to-use framework implemented as an ofﬁcial Eclipse project
+on top of the Eclipse platform. MoDisco has been created to
+address different types of legacy systems and to target different
+(model driven) reverse engineering processes such as technical/
+functional migration, refactoring, retro-documentation, and qual-
+ity assurance. The paper collects and describes the research, exper-
+imentation and industrialization works performed around the
+MoDisco framework and overall MDRE approach during the last
+past years, largely extending the initial short descriptions of
+MoDisco as a project [10,11].
+The remainder of the paper is organized as follows. Section 2
+introduces MDRE and summarizes its current main challenges
+and state of the art. Section 3 presents the MoDisco MDRE
+approach, which is actually implemented within the MoDisco pro-
+ject and corresponding MDRE framework (tool) as described in
+Section 4. Then, Section 5 illustrates the concrete use of MoDisco
+in two different industrial reverse engineering scenarios. Section 6
+proposes a benchmark (and related results) to evaluate the perfor-
+mance of some MoDisco key components, while Section 7 gives
+general features and statistics about the MoDisco project and com-
+munity. Finally, Section 8 compiles the main lessons learned from
+our global experience with MoDisco before Section 9 concludes the
+paper and opens with potential future works.
+2. Model driven reverse engineering: state of the art and
+challenges
+Model
+Driven
+Reverse
+Engineering
+(MDRE)
+is
+commonly
+deﬁned as the application of Model Driven Engineering (MDE)
+principles and techniques to the reverse engineering challenge.
+2.1. Introducing Model Driven Engineering (MDE)
+MDE states that many beneﬁts can be gained by moving from
+usual code-centric approaches to more model-based or model-dri-
+ven ones. This paradigm is largely based on the assumption that
+‘‘Everything is a model’’ [12]. Thus, MDE basically relies on three
+main notions: metamodel, model and model transformation. A meta-
+model deﬁnes the possible element types and structure of the
+models which conform to it, similarly to the relationship between
+a grammar and corresponding programs in the programming ﬁeld.
+Model transformations can be either model-to-model (e.g., Eclipse
+ATL [13]) or model-to-text (e.g., Eclipse Acceleo [14]) ones.
+MDE is still currently a growing paradigm in Software Engineer-
+ing. In this latest incarnation, it has been popularized by the Object
+Management Group (OMG) under the Model Driven Architecture
+(MDA) trademark [15] via modeling standards including a common
+metametamodel (Meta-Object Facility or MOF) [16], a general-
+purpose modeling language named Uniﬁed Modeling Language
+(UML) [17], transformation language speciﬁcations (Query/View/
+Transformation or QVT [18], MOF2Text [19]), etc. On the tooling
+side, Eclipse is the de facto standard platform for MDE thanks
+to the Eclipse Modeling Framework (EMF) [20] which notably
+provides a ‘‘reference’’ implementation of EMOF (Essential MOF,
+the set of MOF core concepts) named Ecore.
+2.2. Model Driven Reverse Engineering (MDRE)
+The application of MDE to Reverse Engineering (i.e., MDRE) is a
+relatively recent ﬁeld [21]. At the beginning, models (in the MDE
+sense) were mainly used to specify systems prior to their imple-
+mentation (forward engineering). Instead MDRE proposes to build
+and use models from the system implementation, thus directly
+beneﬁting from these higher-level views of the system (e.g., design
+models) or of its domain (e.g., application domain models) in order
+to improve the maintenance and evolution processes. MDRE is con-
+sidered a fundamental application of MDE [22]. There is naturally
+an inherent complementarity between forward engineering and
+reverse engineering, especially when homogeneously treated and
+combined using models. This integration notably enables a contin-
+uous re-engineering of the systems.
+The growing interest in MDRE motivated the OMG to launch the
+Architecture Driven Modernization (ADM) Task Force [23] with
+the main objective to propose a set of standard metamodels useful
+for modernization projects, i.e., technical migrations from old or
+obsolete technologies to more recent ones. Based on this, various
+proposals such as [24] combine these standards in a methodological
+framework. MDRE is also useful for software analysis purposes (e.g.,
+as proposed by the Moose platform [25]). More generally, MDRE is
+required when dealing with Model Driven Software Evolution [26],
+i.e., global scenarios including any kind of possible modiﬁcation on
+legacy systems (structural, functional, maintenance, etc.) and not
+only pure (technical) modernization. In all cases, a MDRE phase is
+needed ﬁrst in order to obtain the required models from the consid-
+ered systems so that they can then be analyzed, modiﬁed or evolved.
+2.3. MDRE and RE: current state of the art
+Language workbenches (also sometim

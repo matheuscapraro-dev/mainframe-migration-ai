@@ -1,0 +1,192 @@
+Pages: 17
+================================================================================
+ 
+Contents lists available at ScienceDirect
+Machine Learning with Applications
+journal homepage: www.elsevier.com/locate/mlwa
+ 
+Unified modeling language code generation from diagram images using 
+multimodal large language models
+Averi Bates a
+, Ryan Vavricka a, Shane Carleton b, Ruosi Shao c
+, Chongle Pan a
+,∗
+a School of Computer Science, University of Oklahoma, 110 W. Boyd St., Norman, OK, US
+b Enterprise Architecture, MapLarge, 1201 Peachtree Street NE, Building 400, Suite 1750, Atlanta, GA, US
+c School of Communication, Florida State University, 4100 University Center, Building C, Tallahassee, FL, US
+A R T I C L E  I N F O
+Dataset link: https://doi.org/10.5281/zenodo.1
+5103682
+Keywords:
+UML
+Large language models
+Machine learning
+Code generation
+ 
+A B S T R A C T
+The Unified Modeling Language is a standardized visual language widely used for modeling and documenting 
+the design of software systems. Although many tools are available that generate UML diagrams from UML code, 
+generating executable UML code from image-based UML diagrams remains challenging. This paper proposes a 
+new approach to generate UML code using a large multimodal language model automatically. Synthetic UML 
+activity and sequence diagram datasets were created to train and test the model. We compared the standard 
+fine-tuning with LoRA techniques to optimize base models. The experiments measured the code generation 
+accuracy across different model sizes and training strategies. These results demonstrated that domain-adapted 
+MM-LLMs perform for UML code generation automation, whereby, at the best model, it achieved BLEU and 
+SSIM of 0.779 and 0.942 on sequence diagrams. This will enable the modernization of legacy systems and 
+decrease the manual effort put into software development workflows.
+1. Introduction
+In software engineering, the Unified Modeling Language (UML) is 
+widely used to represent and analyze complex systems visually (Booch 
+et al., 1998). UML provides a standardized framework for documenting, 
+designing, and refining software solutions (Lu & Alexandru, 2023; Met-
+zner, 2024). It supports various stages of the development lifecycle by 
+structuring software design and clarifying relationships among compo-
+nents, encouraging collaboration among stakeholders (Koç et al., 2021). 
+Metzner compares UML proficiency to an architect’s use of blueprints, 
+highlighting its importance in creating systematic, organized design 
+frameworks (Metzner, 2024).
+Despite its utility, UML diagrams are often stored in fixed for-
+mats such as PDFs or images, limiting their usability in automated 
+workflows. Static formats complicate iterative design tasks, such as 
+design verification or consistency checks, particularly in agile develop-
+ment. Moreover, in legacy systems, UML diagrams and corresponding 
+code may become inaccessible, leading to outdated documentation and 
+increasing manual reconstruction efforts. For instance, a bank modern-
+izing its legacy transaction processing system may only have outdated 
+PDFs and scattered notes of its original UML diagrams. Without tools 
+to automate conversion into editable, machine-readable formats, de-
+velopers must painstakingly reconstruct designs, risking overlooked 
+∗Corresponding author.
+E-mail addresses: averi.j.bates-1@ou.edu (A. Bates), ryan_vavricka@ou.edu (R. Vavricka), shane.carleton@maplarge.com (S. Carleton), rs24bl@fsu.edu 
+(R. Shao), cpan@ou.edu (C. Pan).
+dependencies, security vulnerabilities, and higher maintenance costs. 
+Similar challenges arise in collaborative environments where static 
+UML diagrams lose relevance over time as project teams evolve. The 
+need for automated UML-to-code generation is becoming increasingly 
+urgent as systems grow in complexity. Manual translation of diagrams 
+into code is labor-intensive and error-prone. Automated tools that 
+extract and convert UML diagrams into editable formats can streamline 
+development, reduce errors, and preserve design integrity.
+1.1. Addressing the problem
+To address the limitations of rule-based tools, this research lever-
+ages Multimodal Large Language Models (MM-LLMs), which integrate 
+advanced machine learning techniques to process visual and textual 
+data. MM-LLMs analyze complex UML diagram components without 
+relying on static rule sets, such as class relationships, dependencies, 
+and hierarchical structures. MM-LLMs can handle non-standard, hand-
+drawn, or domain-specific diagrams by dynamically interpreting visual 
+UML constructs and corresponding annotations. The multimodal ap-
+proach offers significant advantages for scalability and adaptability. 
+As UML diagrams evolve during iterative development, MM-LLMs can 
+https://doi.org/10.1016/j.mlwa.2025.100660
+Received 31 December 2024; Received in revised form 12 April 2025; Accepted 22 April 2025
+Machine Learning with Applications 20 (2025) 100660 
+Available online 30 April 2025 
+2666-8270/© 2025 The Authors. Published by Elsevier Ltd. This is an open access article under the CC BY-NC license ( http://creativecommons.org/licenses/by- 
+nc/4.0/ ). 
+A. Bates et al.
+extract meaningful information from incomplete or partially updated 
+diagrams, ensuring consistency across workflows like design validation, 
+automated code generation, and documentation.
+Automated code generation from visual representations has gained 
+traction in recent years. For example, pix2code demonstrated the con-
+version of GUI screenshots into executable code across platforms like 
+iOS, Android, and the web (Beltramelli, 2018). Using CNNs and LSTM 
+networks, it bypasses complex heuristics by interpreting GUI elements 
+directly from images. Building on this work, Cai et al. (2023)’s GUICG 
+enhances component localization and classification through CNN-based 
+target detection, achieving notable accuracy improvements on large-
+scale GUI datasets. Beyond GUIs, Ellis et al. explored code generation 
+from freehand sketches using a two-stage model combining CNNs with 
+program synthesis techniques (Ellis et al., 2018). Identifying geometric 
+primitives and constructing structured code representations highlights 
+the potential of machine learning in bridging visual and code-based 
+workflows. Researchers have also started developing models that ex-
+tract elements from UML diagrams stored in non-editable formats. For 
+instance, ReSECDI identifies core UML components like classes and re-
+lationships across varying formats (Chen et al., 2022). However, while 
+ReSECDI provides syntactic extraction, it does not yet generate exe-
+cutable code, underscoring the need for machine learning techniques 
+to bridge this gap (Conrardy & Cabot, 2024).
+Large Language Models (LLMs) have demonstrated impressive ca-
+pabilities in understanding and generating human-like text. Advanced 
+transformer-based architectures such as BERT (Devlin et al., 2018), 
+GPT (Radford et al., 2018), and T5 (Raffel et al., 2020) capture con-
+textual relationships within text, enabling tasks like summarization, 
+question answering, and code generation. However, LLMs process only 
+textual data, limiting their utility in domains requiring multimodal 
+understanding, such as image or video analysis. Researchers developed 
+MM-LLMs that incorporate visual, auditory, and textual data into uni-
+fied frameworks to address these limitations. Models like CLIP (Radford 
+et al., 2021) align visual embeddings with textual embeddings, enabling 
+cross-modal tasks such as visual question answering (VQA) and zero-
+shot image classification. For example, CLIP (Contrastive Language–
+Image Pretraining) learns shared visual and textual semantics from 
+large-scale datasets of image-text pairs, effectively bridging linguistic 
+context and visual perception. MM-LLMs leverage these multimodal 
+capabilities to tackle tasks that traditional LLMs cannot address, such 
+as interpreting UML diagrams and generating corresponding executable 
+code. MM-LLMs align diagram structures with text-based outputs by 
+combining visual encoders with language models, enhancing accuracy 
+and flexibility for applications like UML-to-code automation.
+1.2. Research objectives and contributions
+Our research aims to enhance the capabilities of MM-LLMs for 
+UML-to-code generation by fine-tuning them to handle activity and 
+sequence diagrams—key behavioral diagrams in software design. By 
+leveraging MM-LLMs’ ability to interpret visual UML components and 
+generate executable code, this work addresses the limitations of ex-
+isting tools. Specifically, the study develops a scalable framework to 
+evaluate model performance across dataset sizes and UML complexities. 
+The key contributions include a framework for UML diagram-to-code 
+automation, insights into factors affecting MM-LLM generalization, and 
+recommendations for future enhancements, such as improving dataset 
+diversity and multimodal alignment. This research bridges the gap 
+between static UML documentation and modern, automated workflows, 
+offering practical solutions for improving software design efficiency.
+1.3. UML scope
+UML serves as a standard framework for visualizing and analyzing 
+system designs. It consists of various diagram types categorized into 
+structural and behavioral groups. Structural diagrams, such as class 
+Fig. 1. Activity diagram showing the decision paths for valid and invalid requests.
+Fig. 2. PlantUML code that represents the activity diagram structure, including the 
+decision points and action paths.
+diagrams, capture static system elements like classes, attributes, and re-
+lationships. On the other hand, behavioral diagrams focus on dynamic 
+interactions and workflows within systems. Our research focuses on 
+behavioral diagram types—activity and sequence diagrams—because 
+they are critical in representing workflows and communication flows, 
+which are essential for UML-to-code automation.
+Activity diagrams excel at modeling control flow and decision-
+making processes within a system, providing a high-level overview 
+of workflows. Each action or task is depicted as a rounded rectan-
+gle, with arrows (control flows) indicating the progression of tasks. 
+Decision nodes handle conditional branches, while swimlanes assign 
+responsibilities to actors or components. These features make activity 
+diagrams particularly valuable for visualizing multi-actor systems and 
+concurrent processes. Fig. 1 provides an example of an activity diagram 
+for a request validation process, where customer requests are either 
+approved or rejected based on conditions. The corresponding PlantUML 
+code seen in Fig. 2 defines this workflow and its components.
+In contrast, sequence diagrams focus on temporal interactions be-
+tween system components, emphasizing communication order and de-
+pendencies. A lifeline represents each component, while horizontal 
+arrows signify message exchanges or method calls. Sequence diagrams 
+excel in modeling client–server interactions, API calls, and service 
+workflows, offering developers insight into component dependencies 
+Machine Learning with Applications 20 (2025) 100660 
+2 
+A. Bates et al.
+Fig. 3. Sequence diagram representing validating user information and granting access.
+over time. Figs. 3 and 4 present a user log-in process captured in a 
+sequence diagram. It models how users interact with the authentication 
+service, highlighting decision paths for valid and invalid credentials. 
+The corresponding PlantUML code details these interactions, focusing 
+on the sequence of events and activation periods.
+Activity diagrams and sequence diagrams are inherently comple-
+mentary. While activity diagrams provide a broad, workflow-centric 
+perspective suited for process automation, sequence diagrams empha-
+size fine-grained, event-driven interactions between components. Fo-
+cusing on these two diagram types, allows actionable insights into 
+UML-to-code automation. Activity diagrams support the generation of 
+control-flow logic and parallel execution, while sequence diagrams 
+align wi

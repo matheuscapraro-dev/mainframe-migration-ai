@@ -1,0 +1,180 @@
+Pages: 19
+================================================================================
+Academic Editor: Paolo Bellavista
+Received: 11 May 2025
+Revised: 14 June 2025
+Accepted: 16 June 2025
+Published: 23 June 2025
+Citation: Melo, I.; Polónia, D.;
+Teixeira, L. Human–AI Collaboration
+in the Modernization of COBOL-Based
+Legacy Systems: The Case of the
+Department of Government Efficiency
+(DOGE). Computers 2025, 14, 244.
+https://doi.org/10.3390/
+computers14070244
+Copyright: © 2025 by the authors.
+Licensee MDPI, Basel, Switzerland.
+This article is an open access article
+distributed under the terms and
+conditions of the Creative Commons
+Attribution (CC BY) license
+(https://creativecommons.org/
+licenses/by/4.0/).
+Systematic Review
+Human–AI Collaboration in the Modernization of
+COBOL-Based Legacy Systems: The Case of the Department
+of Government Efficiency (DOGE)
+Inês Melo 1
+, Daniel Polónia 1,2
+and Leonor Teixeira 1,3,*
+1
+Department of Economics, Management, Industrial Engineering and Tourism (DEGEIT), University of Aveiro,
+3010-193 Aveiro, Portugal; ines.melo@ua.pt (I.M.); dpolonia@ua.pt (D.P.)
+2
+GOVCOPP (Governance, Competitiveness and Public Policies) Research Unit, University of Aveiro,
+3010-193 Aveiro, Portugal
+3
+Institute of Electronics and Informatics Engineering of Aveiro (IEETA), University of Aveiro,
+3010-193 Aveiro, Portugal
+*
+Correspondence: lteixeira@ua.pt
+Abstract
+This paper aims to explore the challenges of maintaining and modernizing legacy systems,
+particularly COBOL-based platforms, the backbone of many financial and administrative
+systems. By exploring the DOGE team’s initiative to modernize government IT systems
+on a relevant case study, the author analyzes the pros and cons of AI and Agile method-
+ologies in addressing the limitations of static and highly resilient legacy architectures. A
+systematic literature review was conducted to assess the state of the art about legacy system
+modernization, AI integration, and Agile methodologies. Then, the gray literature was
+analyzed to provide practical insights into how government agencies can modernize their
+IT infrastructures while addressing the growing shortage of COBOL experts. Findings
+suggest that AI may support interoperability, automation, and knowledge abstraction, but
+also introduce new risks related to cybersecurity, workforce disruption, and knowledge
+retention. Furthermore, the transition from Waterfall to Agile approaches poses significant
+epistemological and operational challenges. The results highlight the importance of adopt-
+ing a hybrid human–AI model and structured governance strategies to ensure sustainable
+and secure system evolution. This study offers valuable insights for organizations that are
+facing the challenge of balancing the desire for modernization with the need to ensure their
+systems remain functional and manage tacit knowledge transfer.
+Keywords: agile methodologies; artificial intelligence (AI); COBOL (common business-
+oriented language); government IT; knowledge management; legacy systems
+1. Introduction
+In the era of digital transformation, many sectors such as finance, telecommunications,
+healthcare, and public administration are under increasing pressure to modernize legacy
+systems to keep up with the incorporation of new advanced technologies and sustain a
+competitive advantage [1]. COBOL, developed in the 1960s, remains fundamental to these
+sectors, particularly public administration, where it supports critical systems such as tax
+processing, pension management, and social security [2].
+However, over the past few decades, due to the retirement of the original developers
+and key stakeholders of these systems, coupled with a lack of available domain experts
+Computers 2025, 14, 244
+https://doi.org/10.3390/computers14070244
+Computers 2025, 14, 244
+2 of 19
+and the complexity of transitioning legacy systems to newer technologies [3], knowledge
+sharing has become a critical driver of innovation [4]. Recent studies have reinforced these
+findings, highlighting the need for substantial modifications to legacy IT infrastructures,
+particularly to address data privacy concerns and to mitigate the lack of specialized skills,
+which hinders the conversion of tacit knowledge into explicit knowledge—a fundamental
+process for sustaining long-term viability [5]. This is particularly relevant in sectors such as
+finance in developing countries, where legacy systems persist and cybersecurity resilience
+relies increasingly on the adoption of advanced technologies like AI and machine learning
+(ML) [6].
+Empirical research suggests that migrating legacy software is a better approach than
+discarding it and developing entirely new systems. However, this migration does not
+guarantee the correctness and completeness of the legacy system, and it may take time to
+gain the confidence of users [7]. Recognizing these challenges, academics have explored
+strategies for migrating a legacy system, but outline that at the time of publication of their
+study, there was no structured approach to supporting developers in the complex activities
+of a migration process [8]. Some practitioners believe that cutting-edge technologies, such
+as generative AI, could help governments address the significant operating risks associ-
+ated with the retirement of available workers with knowledge on outdated programming
+languages, such as COBOL, but this is not yet a consensual idea [9].
+To encourage researchers to rethink solutions in AI-related areas and to generate fresh
+evidence and new insights that bridge the gap between theory and practice, there have
+been several calls for papers from top-tier journals, such as “Human-computer interaction”
+from Informatics (ISSN 2227-9709), which leads us to believe that AI tools can play an
+important role in shaping the knowledge ecosystem [10].
+Despite the growing academic interest in AI applications and approaches to mod-
+ernizing legacy IT systems, particularly COBOL-based platforms, there has been little
+research into how AI, integrated with Agile methodologies, can enhance the modernization
+of these systems. While renowned companies such as IBM are at the forefront of many
+current developments, including new mainframes, academic engagement with COBOL is
+declining as students and teachers lose interest in the language, pressing universities to
+sustain engagement through curriculum innovation [11]. Moreover, there appears to be
+greater need for real-world use cases and user histories than for theoretical debates [12].
+However, theoretical studies remain essential to support new research.
+Building on this foundation, this study positions itself at the intersection of those two
+needs, offering both a conceptual synthesis and a case-based perspective, responding to
+a clear research gap: the need for a deeper understanding of the pros and cons of AI and
+Agile methodologies in overcoming the limitations of static and highly resilient legacy archi-
+tectures. It contributes by (i) analyzing how AI and Agile can be jointly used to modernize
+legacy systems, (ii) illustrating this through the DOGE case, and (iii) proposing actionable
+guidance for future public-sector transformations. The research question is therefore: “How
+can AI and Agile methodologies be applied to modernize COBOL-based government systems, while
+addressing automation goals, cybersecurity risks, and the loss of critical legacy knowledge?”
+To answer this question, the study examines the landscape of COBOL-based legacy
+systems, with a particular focus on the real-world case of DOGE, an initiative of the second
+Donald Trump administration in the United States, whose goal is “modernising federal
+technology and software to maximize governmental efficiency and productivity“ [13].
+Rather than relying solely on conceptual analysis, this research uses a dual-source
+literature approach to ensure a comprehensive understanding of both scientific and practi-
+cal perspectives:
+Computers 2025, 14, 244
+3 of 19
+1.
+The scientific literature: This study integrates peer-reviewed publications on Agile
+methods, particularly since the Agile Manifesto in 2001 [4], and on AI applications in
+legacy modernization.
+2.
+The gray literature and industry insights: To include practical perspectives, this
+research examines technology magazines, industry reports, and expert analysis, such
+as MIT Technology Review articles [14].
+This combined approach enables a critical analysis of a politically sensitive yet opera-
+tionally relevant government initiative, providing a grounded reflection on public-sector IT
+transformation. Through an examination of this case, the study evaluates the trade-offs
+of legacy systems management and the potential of AI and Agile methodologies, while
+outlining future research directions to inform actionable strategies.
+The article is structured into five sections: Firstly, an overview of the topic, including
+the main studies that support the research, research gaps, and research objectives. Next,
+core concepts of legacy modernization are defined. This is followed by the methodology
+section, which details the systematic literature review and the inclusion of the gray liter-
+ature to provide practical insights. The results of the literature review and a case study
+are then discussed. Finally, theoretical and practical implications, recommendations for
+organizations, research limitations, and avenues for future research are presented.
+2. State of the Art
+In this section, the state of the art in legacy systems and COBOL-based infrastructures
+is examined, with a particular focus on modernization challenges and the integration of AI
+tools and Agile methodologies, based on a systematic literature review. Key frameworks
+such as AI-driven decision support systems [15], modular AI architecture for anomalies
+detection [16], and Agile-based iterative modernization models will be explored to highlight
+structured approaches to legacy system transformation [17]. Finally, the gray literature will
+be used to analyze the DOGE case.
+2.1. Defining Legacy Systems and COBOL-Based Software
+A legacy system is defined as an “older software application that uses an obsolete
+hardware and software platform which is hard and expensive to maintain and integrate
+with modern systems” [18]. Despite their increasing obsolescence, legacy systems continue
+to play an important role in multiple sectors, particularly in financial and governmental
+institutions [19]. As recently highlighted by [20], the maintenance of legacy software,
+often developed in COBOL, is a critical and necessary effort as it contains the important
+business logic. The authors emphasize that this modernization can be challenging and
+requires a deep understanding of system behavior, stating that “it is necessary to com-
+pletely understand the behaviour of components in relation to their interfaces, i.e., their
+interface protocols, and to preserve this behaviour during the maintenance activities of the
+components” [20].
+While some modernization strategies focus on replacing legacy systems, others advo-
+cate for extending their lifespan through incremental improvements. Authors such as [21]
+argue that legacy systems do not necessarily need to be replaced; instead, their effective life
+can be extended by integrating new technologies such as the Internet of Things (IoT) and AI.
+However, there are several approaches to modernizing legacy systems in the literature. The
+study [18] explore the use of artificial neural networks to enhance data processing and fraud
+detection while preserving the core business logic embedded in financial legacy systems.
+In contrast, [19] propose a system re-engineering approach, transitioning a monolithic
+architecture to a new microservice architecture, aiming to reduce complexity, achieve lower
+coupling and higher cohesion, and simplify integration.
+Computers 2025, 14, 244
+4 of 19
+Legacy systems present different levels of complexity and integration challenges,
+often categorized according to their adaptability and compatibility with modern technolo-
+gies. Fully monolith

@@ -1,0 +1,344 @@
+Pages: 18
+================================================================================
+_____________________________________________________________________________________________________ 
+ 
+++Senior Data Engineer; 
+*Corresponding author: E-mail: psivakumarmca@gmail.com; 
+ 
+Asian J. Res. Com. Sci., vol. 16, no. 4, pp. 239-256, 2023 
+ 
+ 
+ 
+Asian Journal of Research in Computer Science 
+ 
+Volume 16, Issue 4, Page 239-256, 2023; Article no.AJRCOS.108612 
+ISSN: 2581-8260 
+ 
+ 
+ 
+ 
+Navigating the Modernization of  
+Legacy Applications and Data:  
+ Effective Strategies and Best Practices 
+ 
+Sivakumar Ponnusamy a++* and Dinesh Eswararaj b++ 
+ 
+a Cognizant Technology Solutions, Richmond, VA, USA. 
+b Compunnel Inc, Irvine, California, USA. 
+ 
+Authors’ contributions  
+ 
+This work was carried out in collaboration between both authors. Both authors read and approved the 
+final manuscript. 
+ 
+Article Information 
+ 
+DOI: 10.9734/AJRCOS/2023/v16i4386 
+ 
+Open Peer Review History: 
+This journal follows the Advanced Open Peer Review policy. Identity of the Reviewers, Editor(s) and additional Reviewers,  
+peer review comments, different versions of the manuscript, comments of the editors, etc are available here: 
+https://www.sdiarticle5.com/review-history/108612 
+ 
+ 
+Received: 03/09/2023 
+Accepted: 06/11/2023 
+Published: 09/11/2023 
+ 
+ 
+ABSTRACT 
+ 
+Aims: This research offers an in-depth exploration of the hurdles organizations face during legacy 
+application modernization. The investigation delves into the primary motivations behind 
+modernization, delineates the associated challenges, and proposes viable strategies and best 
+practices to mitigate these issues. 
+Study Design: This is a Review Article which synthesizes and critically assesses a broad array of 
+sources relevant to legacy application modernization. It amalgamates insights from various studies, 
+offering a comprehensive overview and analysis of existing literature to derive meaningful 
+conclusions and recommendations. Through this approach, the article provides a holistic 
+understanding of the challenges and strategies associated with modernizing legacy systems. 
+Place and Duration of Study: This global study was conducted over eight years, from January 
+2016 to August 2023. 
+Methodology: This research uses a literature review to collect data. In the literature review 
+process, a comprehensive array of data collection methods is strategically employed to ensure the 
+Review Article 
+ 
+ 
+ 
+ 
+Ponnusamy and Eswararaj; Asian J. Res. Com. Sci., vol. 16, no. 4, pp. 239-256, 2023; Article no.AJRCOS.108612 
+ 
+ 
+ 
+240 
+ 
+acquisition of a diverse and pertinent body of knowledge concerning the challenges associated with 
+modernizing legacy applications and the effective strategies and best practices to address them. It 
+starts with searching in extensive Online Databases and Repositories, using Keyword Searches 
+and Citation Tracking to find the relevant literature. Systematic reviews and meta-analyses give 
+structured synthesis, while manual searches collect real-world case studies. Grey Literature 
+supplements insights, and Evidence-Based Practices ensure rigor. Thematic Analysis sorts 
+findings, whereas Data Management arranges data, and the Critical Appraisal Skills programme 
+evaluates the credibility of sources. This approach is an important starting point for modernizing 
+legacy systems and developing effective policies and guidelines. 
+Results: The research identifies business necessities and technological advancements as the 
+predominant catalysts for modernization. It further elucidates the obstacles encountered by 
+organizations during this transition, such as the intricacies of data migration, the complexity 
+inherent in legacy systems, and issues related to user acceptance and integration. The 
+investigation also delves into potential strategies and best practices to navigate these challenges, 
+emphasizing the significance of selecting the right modernization approach. 
+Conclusion: The existing research underscores that although the path to modernizing legacy 
+applications has obstacles, they can be navigated successfully through astute planning, strategic 
+decision-making, and adept execution. In doing so, organizations have the potential to 
+metamorphose their dated systems into valuable tools that resonate with current business 
+demands and the latest technological advancements. 
+ 
+ 
+Keywords: Legacy application modernization; data modernization; modernization strategies; data 
+migration; user acceptance. 
+ 
+ACRONYMS AND ABBREVIATIONS USED IN THE ARTICLES  
+ 
+CI/CD 
+:  Continuous Integration/Continuous Deployment — a set of practices of software 
+development aiming at the automation of building, testing and delivery of applications. 
+DevOps :  A philosophy for developing and operating software that emphasizes communications, 
+collaborations, integrations, and automations b/w the software’s developer’s and ITs 
+operation’s personnel’s to streamline the development and deployment of high-quality 
+software. 
+SLO 
+:  Service Level Objective — A set of criteria that describe the level of service quality that 
+the user or client expects. 
+IT 
+:  "I have been in the same position, but that is no excuse for being rude." 
+CASP 
+:  Critical Appraisal Skills Programme. 
+ 
+1. INTRODUCTION  
+ 
+The modernization of legacy computational 
+systems in computer science is an area which 
+has been changing for a long time. These 
+systems typically support essential research or 
+practical solutions components, which, however, 
+require more and more effort to maintain, extend, 
+and evolve with changing needs. A legacy 
+system is any computing software, hardware, or 
+combination derived from previous language, 
+platform, and methodology generations. While 
+such systems usually keep functioning and fulfil 
+some purposes within the enterprise, they tend to 
+degrade over time in terms of their reliability, 
+maintainability, and interoperability with new 
+technology trends. There are multiple reasons 
+why it is necessary to modernize: As old systems 
+age, they become more at risk due to modern 
+cyber-attacks, which were never intended to be 
+prevented by the system's initial architecture. 
+They are typically unable to scale with growing 
+business 
+needs, 
+resulting 
+in 
+operational 
+bottlenecks and impeding growth. As vendors 
+stop supporting the old systems, the enterprises 
+become unsupported for updates, making them 
+increasingly obsolete to the newest tech. 
+ 
+On the other hand, legacy systems tend to weigh 
+organizations down. They generally necessitate 
+expertise to run, which costs more and can 
+become rare when the tech becomes obsolete. 
+In addition, these systems may not be easily 
+integrated with other new technologies resulting 
+in data silos and inoperative inefficiencies. Thus, 
+modernization cannot be considered an option 
+but a need. It leverages emerging innovations, 
+like cloud computing, analytics and AI, improving 
+ 
+ 
+ 
+ 
+Ponnusamy and Eswararaj; Asian J. Res. Com. Sci., vol. 16, no. 4, pp. 239-256, 2023; Article no.AJRCOS.108612 
+ 
+ 
+ 
+241 
+ 
+operating costs, scalability, and organizational 
+flexibility. However, that is not the point; the 
+objective is for them to move from liability to an 
+asset in driving business value and innovation. 
+ 
+Legacy systems are often the backbone of an 
+organization's IT infrastructure, serving critical 
+functions that keep operations running smoothly. 
+However, these systems, often decades old, face 
+challenges such as a lack of compatibility with 
+newer technologies, scalability issues, security 
+vulnerabilities, and high maintenance costs. As 
+technology evolves rapidly, organizations find 
+themselves at a crossroads: to modernize these 
+legacy systems or continue to pour resources 
+into increasingly obsolete technology. The crux 
+of the issue lies in the need for legacy systems to 
+adapt 
+to 
+modern-day 
+requirements 
+and 
+technologies. These outdated systems often 
+need more flexibility, scalability and essential 
+features for implementing modern business 
+processes. 
+This 
+leads 
+to 
+reduced 
+competitiveness in today's digital marketplace, 
+increased risk of security breaches, and rising 
+costs due to maintenance and compliance 
+challenges. The proposed solution involves 
+adopting a multi-faceted approach to modernize 
+legacy systems, with strategies tailored to each 
+organization's 
+unique 
+circumstances. 
+These 
+strategies range from encapsulation, where the 
+legacy system is made to interact with newer 
+technologies, to complete re-architecture, where 
+the system is overhauled to align with current 
+needs and future scalability. Alongside these 
+strategies, implementing best practices like 
+comprehensive 
+assessments, 
+clear 
+requirements, effective change management, 
+and rigorous testing can contribute to a smoother 
+and more effective modernization process. 
+ 
+2. METHODOLOGY 
+ 
+In this research, a systematic methodology was 
+employed 
+to 
+ensure 
+a 
+comprehensive 
+understanding 
+of 
+legacy 
+application 
+modernization. 
+The 
+initial 
+phase, 
+'Data 
+Collection', concentrated on discerning the 
+underlying need for modernization and identifying 
+the primary drivers pushing organizations toward 
+this endeavor. This foundational phase was 
+instrumental in setting the context for the 
+subsequent in-depth 'Data Analysis'. During this 
+phase, the primary focus was on elucidating 
+various modernization-related challenges. This 
+included delving into issues related to the legacy 
+data stacks, challenges faced during user 
+acceptance, hurdles encountered during data 
+migrations, and the complexities in selecting the 
+most appropriate modernization strategy. With 
+the challenges and issues well-defined, the 
+'Results & Discussion' phase was embarked 
+upon. This phase emphasized the different 
+approaches for seamlessly integrating new 
+technologies and applications. Also, it provided 
+insights 
+into 
+making 
+informed 
+decisions 
+regarding selecting the right modernization
+ 
+ 
+ 
+Fig. 1. Methodologies 
+ 
+ 
+ 
+ 
+Ponnusamy and Eswararaj; Asian J. Res. Com. Sci., vol. 16, no. 4, pp. 239-256, 2023; Article no.AJRCOS.108612 
+ 
+ 
+ 
+242 
+ 
+strategy. The culmination of the research was the 
+'Conclusion' phase, where a holistic overview of 
+the modernization options was presented, along 
+with best practices to be followed. Furthermore, 
+based on the research findings, actionable 
+recommendations 
+were 
+provided 
+to 
+guide 
+organizations 
+in 
+their 
+legacy 
+application 
+modernization journey. 
+ 
+2.1 Busines Drivers   
+ 
+The global business landscape is incredibly 
+dynamic, with new competitors, new customer 
+expectations, 
+and 
+new 
+global 
+challenges 
+emerging rapidly. In such an environment, agility, 
+scalability and innovation are the survival and 
+growth. Legacy systems, unfortunately, act as a 
+bottleneck in these areas [1]. For instance, older 
+systems often need more features and flexibility 
+to integrate with modern e-commerce platforms 
+and customer relationship management (C.R.M.) 
+systems, which are essential to a high-quality 
+customer experience. This may also mean that 
+the organization's ability to pivot or scale 
+effectively 
+may 
+need to improve as the 
+organization tries to move towards new business 
+models and processes [2]. 
+ 
+Moreover, maintaining legacy systems usually 
+costs higher operational costs. These systems 
+often require specialized maintenance skills that 
+are increasingly hard to find and expensive. 
+There are the downtime costs, which in today's 
+24/7 
+business 
+world 
+can 
+be 
+particularly 
+damaging. Lastly, legacy systems can impact 
+decision-making. They generally need more 
+advanced 
+analytics 
+and 
+real-time 
+data 
+processing capabilities for quick decisions. The 
+result is often missed opportunities and reduced 
+competitiveness [3]. For these reasons, the 
+business reasons behind legacy application 
+modernization are compelling. By modernizing, 
+organizations can better align their I.T. strategy 
+with their goals, reduce costs, and increase their 
+agility 
