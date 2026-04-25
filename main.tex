@@ -24,86 +24,335 @@
 \maketitle
 
 \begin{resumo}
-Sistemas legados baseados em COBOL, executados em arquiteturas mainframe, sustentam infraestruturas de grande relevância social, porém apresentam resistência à migração/modernização. Este trabalho propõe o desenvolvimento e a avaliação de um \emph{framework} de orquestração de modelos de linguagem de grande escala (LLMs) para apoiar a modernização automatizada dessas aplicações. O \emph{framework} é concebido como um \emph{pipeline} estruturado, agnóstico a modelos, no qual agentes especializados são coordenados para executar tarefas de compreensão de código legado, geração de documentação, extração de regras de negócio e transformação guiada por \emph{templates} arquiteturais. Adicionalmente, o processo incorpora mecanismos de interação humano--IA (\emph{human-in-the-loop}), permitindo validação, refinamento e supervisão contínua por especialistas ao longo das diferentes etapas do \emph{pipeline}, com o objetivo de aumentar a confiabilidade, interpretabilidade e aderência das transformações ao contexto de negócio. O objetivo é investigar em que medida a orquestração de múltiplos LLMs, aliada a estratégias de decomposição de tarefas, validação intermediária e uso de \emph{templates}, pode melhorar a qualidade, consistência e confiabilidade do processo de modernização.
+Sistemas legados baseados em COBOL, executados em arquiteturas mainframe, sustentam infraestruturas
+de grande relevância social, porém apresentam resistência à migração/modernização. Este trabalho
+propõe o desenvolvimento e a avaliação de um \emph{framework} de orquestração de modelos de
+linguagem de grande escala (LLMs) para apoiar a modernização automatizada dessas aplicações. O
+\emph{framework} é concebido como um \emph{pipeline} estruturado, agnóstico a modelos, no qual
+agentes especializados são coordenados para executar tarefas de compreensão de código legado,
+geração de documentação, extração de regras de negócio e transformação guiada por \emph{templates}
+arquiteturais. Adicionalmente, o processo incorpora mecanismos de interação humano--IA
+(\emph{human-in-the-loop}), permitindo validação, refinamento e supervisão contínua por
+especialistas ao longo das diferentes etapas do \emph{pipeline}, com o objetivo de aumentar a
+confiabilidade, interpretabilidade e aderência das transformações ao contexto de negócio. O objetivo
+é investigar em que medida a orquestração de múltiplos LLMs, aliada a estratégias de decomposição de
+tarefas, validação intermediária e uso de \emph{templates}, pode melhorar a qualidade, consistência
+e confiabilidade do processo de modernização.
 \end{resumo}
 
 \begin{abstract}
-Legacy systems based on COBOL, running on mainframe architectures, underpin infrastructures of significant social relevance, yet remain resistant to migration and modernization. This work proposes the development and evaluation of a large language model (LLM) orchestration framework to support the automated modernization of such applications. The framework is conceived as a structured, model-agnostic pipeline in which specialized agents are coordinated to perform tasks including legacy code comprehension, documentation generation, business rule extraction, and transformation guided by architectural templates. Additionally, the process incorporates human-in-the-loop interaction mechanisms, enabling validation, refinement, and continuous expert supervision throughout the different pipeline stages, aiming to increase the reliability, interpretability, and adherence of transformations to the business context. The goal is to investigate the extent to which the orchestration of multiple LLMs, combined with task decomposition strategies, intermediate validation, and template-based generation, can improve the quality, consistency, and reliability of the modernization process.
+Legacy systems based on COBOL, running on mainframe architectures, underpin infrastructures of
+significant social relevance, yet remain resistant to migration and modernization. This work
+proposes the development and evaluation of a large language model (LLM) orchestration framework to
+support the automated modernization of such applications. The framework is conceived as a
+structured, model-agnostic pipeline in which specialized agents are coordinated to perform tasks
+including legacy code comprehension, documentation generation, business rule extraction, and
+transformation guided by architectural templates. Additionally, the process incorporates
+human-in-the-loop interaction mechanisms, enabling validation, refinement, and continuous expert
+supervision throughout the different pipeline stages, aiming to increase the reliability,
+interpretability, and adherence of transformations to the business context. The goal is to
+investigate the extent to which the orchestration of multiple LLMs, combined with task decomposition
+strategies, intermediate validation, and template-based generation, can improve the quality,
+consistency, and reliability of the modernization process.
 \end{abstract}
 
-\textbf{Palavras-chave:} legacy systems, COBOL, mainframe, large
-language models, LLM orchestration, software modernization, multi-agent
-pipeline
+\textbf{Palavras-chave:} legacy systems, COBOL, mainframe, large language models, LLM orchestration,
+software modernization, multi-agent pipeline
 
 \section{Introdução e Problematização}
 
-Sistemas legados, definidos por Bisbal et al. \cite{bisbal1999} como sistemas computacionais que resistem a modificação e evolução, mas permanecem desempenhando funções essenciais, constituem um desafio recorrente na Engenharia de Software. Entre eles, os sistemas baseados em COBOL executados em arquiteturas mainframe ocupam posição central: estimativas apontam que entre 200 e 220 bilhões de linhas de código COBOL permanecem em operação ativa \cite{dau2024, bandarupalli2025}, com 1,5 bilhão de novas linhas escritas a cada ano \cite{dau2024}. São aproximadamente 30 bilhões de transações diárias \cite{khandelwal2025}, distribuídas por setores como serviços financeiros, telecomunicações, saúde, manufatura, seguros e administração pública \cite{khandelwal2025, melo2025, bandarupalli2025}. Para se ter uma dimensão do enraizamento dessas plataformas, 71\% das empresas da Fortune 500 ainda dependem operacionalmente de mainframes \cite{khandelwal2025}; nos Estados Unidos, levantamento do \emph{Government Accountability Office} (GAO) identificou ao menos dez agências federais operando sistemas com mais de cinco décadas de uso \cite{melo2025}.
+Sistemas legados, definidos por Bisbal et al. \cite{bisbal1999} como sistemas computacionais que
+resistem a modificação e evolução, mas permanecem desempenhando funções essenciais, constituem um
+desafio recorrente na Engenharia de Software. Entre eles, os sistemas baseados em COBOL executados
+em arquiteturas mainframe ocupam posição central: processam aproximadamente 30 bilhões de transações
+diárias \cite{khandelwal2025}, distribuídas por setores como serviços financeiros, telecomunicações,
+saúde e administração pública \cite{khandelwal2025, melo2025}. Para se ter uma dimensão do
+enraizamento dessas plataformas, 71\% das empresas da Fortune 500 ainda dependem operacionalmente de
+mainframes \cite{khandelwal2025}; nos Estados Unidos, levantamento do \emph{Government Accountability
+Office} (GAO) identificou ao menos dez agências federais operando sistemas com mais de cinco décadas
+de uso \cite{melo2025}.
 
-Do ponto de vista técnico, o problema é agravado pela complexidade acumulada ao longo de décadas. Programas COBOL em produção misturam camadas de lógica de negócio frequentemente não documentada, com código de apresentação, regras de aplicação e acesso a dados fortemente acoplados num mesmo programa \cite{delucia2008}. A própria arquitetura mainframe, projetada para processamento transacional, impõe restrições de desempenho consideráveis: segundo Khandelwal \cite{khandelwal2025}, a latência na execução de cargas analíticas chega a ser 780\% superior à de plataformas em nuvem, e processamentos em lote que levam 3,5 horas em ambientes contemporâneos demandam, em média, 14,7 horas nesses ambientes. Em termos financeiros, o custo total de propriedade de instalações de médio porte atinge US\$ 36,5 milhões em cinco anos, com despesas entre US\$ 2.150 e US\$ 5.700 por MIPS ao ano \cite{khandelwal2025}.
+Do ponto de vista técnico, o problema é agravado pela complexidade acumulada ao longo de décadas.
+Programas COBOL em produção misturam camadas de lógica de negócio frequentemente não documentada,
+com código de apresentação, regras de aplicação e acesso a dados fortemente acoplados num mesmo
+programa \cite{delucia2008}. A própria arquitetura mainframe, projetada para processamento
+transacional, impõe restrições de desempenho consideráveis: segundo Khandelwal
+\cite{khandelwal2025}, a latência na execução de cargas analíticas chega a ser 780\% superior à de
+plataformas em nuvem, e processamentos em lote que levam 3,5 horas em ambientes contemporâneos
+demandam, em média, 14,7 horas nesses ambientes. Em termos financeiros, o custo total de propriedade
+de instalações de médio porte atinge US\$ 36,5 milhões em cinco anos, com despesas entre US\$ 2.150
+e US\$ 5.700 por MIPS ao ano \cite{khandelwal2025}.
 
-A isso se soma uma crise de mão de obra. A força de trabalho especializada em COBOL hoje corresponde a cerca de 5\% dos desenvolvedores ativos \cite{bandarupalli2025}, e a aposentadoria desses profissionais vem abrindo uma lacuna de conhecimento técnico difícil de repor \cite{dau2024, melo2025}. Organizações acabam alocando entre 60\% e 75\% dos orçamentos anuais de TI apenas para manter esses sistemas funcionando \cite{khandelwal2025, bandarupalli2025}.
+A isso se soma uma crise de mão de obra. A força de trabalho especializada em COBOL é cada vez mais
+escassa, e a aposentadoria desses profissionais vem abrindo uma lacuna de conhecimento técnico
+difícil de repor \cite{melo2025}. Organizações acabam alocando entre 60\% e 75\% dos orçamentos
+anuais de TI apenas para manter esses sistemas funcionando \cite{khandelwal2025}.
 
-As estratégias clássicas de modernização, como encapsulamento (\emph{wrapping}), migração incremental e reescrita completa \cite{bisbal1999}, foram ao longo do tempo estendidas para contemplar migração para nuvem \cite{zhao2014} e decomposição em microsserviços \cite{fritzsch2019, velepucha2023}. Ainda assim, todas dependem fortemente de intervenção humana especializada, um recurso que, como visto, torna-se cada vez mais escasso.
+As estratégias clássicas de modernização, como encapsulamento (\emph{wrapping}), migração
+incremental e reescrita completa \cite{bisbal1999}, foram ao longo do tempo estendidas para
+contemplar migração para nuvem \cite{zhao2014} e decomposição em microsserviços \cite{fritzsch2019,
+velepucha2023}. Ainda assim, todas dependem fortemente de intervenção humana especializada, um
+recurso que, como visto, torna-se cada vez mais escasso.
 
-Aplicações recentes de LLMs a sistemas legados, como tradução de código e geração de documentação \cite{dau2024, diggs2025}, têm operado predominantemente no nível sintático, tratando a modernização como uma transposição entre linguagens. Bandarupalli \cite{bandarupalli2025}, por exemplo, alcança 93\% de precisão na tradução COBOL--Java via árvores de sintaxe abstrata. O ponto é que modernizar um sistema legado não se resume a reescrevê-lo em outra linguagem. É preciso extrair, reinterpretar e adaptar requisitos de negócio historicamente implícitos no código \cite{melo2024}. Coordenar competências diversas como compreensão de código, extração de regras de negócio, tradução de requisitos e transformação arquitetural constitui uma tarefa de alta complexidade, que ultrapassa o alcance de um modelo utilizado isoladamente e demanda abordagens sistemáticas de decomposição e orquestração de agentes especializados \cite{park2005}.
+Aplicações recentes de LLMs a sistemas legados, como geração de documentação e tradução direta de
+código \cite{diggs2025}, têm operado predominantemente no nível sintático, tratando a modernização
+como uma transposição entre linguagens. O ponto é que modernizar um sistema legado não se resume a
+reescrevê-lo em outra linguagem. É preciso extrair, reinterpretar
+e adaptar requisitos de negócio historicamente implícitos no código \cite{melo2025}. Coordenar
+competências diversas como compreensão de código, extração de regras de negócio, tradução de
+requisitos e transformação arquitetural constitui uma tarefa de alta complexidade, que ultrapassa o
+alcance de um modelo LLM utilizado isoladamente e demanda abordagens sistemáticas de decomposição e
+orquestração de agentes especializados \cite{park2005}.
 
-Em paralelo, sistemas multi-agente baseados em LLMs têm se mostrado promissores em problemas que exigem decomposição de tarefas e coordenação de especialidades distintas \cite{chen2024}. O \emph{framework} MetaGPT, proposto por Hong et al. \cite{hong2023}, codifica procedimentos operacionais padronizados em sequências de \emph{prompts} e atribui papéis especializados a cada agente, o que reduz inconsistências decorrentes do encadeamento direto de LLMs. Sapkota, Roumeliotis e Karkee \cite{sapkota2025} formalizam a distinção entre agentes de IA isolados e o paradigma de \emph{Agentic AI}, caracterizado por colaboração multi-agente, decomposição dinâmica de tarefas e memória persistente. São propriedades que viabilizam a aplicação de LLMs a processos complexos com múltiplas etapas.
+Em paralelo, sistemas multi-agente baseados em LLMs têm se mostrado promissores em problemas que
+exigem decomposição de tarefas e coordenação de especialidades distintas \cite{chen2024}. O
+\emph{framework} MetaGPT, proposto por Hong et al. \cite{hong2023}, codifica procedimentos
+operacionais padronizados em sequências de \emph{prompts} e atribui papéis especializados a cada
+agente, o que reduz inconsistências decorrentes do encadeamento direto de LLMs. Sapkota, Roumeliotis
+e Karkee \cite{sapkota2025} formalizam a distinção entre agentes de IA isolados e o paradigma de
+\emph{Agentic AI}, caracterizado por colaboração multi-agente, decomposição dinâmica de tarefas e
+memória persistente. São propriedades que viabilizam a aplicação de LLMs a processos complexos com
+múltiplas etapas.
 
-LLMs especializados em código mainframe já superam modelos generalistas em compreensão e tradução de COBOL \cite{lyu2025, dau2024}, paradigmas de orquestração multi-agente oferecem mecanismos para coordenar essas capacidades, e há indícios consistentes de que a colaboração humano-IA produz resultados superiores tanto a abordagens puramente manuais quanto a processos inteiramente automatizados \cite{chen2024, melo2024}. A presente proposta parte dessa articulação para investigar o desenvolvimento de um \emph{framework} de orquestração de LLMs voltado à modernização de sistemas mainframe COBOL, com interações humanas integradas ao processo.
+LLMs aplicados a código legado têm demonstrado capacidades relevantes em compreensão de código e
+geração de documentação \cite{diggs2025}, paradigmas de orquestração multi-agente oferecem
+mecanismos para coordenar essas capacidades, e há indícios consistentes de que a colaboração
+humano-IA produz
+resultados superiores tanto a abordagens puramente manuais quanto a processos inteiramente
+automatizados \cite{chen2024, melo2025}. A presente proposta parte dessa articulação para investigar
+o desenvolvimento de um \emph{framework} de orquestração de LLMs voltado à modernização de sistemas
+mainframe COBOL, com interações humanas integradas ao processo.
 
 \section{Fundamentação Bibliográfica}
 
-A fundamentação que sustenta esta proposta organiza-se em três eixos que refletem a evolução do campo: as estratégias convencionais de modernização de sistemas legados, a aplicação de modelos de linguagem de grande escala (LLMs) à compreensão e transformação de código mainframe, e a orquestração de múltiplos agentes baseados em LLMs como paradigma emergente para tarefas complexas de engenharia de software.
+A fundamentação que sustenta esta proposta organiza-se em três eixos que refletem a evolução do
+campo: as estratégias convencionais de modernização de sistemas legados, a aplicação de modelos de
+linguagem de grande escala (LLMs) à compreensão e transformação de código mainframe, e a
+orquestração de múltiplos agentes baseados em LLMs como paradigma emergente para tarefas complexas
+de engenharia de software.
 
-A literatura sobre modernização de sistemas legados tem como marco fundacional a taxonomia proposta por Bisbal et al. \cite{bisbal1999}, que categoriza as estratégias em três famílias: \emph{wrapping} (encapsulamento da interface legada sem alteração do núcleo), \emph{migration} (transferência incremental de dados e funcionalidades para uma nova plataforma) e \emph{redevelopment} (reescrita completa do sistema). Essa taxonomia permanece como referência estruturante: trabalhos subsequentes de migração para nuvem \cite{zhao2014} e decomposição em microsserviços \cite{velepucha2023} estendem e refinam as categorias de Bisbal et al., porém mantêm os mesmos compromissos fundamentais entre risco, custo e preservação de equivalência funcional.
+Uma forma usual de organizar a literatura sobre modernização de sistemas legados é a partir da
+taxonomia proposta por Bisbal et al. \cite{bisbal1999}, que distingue três famílias de estratégias:
+\emph{wrapping} (encapsulamento da interface legada sem alteração do núcleo), \emph{migration}
+(transferência incremental de dados e funcionalidades para uma nova plataforma) e
+\emph{redevelopment} (reescrita completa do sistema). Trabalhos subsequentes de migração para nuvem
+\cite{zhao2014} e decomposição em microsserviços \cite{velepucha2023} estendem e refinam essas
+categorias, porém mantêm os mesmos compromissos fundamentais entre risco, custo e preservação de
+equivalência funcional.
 
-A aplicação dessas estratégias a sistemas COBOL de grande porte revela dificuldades práticas que a taxonomia, por si, não captura. De Lucia et al. \cite{delucia2008} documentaram a migração de um sistema de folha de pagamento com 613 mil linhas de código ACUCOBOL-GT, em operação há três décadas, pertencente a uma empresa italiana de software. O sistema mostrou-se \emph{não-decomponível}: código de apresentação (seções \texttt{SCREEN SECTION}), lógica de negócio e acesso a dados encontravam-se entrelaçados nos mesmos programas, impedindo qualquer estratégia de decomposição direta. A solução adotada combinou \emph{wrapping} com camada de \emph{middleware}, transformando as interfaces de tela em páginas JSP por meio da ferramenta MELIS (\emph{Migration Environment for Legacy Information Systems}), um \emph{plugin} Eclipse que automatizou parte da conversão. Embora bem-sucedida na preservação funcional, a experiência evidenciou que mesmo sistemas de porte moderado demandam esforço substancial de análise manual para identificar fronteiras de componentes --- esforço que escala de forma não-linear com o tamanho do código-base.
+A aplicação dessas estratégias a sistemas COBOL de grande porte revela dificuldades práticas que a
+taxonomia, por si, não captura. De Lucia et al. \cite{delucia2008} documentaram a migração de um
+sistema de folha de pagamento com 613 mil linhas de código ACUCOBOL-GT, em operação há três décadas,
+pertencente a uma empresa italiana de software. O sistema mostrou-se \emph{não-decomponível}: código
+de apresentação (seções \texttt{SCREEN SECTION}), lógica de negócio e acesso a dados encontravam-se
+entrelaçados nos mesmos programas, impedindo qualquer estratégia de decomposição direta. A solução
+adotada combinou \emph{wrapping} com camada de \emph{middleware}, transformando as interfaces de
+tela em páginas JSP por meio da ferramenta MELIS (\emph{Migration Environment for Legacy Information
+Systems}). Embora bem-sucedida na
+preservação funcional, a experiência evidenciou que mesmo sistemas de porte moderado demandam
+esforço substancial de análise manual para identificar fronteiras de componentes --- esforço que
+escala de forma não-linear com o tamanho do código-base.
 
-A insuficiência das abordagens convencionais é corroborada por evidência empírica mais recente. Fritzsch et al. \cite{fritzsch2019} conduziram 16 entrevistas semiestruturadas em 10 empresas de diferentes setores, cobrindo 14 sistemas em processo de migração para microsserviços. O achado central é revelador: 9 dos 14 sistemas foram migrados por reescrita completa, não por falta de ambição em adotar estratégias incrementais, mas pela ausência de métodos e ferramentas adequados para decomposição automatizada. Padrões como o \emph{Strangler}, utilizado em 7 dos 14 casos, mostraram-se viáveis apenas quando as fronteiras de serviço já eram identificáveis --- condição raramente satisfeita em sistemas legados monolíticos. \emph{Domain-Driven Design} (DDD), frequentemente recomendado como abordagem de decomposição, foi adotado em apenas 3 dos 14 casos, evidenciando a distância entre prescrição teórica e prática industrial. Esses resultados indicam que as estratégias convencionais, embora conceitualmente robustas, permanecem dependentes de bastante intervenção humana especializada, o que em muitos cenários inviabiliza a modernização desses sistemas.
+A insuficiência das abordagens convencionais é corroborada por evidência empírica mais recente.
+Fritzsch et al. \cite{fritzsch2019} conduziram 16 entrevistas semiestruturadas em 10 empresas de
+diferentes setores, cobrindo 14 sistemas em processo de migração para microsserviços. O achado
+central é revelador: 9 dos 14 sistemas foram migrados por reescrita completa, não por falta de
+ambição em adotar estratégias incrementais, mas pela ausência de métodos e ferramentas adequados
+para decomposição automatizada. Padrões como o \emph{Strangler}, utilizado em 7 dos 14 casos,
+mostraram-se viáveis apenas quando as fronteiras de serviço já eram identificáveis --- condição
+raramente satisfeita em sistemas legados monolíticos. \emph{Domain-Driven Design} (DDD),
+frequentemente recomendado como abordagem de decomposição, foi adotado em apenas 3 dos 14 casos,
+evidenciando a distância entre prescrição teórica e prática industrial. Esses resultados indicam que
+as estratégias convencionais, embora conceitualmente robustas, permanecem dependentes de bastante
+intervenção humana especializada, o que em muitos cenários inviabiliza a modernização desses
+sistemas.
 
-O surgimento de LLMs com capacidade de compreensão e geração de código introduziu uma nova perspectiva ao problema. Esses modelos, treinados sobre vastos repositórios de código-fonte e linguagem natural, adquirem capacidades que transcendem a análise estática convencional: são capazes de compreender a semântica de programas legados e gerar sumarizações em linguagem natural \cite{dau2024}, produzir traduções entre linguagens de programação \cite{bandarupalli2025}, gerar documentação técnica a partir de código-fonte \cite{diggs2025, lyu2025} e recuperar modelos arquiteturais implícitos no código \cite{boronat2025} --- tarefas que anteriormente exigiam intervenção humana especializada e intensiva. Trabalhos recentes têm aplicado essas capacidades ao domínio específico de código mainframe COBOL, com resultados que evidenciam tanto o potencial quanto as limitações atuais.
+O surgimento de LLMs com capacidade de compreensão e geração de código introduziu uma nova
+perspectiva ao problema. Esses modelos, treinados sobre grandes volumes de código-fonte e
+linguagem natural, abrem possibilidades, visto que são
+capazes de compreender a logica de programas legados, gerar documentação técnica a partir de
+código-fonte \cite{diggs2025} e recuperar requisitos implícitos no código
+\cite{boronat2025} --- tarefas que anteriormente exigiam intervenção humana especializada e
+intensiva. Trabalhos recentes têm aplicado essas capacidades ao domínio específico de código legado,
+com resultados que evidenciam tanto o potencial quanto as limitações atuais.
 
-Dau et al. \cite{dau2024} desenvolveram o XMainframe, o primeiro LLM treinado especificamente em repositórios de mainframe, construído a partir de 236 milhões de \emph{tokens} de código COBOL e documentação técnica. Os resultados no \emph{benchmark} MainframeBench demonstram a importância da especialização de domínio: em sumarização de código COBOL, o XMainframe alcançou \emph{score} BLEU seis vezes superior ao do GPT-3.5, evidenciando que o treinamento em repositórios específicos compensa a diferença de escala em relação a modelos generalistas. Lyu et al. \cite{lyu2025} estendem essa direção ao desenvolver um LLM especializado que abrange compreensão, documentação e tradução de código mainframe, demonstrando que a especialização pode cobrir múltiplas etapas do \emph{pipeline} de modernização.
+Diggs et al. \cite{diggs2025} avaliaram a aplicação de LLMs à geração de documentação para
+linguagens legadas como MUMPS e \emph{assembly} de mainframe, identificando que abordagens de
+tradução direta entre linguagens apresentam limitações relevantes nesse contexto e que a geração de
+documentação intermediária pode servir como etapa de apoio à modernização. Boronat e Mustafa
+\cite{boronat2025}, por sua vez, propuseram o MDRE-LLM, ferramenta de engenharia reversa orientada a
+modelos que utiliza LLMs para recuperar artefatos arquiteturais a partir de código-fonte. Ambos os
+trabalhos, embora demonstrem viabilidade em suas respectivas tarefas, tratam cada etapa de forma
+isolada, sem articular um processo coordenado que integre compreensão de código, extração de
+requisitos e transformação. A qualidade dessas tarefas é tipicamente aferida por métricas como BLEU
+\cite{papineni2002}, baseada em sobreposição de \emph{n}-grams, e sua extensão CodeBLEU
+\cite{ren2020}, que incorpora correspondência de subárvores sintáticas e fluxo de dados. Ambas,
+contudo, medem similaridade com uma referência fixa, sem avaliar a preservação dos requisitos de
+negócio subjacentes ao código original.
 
-No eixo de tradução de código, Bandarupalli \cite{bandarupalli2025} propôs uma abordagem de transformação COBOL para Java que integra árvores de sintaxe abstrata (ASTs) a redes neurais LSTM, alcançando 93\% de precisão na transformação --- contra 75\% em processos manuais e 82\% com ferramentas comerciais baseadas em regras. A complexidade ciclomática e o acoplamento dos módulos gerados também apresentaram redução significativa. Contudo, essa abordagem opera no nível sintático: a tradução preserva a estrutura do código original sem extrair ou reinterpretar as regras de negócio nele codificadas --- limitação compartilhada por trabalhos de geração de documentação \cite{diggs2025} e de engenharia reversa orientada a modelos \cite{boronat2025}, que, embora demonstrem viabilidade e alta acurácia em suas respectivas tarefas, tratam cada etapa de forma isolada. A qualidade dessas traduções e sumarizações é tipicamente aferida por métricas como BLEU \cite{papineni2002}, baseada em sobreposição de \emph{n}-grams, e sua extensão CodeBLEU \cite{ren2020}, que incorpora correspondência de subárvores sintáticas e fluxo de dados. Ambas, contudo, medem similaridade com uma referência fixa, sem avaliar a preservação dos requisitos de negócio subjacentes ao código original.
+Sistemas multi-agente baseados em LLMs emergiram como resposta ao problema de coordenação de
+múltiplas competências em tarefas complexas de engenharia de software. Hong et al. \cite{hong2023},
+com o \emph{framework} MetaGPT, demonstraram que a codificação de procedimentos operacionais
+padronizados (\emph{Standard Operating Procedures} --- SOPs) em sequências estruturadas de
+\emph{prompts}, combinada com a atribuição de papéis especializados a agentes distintos, reduz
+significativamente as inconsistências e alucinações que surgem no encadeamento direto
+(\emph{chaining}) de LLMs. No MetaGPT, cada agente assume um papel análogo a uma função em equipe de
+desenvolvimento --- gerente de produto, arquiteto, engenheiro, testador --- e opera sob restrições
+procedimentais que delimitam suas entradas, saídas e critérios de validação. O resultado é um
+processo de geração de software mais controlável e auditável do que abordagens \emph{ad hoc} de
+interação com um único modelo.
 
-Sistemas multi-agente baseados em LLMs emergiram como resposta ao problema de coordenação de múltiplas competências em tarefas complexas de engenharia de software. Hong et al. \cite{hong2023}, com o \emph{framework} MetaGPT, demonstraram que a codificação de procedimentos operacionais padronizados (\emph{Standard Operating Procedures} --- SOPs) em sequências estruturadas de \emph{prompts}, combinada com a atribuição de papéis especializados a agentes distintos, reduz significativamente as inconsistências e alucinações que surgem no encadeamento direto (\emph{chaining}) de LLMs. No MetaGPT, cada agente assume um papel análogo a uma função em equipe de desenvolvimento --- gerente de produto, arquiteto, engenheiro, testador --- e opera sob restrições procedimentais que delimitam suas entradas, saídas e critérios de validação. O resultado é um processo de geração de software mais controlável e auditável do que abordagens \emph{ad hoc} de interação com um único modelo.
+Chen et al. \cite{chen2024} sistematizaram esse campo em um \emph{survey} abrangente que define um
+LLM-MAS como um sistema composto por agentes generativos --- dotados de \emph{profiling}, memória,
+planejamento e ação --- que interagem em um ambiente compartilhado governado por ferramentas, regras
+e interfaces de intervenção. Entre os desafios abertos, os autores destacam a explosão de custo
+computacional quando o número de agentes escala, o efeito acumulativo de erros entre rodadas de
+interação e a ausência de \emph{benchmarks} padronizados para avaliação de comportamento coletivo.
 
-Chen et al. \cite{chen2024} sistematizaram esse campo em um \emph{survey} abrangente que define um LLM-MAS como um sistema composto por agentes generativos --- dotados de \emph{profiling}, memória, planejamento e ação --- que interagem em um ambiente compartilhado governado por ferramentas, regras e interfaces de intervenção. Entre os desafios abertos, os autores destacam a explosão de custo computacional quando o número de agentes escala, o efeito acumulativo de erros entre rodadas de interação e a ausência de \emph{benchmarks} padronizados para avaliação de comportamento coletivo.
+Sapkota, Roumeliotis e Karkee \cite{sapkota2025} formalizam a distinção conceitual entre agentes de
+IA isolados (\emph{AI Agents}) e o paradigma emergente de \emph{Agentic AI}. Enquanto um agente
+isolado executa tarefas dentro de um escopo predefinido, \emph{Agentic AI} é caracterizado por três
+propriedades: colaboração multi-agente, em que agentes heterogêneos combinam competências
+complementares; decomposição dinâmica de tarefas, em que o plano de execução é ajustado em tempo
+real com base em resultados intermediários; e memória persistente, que permite a agentes acumular
+contexto ao longo de interações sucessivas. Essas propriedades são particularmente relevantes para
+processos de modernização de sistemas legados, nos quais a complexidade e o volume do código impedem
+abordagens de passagem única e exigem refinamento iterativo.
 
-Sapkota, Roumeliotis e Karkee \cite{sapkota2025} formalizam a distinção conceitual entre agentes de IA isolados (\emph{AI Agents}) e o paradigma emergente de \emph{Agentic AI}. Enquanto um agente isolado executa tarefas dentro de um escopo predefinido, \emph{Agentic AI} é caracterizado por três propriedades: colaboração multi-agente, em que agentes heterogêneos combinam competências complementares; decomposição dinâmica de tarefas, em que o plano de execução é ajustado em tempo real com base em resultados intermediários; e memória persistente, que permite a agentes acumular contexto ao longo de interações sucessivas. Essas propriedades são particularmente relevantes para processos de modernização de sistemas legados, nos quais a complexidade e o volume do código impedem abordagens de passagem única e exigem refinamento iterativo.
+No plano do projeto de sistemas multi-agente, Park e Sugumaran \cite{park2005} propuseram um método
+centrado em arquitetura para o desenvolvimento sistemático de MAS, estruturado em três fases. A
+primeira, \emph{Problem Analysis}, emprega análise dirigida por objetivos (\emph{goal-directed
+analysis}) para decompor o objetivo global do sistema em uma hierarquia de subobjetivos, cada um
+mapeado a um agente específico. A segunda fase, \emph{Agent Modeling}, define a estrutura interna de
+cada agente por meio de quatro componentes: \emph{Goal} (o objetivo que o agente deve alcançar),
+\emph{Belief} (base de conhecimento continuamente atualizada sobre o ambiente e o próprio agente),
+\emph{Plan} (módulo controlador que seleciona estratégias com base no estado corrente e nas crenças)
+e \emph{Capability} (módulos executores de serviços e comunicação inter-agente). A terceira fase,
+\emph{MAS Architecting}, define a arquitetura de coordenação entre agentes e os mecanismos de
+autonomia que permitem a cada agente reagir dinamicamente a variações no ambiente.
 
-No plano do projeto de sistemas multi-agente, Park e Sugumaran \cite{park2005} propuseram um método centrado em arquitetura para o desenvolvimento sistemático de MAS, estruturado em três fases. A primeira, \emph{Problem Analysis}, emprega análise dirigida por objetivos (\emph{goal-directed analysis}) para decompor o objetivo global do sistema em uma hierarquia de subobjetivos, cada um mapeado a um agente específico. A segunda fase, \emph{Agent Modeling}, define a estrutura interna de cada agente por meio de quatro componentes: \emph{Goal} (o objetivo que o agente deve alcançar), \emph{Belief} (base de conhecimento continuamente atualizada sobre o ambiente e o próprio agente), \emph{Plan} (módulo controlador que seleciona estratégias com base no estado corrente e nas crenças) e \emph{Capability} (módulos executores de serviços e comunicação inter-agente). A terceira fase, \emph{MAS Architecting}, define a arquitetura de coordenação entre agentes e os mecanismos de autonomia que permitem a cada agente reagir dinamicamente a variações no ambiente.
-
-A relevância da participação humana nesse tipo de processo é sustentada por evidências convergentes. Melo, Polónia e Teixeira \cite{melo2024} consolidaram, por meio de revisão sistemática, que a colaboração humano-IA produz resultados consistentemente superiores aos de abordagens puramente manuais ou inteiramente automatizadas na modernização de sistemas COBOL.
+A relevância da participação humana nesse tipo de processo é sustentada por evidências convergentes.
+Melo, Polónia e Teixeira \cite{melo2025} consolidaram, por meio de revisão sistemática, que a
+colaboração humano-IA produz resultados consistentemente superiores aos de abordagens puramente
+manuais ou inteiramente automatizadas na modernização de sistemas COBOL.
 
 \section{Proposta de Pesquisa}
 
-A literatura clássica sobre modernização de sistemas legados revela dois gargalos persistentes. De um lado, programas COBOL com décadas de evolução tendem a ser não-decomponíveis: lógica de negócio, apresentação e acesso a dados encontram-se entrelaçados nos mesmos módulos, de modo que uma parcela substancial do esforço total de migração é consumida apenas na compreensão do sistema existente \cite{delucia2008}. De outro, na ausência de métodos sistemáticos de decomposição, a maioria dos projetos industriais acaba por recorrer à reescrita completa --- uma estratégia custosa e arriscada \cite{fritzsch2019}. As abordagens baseadas em LLMs isolados, embora promissoras em tarefas de tradução e sumarização de código, operam predominantemente no nível sintático: preservam a estrutura do código sem extrair ou reinterpretar as regras de negócio nele incorporadas ao longo de décadas.
+A literatura clássica sobre modernização de sistemas legados revela dois gargalos persistentes. De
+um lado, programas COBOL com décadas de evolução tendem a ser não-decomponíveis: lógica de negócio,
+apresentação e acesso a dados encontram-se entrelaçados nos mesmos módulos, de modo que uma parcela
+substancial do esforço total de migração é consumida apenas na compreensão do sistema existente
+\cite{delucia2008}. De outro, na ausência de métodos sistemáticos de decomposição, a maioria dos
+projetos industriais acaba por recorrer à reescrita completa --- uma estratégia custosa e arriscada
+\cite{fritzsch2019}. As abordagens baseadas em LLMs isolados, embora promissoras em tarefas de
+tradução e sumarização de código, operam predominantemente no nível sintático: preservam a estrutura
+do código sem extrair ou reinterpretar as regras de negócio nele incorporadas ao longo de décadas.
 
-A pesquisa aqui proposta parte da premissa de que a modernização de sistemas mainframe COBOL constitui um problema de natureza intrinsecamente multi-tarefa --- compreensão de código, geração de documentação, extração de regras de negócio implícitas e transformação para arquiteturas contemporâneas --- e que, portanto, requer uma abordagem de coordenação estruturada entre agentes especializados. Para fundamentar essa coordenação, a proposta adota o método de Park e Sugumaran \cite{park2005}, cujas três fases são mapeadas ao contexto de modernização: a decomposição hierárquica de objetivos orienta a especialização dos agentes do \emph{pipeline}, a tupla \emph{Goal--Belief--Plan--Capability} estrutura internamente cada agente, e a arquitetura de coordenação governa o encadeamento das etapas do processo.
+A pesquisa aqui proposta parte da premissa de que a modernização de sistemas mainframe COBOL
+constitui um problema de natureza intrinsecamente multi-tarefa --- compreensão de código, geração de
+documentação, extração de regras de negócio implícitas e transformação para arquiteturas
+contemporâneas --- e que, portanto, requer uma abordagem de coordenação estruturada entre agentes
+especializados. Entre essas tarefas, a extração e a preservação das regras de negócio embutidas no
+código legado ocupam posição central: são elas que carregam a intencionalidade do sistema e que, se
+perdidas, comprometem qualquer transformação subsequente. Para fundamentar essa coordenação, a
+proposta adota o método de Park e Sugumaran \cite{park2005}, cujas três fases são mapeadas ao
+contexto de modernização: a decomposição hierárquica de objetivos orienta a especialização dos
+agentes do \emph{pipeline}, a tupla \emph{Goal--Belief--Plan--Capability} estrutura internamente
+cada agente, e a arquitetura de coordenação governa o encadeamento das etapas do processo.
 
 \subsection{Metodologias de Pesquisa}
 
-A estratégia de modernização adotada orienta-se pelo conceito de \emph{migration} da taxonomia de Bisbal et al. \cite{bisbal1999}, cujo princípio central é a preservação da funcionalidade e da intencionalidade do sistema original --- em contraposição a abordagens de \emph{wrapping}, que apenas encapsulam o sistema sem transformá-lo, ou de reescrita completa sem ancoragem nos requisitos originais. O \emph{framework} proposto busca, portanto, não apenas traduzir código, mas extrair os requisitos implicitamente codificados ao longo de décadas de manutenção e validá-los antes de qualquer transformação.
+A estratégia de modernização adotada orienta-se pelo conceito de \emph{migration} da taxonomia de
+Bisbal et al. \cite{bisbal1999}, cujo princípio central é a preservação da funcionalidade e da
+intencionalidade do sistema original --- em contraposição a abordagens de \emph{wrapping}, que
+apenas encapsulam o sistema sem transformá-lo, ou de reescrita completa sem ancoragem nos requisitos
+originais. O \emph{framework} proposto busca, portanto, não apenas traduzir código, mas extrair os
+requisitos implicitamente codificados ao longo de décadas de manutenção e validá-los antes de
+qualquer transformação.
 
-Essa ancoragem na intencionalidade conecta-se diretamente a dois princípios de projeto. O primeiro é o design agnóstico: tanto em relação aos modelos de linguagem subjacentes quanto à linguagem e à arquitetura alvo. A lógica de orquestração é desacoplada dos LLMs, permitindo que modelos sejam substituídos ou combinados à medida que evoluem, enquanto a arquitetura de saída é definida por \emph{templates} de código completos que promovem padronização e aderência a boas práticas. O segundo princípio é a validação humana iterativa: o processo é estruturado em etapas com pontos de interação nos quais artefatos intermediários --- documentação gerada, regras de negócio extraídas, código transformado --- são submetidos à validação de especialistas antes de prosseguir. Esse desenho é sustentado pelas evidências de que a colaboração humano-IA produz resultados consistentemente superiores em modernização de COBOL \cite{melo2024}.
+Essa ancoragem na intencionalidade conecta-se diretamente a dois princípios de projeto. O primeiro é
+o design agnóstico: tanto em relação aos modelos de linguagem subjacentes quanto à linguagem e à
+arquitetura alvo. A lógica de orquestração é desacoplada dos LLMs, permitindo que modelos sejam
+substituídos ou combinados à medida que evoluem, enquanto a arquitetura de saída é definida por
+\emph{templates} de código completos que promovem padronização e aderência a boas práticas. O
+segundo princípio é a validação humana iterativa: o processo é estruturado em etapas com pontos de
+interação nos quais artefatos intermediários --- documentação gerada, regras de negócio extraídas,
+código transformado --- são submetidos à validação de especialistas antes de prosseguir. Esse
+desenho é sustentado pelas evidências de que a colaboração humano-IA produz resultados
+consistentemente superiores em modernização de COBOL \cite{melo2025}.
 
-A pergunta de pesquisa é: em que medida a orquestração de múltiplos LLMs, aliada a estratégias de decomposição de tarefas, encadeamento de etapas, validação intermediária e uso de \emph{templates} arquiteturais, pode melhorar a qualidade, consistência, escalabilidade e confiabilidade do processo de modernização de sistemas mainframe COBOL?
+A pergunta de pesquisa principal é: em que medida um \emph{pipeline} de modernização baseado em
+múltiplos agentes especializados em modelos de linguagem preserva as regras de negócio de programas
+legados COBOL, em comparação com um único modelo de linguagem utilizado de forma direta, tomando
+como referência um conjunto de regras previamente listadas por especialistas humanos?
+
+Dessa pergunta principal derivam duas perguntas secundárias, que permitem análises diagnósticas a
+partir do mesmo desenho experimental, sem ampliar indevidamente o escopo do trabalho:
+
+\begin{enumerate}
+  \item Quais etapas do \emph{pipeline} --- compreensão de código, extração de regras e
+  transformação --- contribuem mais para a preservação dessas regras?
+
+  \item A introdução de pontos de validação humana ao longo do \emph{pipeline} reduz a perda de
+  regras que ocorreria em uma execução totalmente automatizada?
+\end{enumerate}
+
+A delimitação do estudo a regras de negócio previamente anotadas por especialistas humanos cumpre
+dupla função. Por um lado, garante que a referência de avaliação seja construída de forma
+independente do \emph{pipeline}, evitando a circularidade de utilizar artefatos produzidos pelo
+próprio sistema sob avaliação como critério para julgá-lo. Por outro, mantém o foco da medida no
+elemento que melhor representa a intencionalidade do código legado: as regras que descrevem por que
+o programa toma cada decisão, e não apenas o que ele computa em sua superfície sintática.
 
 \subsection{Avaliação e métricas}
 
-A avaliação do \emph{framework} exige uma reflexão sobre as métricas empregadas. Métricas tradicionalmente utilizadas em tradução de código, como BLEU \cite{papineni2002} e CodeBLEU \cite{ren2020}, originam-se de tarefas de tradução automática de língua natural e medem a similaridade sintática entre o texto gerado e uma referência. Diggs et al. \cite{diggs2025}, ao avaliarem sistematicamente dezenas de métricas automáticas aplicadas a documentação de código legado, constataram que nenhuma delas correlacionou adequadamente com avaliações humanas de qualidade. Essa constatação tem implicação direta para a modernização de mainframes: quando o objetivo não é a tradução literal de código, mas a migração preservando a intencionalidade do sistema, métricas baseadas em sobreposição de \emph{n}-grams capturam a superfície sintática sem avaliar se os requisitos de negócio foram de fato preservados.
+Métricas como BLEU \cite{papineni2002} e CodeBLEU \cite{ren2020}, herdadas da tradução automática
+de língua natural, medem similaridade sintática entre o texto gerado e uma referência. Diggs et al.
+\cite{diggs2025} mostraram que, no caso de código legado, nenhuma das dezenas de métricas
+automáticas que avaliaram apresentou correlação satisfatória com avaliações humanas. Quando o
+objetivo da modernização é preservar a intencionalidade do sistema, e não apenas reescrever seu
+código, similaridade sintática diz pouco sobre o que importa.
 
-A proposta adota, como mecanismo central de avaliação, a geração de testes \emph{end-to-end} derivados dos próprios requisitos extraídos e validados durante o processo de modernização. Esses testes cumprem dupla função: constituem um artefato do \emph{pipeline} --- gerados por um agente especializado a partir das regras de negócio validadas --- e, ao mesmo tempo, servem como instrumento de avaliação funcional. Se o código transformado satisfaz testes construídos a partir de requisitos reais do sistema legado, a equivalência funcional é verificada em termos operacionais, e não meramente sintáticos.
+Por isso, a avaliação aqui proposta não compara o código gerado contra outro código, mas contra um
+conjunto de regras de negócio anotado por especialistas humanos antes da execução do
+\emph{pipeline}. Esse conjunto serve como referência externa: como nenhum artefato produzido pelo
+próprio sistema participa de sua construção, evita-se o problema de avaliar o \emph{pipeline} a
+partir de algo que ele mesmo gerou. Boronat e Mustafa \cite{boronat2025} adotam estratégia análoga
+ao validar a recuperação de modelos contra um modelo de referência independente.
+
+Sobre essa referência aplicam-se duas medidas. A primeira indica quantas das regras anotadas
+aparecem, de fato, no artefato modernizado --- captando perdas. A segunda indica quantas das regras
+encontradas no artefato modernizado correspondem a regras da referência --- captando regras
+espúrias, introduzidas pelo modelo. Separar perda e invenção é necessário porque uma única medida
+agregada tenderia a esconder um dos dois fenômenos.
+
+A mesma instrumentação atende às três perguntas de pesquisa. Para a principal, comparam-se as duas
+medidas entre o \emph{pipeline} orquestrado e o modelo único usado diretamente, mantendo constantes
+o modelo base, o conjunto de programas e a referência. Para a primeira pergunta secundária, as
+medidas são aplicadas aos artefatos intermediários de cada etapa, indicando em que ponto do processo
+as regras tendem a se perder. Para a segunda, comparam-se configurações com e sem validação humana,
+isolando o efeito dessa intervenção.
 
 \subsection{Áreas envolvidas e comunidades de interesse}
 
-A proposta mobiliza múltiplas áreas: Engenharia de Software (manutenção e evolução, arquitetura), Inteligência Artificial (modelos de linguagem, RAG, orquestração de agentes) e Engenharia Reversa (extração de modelos e recuperação de requisitos). As comunidades de interesse incluem pesquisadores em modernização de software e em IA aplicada à engenharia de software, bem como organizações dos setores industrial, financeiro, governamental, e de saúde que mantêm infraestruturas mainframe em operação.
+A proposta mobiliza múltiplas áreas: Engenharia de Software (manutenção e evolução, arquitetura),
+Inteligência Artificial (modelos de linguagem, RAG, orquestração de agentes) e Engenharia Reversa
+(extração de modelos e recuperação de requisitos). As comunidades de interesse incluem pesquisadores
+em modernização de software e em IA aplicada à engenharia de software, bem como organizações dos
+setores industrial, financeiro, governamental, e de saúde que mantêm infraestruturas mainframe em
+operação.
 
 \subsection{Implicações sociais e profissionais}
 
-Sistemas mainframe sustentam processos de criticidade e escala variadas em múltiplos setores, porém a escassez progressiva de especialistas e o acoplamento tecnológico acumulado tornam sua manutenção arriscada e custosa \cite{khandelwal2025}. A principal implicação social desta proposta reside, portanto, na viabilização da modernização desses sistemas: ao estruturar o processo em etapas coordenadas com validação humana, o \emph{framework} busca reduzir as barreiras técnicas que hoje impedem ou atrasam projetos de migração \cite{melo2024}. No plano profissional, a introdução desse tipo de abordagem reconfigura o perfil de competências exigido: de especialista em linguagem legada para engenheiro capaz de supervisionar, validar e orquestrar processos assistidos por IA \cite{melo2024, diggs2025}.
+Sistemas mainframe sustentam processos de criticidade e escala variadas em múltiplos setores, porém
+a escassez progressiva de especialistas e o acoplamento tecnológico acumulado tornam sua manutenção
+arriscada e custosa \cite{khandelwal2025}. A principal implicação social desta proposta reside,
+portanto, na viabilização da modernização desses sistemas: ao estruturar o processo em etapas
+coordenadas com validação humana, o \emph{framework} busca reduzir as barreiras técnicas que hoje
+impedem ou atrasam projetos de migração \cite{melo2025}. No plano profissional, a introdução desse
+tipo de abordagem reconfigura o perfil de competências exigido: de especialista em linguagem legada
+para engenheiro capaz de supervisionar, validar e orquestrar processos assistidos por IA
+\cite{melo2025, diggs2025}.
 
 \bibliographystyle{sbc}
 \bibliography{references}

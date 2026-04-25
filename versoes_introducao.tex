@@ -33,36 +33,30 @@
 
 \section*{Versão 1 --- Problema Prático}
 
-Organizações de praticamente todos os setores da economia --- finanças,
-saúde, manufatura, telecomunicações, varejo e administração pública ---
-dependem de sistemas mainframe programados em COBOL para processar
-operações diárias de missão crítica. Estima-se que mais de 220 bilhões de
-linhas de código COBOL permaneçam ativas em ambientes de produção ao redor
-do mundo \cite{bisbal1999}. A manutenção dessa infraestrutura tornou-se um
-obstáculo estratégico: os profissionais especializados na linguagem estão
-se aposentando, os custos de licenciamento e operação são elevados e a
-arquitetura monolítica desses sistemas limita a integração com plataformas
+Organizações de praticamente todos os setores da economia --- finanças, saúde, manufatura,
+telecomunicações, varejo e administração pública --- dependem de sistemas mainframe programados em
+COBOL para processar operações diárias de missão crítica. Estima-se que mais de 220 bilhões de
+linhas de código COBOL permaneçam ativas em ambientes de produção ao redor do mundo
+\cite{bisbal1999}. A manutenção dessa infraestrutura tornou-se um obstáculo estratégico: os
+profissionais especializados na linguagem estão se aposentando, os custos de licenciamento e
+operação são elevados e a arquitetura monolítica desses sistemas limita a integração com plataformas
 modernas baseadas em nuvem e microsserviços \cite{fritzsch2019}.
 
-As abordagens tradicionais de modernização --- encapsulamento, reengenharia
-dirigida por modelos \cite{bruneliere2014} e reescrita manual ---
-apresentam limitações conhecidas de custo, prazo e escalabilidade.
-Metodologias de migração incremental \cite{delucia2008} e estratégias de
-migração para nuvem \cite{zhao2014} demandam supervisão intensiva e
-frequentemente comprometem a preservação da lógica de negócio embutida no
-código original. Os avanços recentes em modelos de linguagem de grande
-escala (LLMs), contudo, abrem uma perspectiva distinta: a possibilidade de
-automatizar a compreensão, a documentação e a tradução de código legado
-para linguagens e arquiteturas contemporâneas. Trabalhos recentes
-demonstram que LLMs especializados podem realizar análise de código
-mainframe e tradução entre linguagens com resultados promissores
-\cite{lyu2025, plamondon2024}, e que abordagens híbridas de colaboração
-humano--IA produzem os resultados mais consistentes \cite{melo2024}.
+As abordagens tradicionais de modernização --- encapsulamento, reengenharia dirigida por modelos
+\cite{bruneliere2014} e reescrita manual --- apresentam limitações conhecidas de custo, prazo e
+escalabilidade. Metodologias de migração incremental \cite{delucia2008} e estratégias de migração
+para nuvem \cite{zhao2014} demandam supervisão intensiva e frequentemente comprometem a preservação
+da lógica de negócio embutida no código original. Os avanços recentes em modelos de linguagem de
+grande escala (LLMs), contudo, abrem uma perspectiva distinta: a possibilidade de automatizar a
+compreensão, a documentação e a tradução de código legado para linguagens e arquiteturas
+contemporâneas. Trabalhos recentes demonstram que LLMs especializados podem realizar análise de
+código mainframe e tradução entre linguagens com resultados promissores \cite{lyu2025,
+plamondon2024}, e que abordagens híbridas de colaboração humano--IA produzem os resultados mais
+consistentes \cite{melo2024}.
 
-Este trabalho propõe o estudo e o desenvolvimento de um sistema baseado em
-inteligência artificial para a modernização de aplicações mainframe COBOL,
-contemplando um pipeline de transformação que integre análise automatizada
-de código legado, extração de regras de negócio e tradução para
+Este trabalho propõe o estudo e o desenvolvimento de um sistema baseado em inteligência artificial
+para a modernização de aplicações mainframe COBOL, contemplando um pipeline de transformação que
+integre análise automatizada de código legado, extração de regras de negócio e tradução para
 plataformas modernas.
 
 
@@ -72,38 +66,30 @@ plataformas modernas.
 
 \section*{Versão 2 --- Narrativa Histórica}
 
-Em 1959, um comitê de representantes do governo e da indústria
-norte-americana criou o COBOL com o propósito de ser uma linguagem de
-programação orientada a negócios, legível e portável. O que poucos
-antecipavam era que, mais de seis décadas depois, a linguagem ainda estaria
-sustentando a infraestrutura computacional de bancos, hospitais, fábricas,
-operadoras de telecomunicações e órgãos governamentais. São mais de 220
-bilhões de linhas de código COBOL em produção \cite{bisbal1999}, rodando
-sobre mainframes que processam desde transações financeiras até cadeias
-logísticas inteiras.
+Em 1959, um comitê de representantes do governo e da indústria norte-americana criou o COBOL com o
+propósito de ser uma linguagem de programação orientada a negócios, legível e portável. O que poucos
+antecipavam era que, mais de seis décadas depois, a linguagem ainda estaria sustentando a
+infraestrutura computacional de bancos, hospitais, fábricas, operadoras de telecomunicações e órgãos
+governamentais. São mais de 220 bilhões de linhas de código COBOL em produção \cite{bisbal1999},
+rodando sobre mainframes que processam desde transações financeiras até cadeias logísticas inteiras.
 
-O tempo, porém, cobrou seu preço. Os programadores que construíram esses
-sistemas estão se aposentando, e as novas gerações de desenvolvedores
-raramente aprenderam COBOL. Os custos de manutenção sobem, a documentação
-é frequentemente precária e a arquitetura monolítica dificulta qualquer
-tentativa de modernização \cite{fritzsch2019}. Abordagens como engenharia
-reversa dirigida por modelos \cite{bruneliere2014}, métodos especializados
-de migração \cite{delucia2008} e estratégias de migração para nuvem
-\cite{zhao2014} oferecem caminhos, mas todos esbarram no mesmo obstáculo:
-a complexidade de compreender e transpor décadas de lógica de negócio
-acumulada no código.
+O tempo, porém, cobrou seu preço. Os programadores que construíram esses sistemas estão se
+aposentando, e as novas gerações de desenvolvedores raramente aprenderam COBOL. Os custos de
+manutenção sobem, a documentação é frequentemente precária e a arquitetura monolítica dificulta
+qualquer tentativa de modernização \cite{fritzsch2019}. Abordagens como engenharia reversa dirigida
+por modelos \cite{bruneliere2014}, métodos especializados de migração \cite{delucia2008} e
+estratégias de migração para nuvem \cite{zhao2014} oferecem caminhos, mas todos esbarram no mesmo
+obstáculo: a complexidade de compreender e transpor décadas de lógica de negócio acumulada no
+código.
 
-A inteligência artificial reformulou essa equação. Modelos de linguagem de
-grande escala começam a demonstrar capacidade real de interpretar código
-legado e propor traduções para linguagens modernas. Lyu et al.
-\cite{lyu2025} desenvolveram um LLM especializado para modernização de
-mainframes. Plamondon, Paquette e Kerzazi \cite{plamondon2024} avaliaram
-a tradução de COBOL para Java com LLMs. Sun, Meng e Liou \cite{sun2024}
-propuseram arquiteturas de modernização em nuvem assistidas por IA. Melo,
-Polónia e Teixeira \cite{melo2024} mapearam o estado da arte em
-colaboração humano--IA para sistemas COBOL. Este trabalho parte dessa
-oportunidade para propor o desenvolvimento de um sistema e um pipeline
-de transformação assistidos por IA para a modernização de mainframes.
+A inteligência artificial reformulou essa equação. Modelos de linguagem de grande escala começam a
+demonstrar capacidade real de interpretar código legado e propor traduções para linguagens modernas.
+Lyu et al. \cite{lyu2025} desenvolveram um LLM especializado para modernização de mainframes.
+Plamondon, Paquette e Kerzazi \cite{plamondon2024} avaliaram a tradução de COBOL para Java com LLMs.
+Sun, Meng e Liou \cite{sun2024} propuseram arquiteturas de modernização em nuvem assistidas por IA.
+Melo, Polónia e Teixeira \cite{melo2024} mapearam o estado da arte em colaboração humano--IA para
+sistemas COBOL. Este trabalho parte dessa oportunidade para propor o desenvolvimento de um sistema e
+um pipeline de transformação assistidos por IA para a modernização de mainframes.
 
 
 % ============================================================
@@ -112,35 +98,29 @@ de transformação assistidos por IA para a modernização de mainframes.
 
 \section*{Versão 3 --- Técnica e Concisa}
 
-Sistemas legados baseados em COBOL processam operações críticas em
-mainframes de organizações de múltiplos setores da indústria.
-Com uma base estimada de 220 bilhões de linhas em produção
-\cite{bisbal1999}, esses sistemas apresentam desafios crescentes de
-manutenção: escassez de profissionais, custos operacionais elevados e
-incompatibilidade com arquiteturas distribuídas modernas.
+Sistemas legados baseados em COBOL processam operações críticas em mainframes de organizações de
+múltiplos setores da indústria. Com uma base estimada de 220 bilhões de linhas em produção
+\cite{bisbal1999}, esses sistemas apresentam desafios crescentes de manutenção: escassez de
+profissionais, custos operacionais elevados e incompatibilidade com arquiteturas distribuídas
+modernas.
 
-A literatura apresenta diversas abordagens de modernização. Brunelière et
-al. \cite{bruneliere2014} propuseram o framework MoDisco para engenharia
-reversa dirigida por modelos. De Lucia et al. \cite{delucia2008}
-desenvolveram métodos e ferramentas para migração incremental de sistemas
-legados. Zhao e Zhou \cite{zhao2014} sistematizaram estratégias de migração
-para nuvem. Fritzsch et al. \cite{fritzsch2019} identificaram, por meio
-de um estudo empírico, barreiras técnicas e organizacionais na decomposição
-de monólitos em microsserviços. Mais recentemente, Lyu et al.
-\cite{lyu2025} desenvolveram um LLM para modernização de mainframes,
-enquanto Plamondon, Paquette e Kerzazi \cite{plamondon2024} demonstraram
-a tradução automatizada de COBOL para Java com LLMs. Sun, Meng e Liou
-\cite{sun2024} propuseram uma arquitetura de modernização em nuvem
-assistida por IA. Melo, Polónia e Teixeira \cite{melo2024}, em revisão
-sistemática, evidenciaram que abordagens híbridas de colaboração humano--IA
-apresentam os melhores resultados na modernização de sistemas COBOL.
+A literatura apresenta diversas abordagens de modernização. Brunelière et al. \cite{bruneliere2014}
+propuseram o framework MoDisco para engenharia reversa dirigida por modelos. De Lucia et al.
+\cite{delucia2008} desenvolveram métodos e ferramentas para migração incremental de sistemas
+legados. Zhao e Zhou \cite{zhao2014} sistematizaram estratégias de migração para nuvem. Fritzsch et
+al. \cite{fritzsch2019} identificaram, por meio de um estudo empírico, barreiras técnicas e
+organizacionais na decomposição de monólitos em microsserviços. Mais recentemente, Lyu et al.
+\cite{lyu2025} desenvolveram um LLM para modernização de mainframes, enquanto Plamondon, Paquette e
+Kerzazi \cite{plamondon2024} demonstraram a tradução automatizada de COBOL para Java com LLMs. Sun,
+Meng e Liou \cite{sun2024} propuseram uma arquitetura de modernização em nuvem assistida por IA.
+Melo, Polónia e Teixeira \cite{melo2024}, em revisão sistemática, evidenciaram que abordagens
+híbridas de colaboração humano--IA apresentam os melhores resultados na modernização de sistemas
+COBOL.
 
-Este trabalho propõe o estudo e o desenvolvimento de um sistema baseado
-em IA para a modernização de aplicações mainframe COBOL, incluindo o
-treinamento de modelos especializados e a construção de um pipeline de
-transformação que integre compreensão automatizada de código, extração
-de regras de negócio e tradução para linguagens e plataformas
-contemporâneas.
+Este trabalho propõe o estudo e o desenvolvimento de um sistema baseado em IA para a modernização de
+aplicações mainframe COBOL, incluindo o treinamento de modelos especializados e a construção de um
+pipeline de transformação que integre compreensão automatizada de código, extração de regras de
+negócio e tradução para linguagens e plataformas contemporâneas.
 
 
 % ============================================================
@@ -149,37 +129,31 @@ contemporâneas.
 
 \section*{Versão 4 --- Com Dados Bibliométricos}
 
-A modernização de sistemas legados é um tema consolidado na Engenharia de
-Software, mas que ganhou novo impulso com os avanços recentes em
-inteligência artificial. Um levantamento bibliométrico realizado na Web of
-Science, combinando termos relacionados a migração de mainframe, COBOL,
-sistemas legados e inteligência artificial, identificou 220 artigos
-publicados entre 1984 e 2026, oriundos de 843 autores vinculados a 199
-instituições de 67 países. A produção cresceu de forma expressiva nos
-últimos anos: somente em 2024 e 2025 foram publicados 92 artigos, o que
-corresponde a 42\% de todo o corpus. As palavras-chave mais frequentes ---
-\textit{machine learning} (36), \textit{artificial intelligence} (31),
-\textit{legacy systems} (22) e \textit{migration} (14) --- confirmam a
+A modernização de sistemas legados é um tema consolidado na Engenharia de Software, mas que ganhou
+novo impulso com os avanços recentes em inteligência artificial. Um levantamento bibliométrico
+realizado na Web of Science, combinando termos relacionados a migração de mainframe, COBOL, sistemas
+legados e inteligência artificial, identificou 220 artigos publicados entre 1984 e 2026, oriundos de
+843 autores vinculados a 199 instituições de 67 países. A produção cresceu de forma expressiva nos
+últimos anos: somente em 2024 e 2025 foram publicados 92 artigos, o que corresponde a 42\% de todo o
+corpus. As palavras-chave mais frequentes --- \textit{machine learning} (36), \textit{artificial
+intelligence} (31), \textit{legacy systems} (22) e \textit{migration} (14) --- confirmam a
 convergência entre IA e modernização de software como tendência central.
 
-Esse campo abrange desde abordagens clássicas de classificação de
-estratégias de modernização \cite{bisbal1999}, engenharia reversa dirigida
-por modelos \cite{bruneliere2014}, métodos de migração incremental
-\cite{delucia2008}, estratégias de migração para nuvem \cite{zhao2014} e
-estudos sobre decomposição de monólitos em microsserviços
-\cite{fritzsch2019}, até trabalhos recentes que aplicam LLMs à
-modernização de mainframes \cite{lyu2025}, avaliam a tradução automatizada
-de COBOL para Java \cite{plamondon2024}, propõem arquiteturas de
-modernização em nuvem assistidas por IA \cite{sun2024} e mapeiam modelos
-de colaboração humano--IA para sistemas COBOL \cite{melo2024}.
+Esse campo abrange desde abordagens clássicas de classificação de estratégias de modernização
+\cite{bisbal1999}, engenharia reversa dirigida por modelos \cite{bruneliere2014}, métodos de
+migração incremental \cite{delucia2008}, estratégias de migração para nuvem \cite{zhao2014} e
+estudos sobre decomposição de monólitos em microsserviços \cite{fritzsch2019}, até trabalhos
+recentes que aplicam LLMs à modernização de mainframes \cite{lyu2025}, avaliam a tradução
+automatizada de COBOL para Java \cite{plamondon2024}, propõem arquiteturas de modernização em nuvem
+assistidas por IA \cite{sun2024} e mapeiam modelos de colaboração humano--IA para sistemas COBOL
+\cite{melo2024}.
 
-Apesar desse volume crescente de pesquisa, lacunas persistem na integração
-dessas capacidades em um pipeline coeso de transformação. Este trabalho
-propõe o estudo e o desenvolvimento de um sistema assistido por
-inteligência artificial para a modernização de aplicações mainframe COBOL,
-englobando o treinamento de modelos especializados e a construção de um
-pipeline que integre análise automatizada de código legado, extração de
-regras de negócio e tradução para linguagens e arquiteturas modernas.
+Apesar desse volume crescente de pesquisa, lacunas persistem na integração dessas capacidades em um
+pipeline coeso de transformação. Este trabalho propõe o estudo e o desenvolvimento de um sistema
+assistido por inteligência artificial para a modernização de aplicações mainframe COBOL, englobando
+o treinamento de modelos especializados e a construção de um pipeline que integre análise
+automatizada de código legado, extração de regras de negócio e tradução para linguagens e
+arquiteturas modernas.
 
 \bibliographystyle{sbc}
 \bibliography{references}
