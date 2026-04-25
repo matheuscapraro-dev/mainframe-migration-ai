@@ -238,29 +238,29 @@ manuais ou inteiramente automatizadas na modernização de sistemas COBOL.
 
 \section{Proposta de Pesquisa}
 
-A literatura clássica sobre modernização de sistemas legados revela dois gargalos persistentes. De
-um lado, programas COBOL com décadas de evolução tendem a ser não-decomponíveis: lógica de negócio,
-apresentação e acesso a dados encontram-se entrelaçados nos mesmos módulos, de modo que uma parcela
-substancial do esforço total de migração é consumida apenas na compreensão do sistema existente
-\cite{delucia2008}. De outro, na ausência de métodos sistemáticos de decomposição, a maioria dos
-projetos industriais acaba por recorrer à reescrita completa --- uma estratégia custosa e arriscada
-\cite{fritzsch2019}. As abordagens baseadas em LLMs isolados, embora promissoras em tarefas de
-tradução e sumarização de código, operam predominantemente no nível sintático: preservam a estrutura
-do código sem extrair ou reinterpretar as regras de negócio nele incorporadas ao longo de décadas.
+A literatura sobre modernização de sistemas legados indica que uma dificuldade central, antes da
+transformação propriamente dita, é a compreensão do sistema existente. Em programas COBOL com décadas
+de evolução, lógica de negócio, apresentação e acesso a dados tendem a permanecer fortemente
+acoplados nos mesmos módulos, o que dificulta a decomposição do sistema e consome parcela expressiva
+do esforço de migração \cite{delucia2008}. Nesse cenário, o uso de LLMs representa uma oportunidade
+para apoiar tarefas de compreensão, documentação e extração de conhecimento a partir de código
+legado. Como essas tarefas envolvem diferentes tipos de análise e produção de artefatos, esta
+proposta explora essa oportunidade por meio da orquestração de agentes especializados, comparando
+essa configuração ao uso direto de um único modelo.
 
-A pesquisa aqui proposta parte da premissa de que a modernização de sistemas mainframe COBOL
-constitui um problema de natureza intrinsecamente multi-tarefa --- compreensão de código, geração de
-documentação, extração de regras de negócio implícitas e transformação para arquiteturas
-contemporâneas --- e que, portanto, requer uma abordagem de coordenação estruturada entre agentes
-especializados. Entre essas tarefas, a extração e a preservação das regras de negócio embutidas no
-código legado ocupam posição central: são elas que carregam a intencionalidade do sistema e que, se
-perdidas, comprometem qualquer transformação subsequente. Para fundamentar essa coordenação, a
-proposta adota o método de Park e Sugumaran \cite{park2005}, cujas três fases são mapeadas ao
-contexto de modernização: a decomposição hierárquica de objetivos orienta a especialização dos
-agentes do \emph{pipeline}, a tupla \emph{Goal--Belief--Plan--Capability} estrutura internamente
-cada agente, e a arquitetura de coordenação governa o encadeamento das etapas do processo.
+Assim, a modernização de sistemas mainframe COBOL é tratada como um problema de
+natureza intrinsecamente multi-tarefa --- compreensão de código, geração de documentação, extração
+de regras de negócio implícitas e transformação para arquiteturas contemporâneas --- e demanda
+coordenação estruturada entre etapas e agentes especializados. Nesse processo, a extração e a
+preservação das regras de negócio embutidas no código legado ocupam posição central: são elas que
+carregam a intencionalidade do sistema e que, se perdidas, comprometem qualquer transformação
+subsequente. Para fundamentar essa coordenação, a proposta adota o método de Park e Sugumaran
+\cite{park2005}, cujas três fases são mapeadas ao contexto de modernização: a decomposição
+hierárquica de objetivos orienta a especialização dos agentes do \emph{pipeline}, a tupla
+\emph{Goal--Belief--Plan--Capability} estrutura internamente cada agente, e a arquitetura de
+coordenação governa o encadeamento das etapas do processo.
 
-\subsection{Metodologias de Pesquisa}
+\subsection{Princípios de design}
 
 A estratégia de modernização adotada orienta-se pelo conceito de \emph{migration} da taxonomia de
 Bisbal et al. \cite{bisbal1999}, cujo princípio central é a preservação da funcionalidade e da
@@ -269,6 +269,15 @@ apenas encapsulam o sistema sem transformá-lo, ou de reescrita completa sem anc
 originais. O \emph{framework} proposto busca, portanto, não apenas traduzir código, mas extrair os
 requisitos implicitamente codificados ao longo de décadas de manutenção e validá-los antes de
 qualquer transformação.
+
+Para que essa extração seja possível, o \emph{framework} deve considerar como entrada não apenas o
+código da aplicação, mas o conjunto de artefatos que representa o funcionamento real do ambiente
+mainframe. Isso inclui, em especial, programas COBOL, \emph{copybooks}, JCLs, artefatos de dados
+como \emph{schemas} DB2 e layouts VSAM, além de documentação funcional e operacional existente. No
+contexto mainframe, parte significativa do conhecimento do sistema encontra-se distribuída entre
+código, estruturas de dados e cadeias de processamento batch; por isso, a ingestão coordenada desses
+artefatos é necessária para reconstruir dependências, identificar fluxos de dados, explicitar regras
+de negócio e orientar as decisões de modernização.
 
 Essa ancoragem na intencionalidade conecta-se diretamente a dois princípios de projeto. O primeiro é
 o design agnóstico: tanto em relação aos modelos de linguagem subjacentes quanto à linguagem e à
@@ -281,28 +290,87 @@ código transformado --- são submetidos à validação de especialistas antes d
 desenho é sustentado pelas evidências de que a colaboração humano-IA produz resultados
 consistentemente superiores em modernização de COBOL \cite{melo2025}.
 
-A pergunta de pesquisa principal é: em que medida um \emph{pipeline} de modernização baseado em
-múltiplos agentes especializados em modelos de linguagem preserva as regras de negócio de programas
-legados COBOL, em comparação com um único modelo de linguagem utilizado de forma direta, tomando
-como referência um conjunto de regras previamente listadas por especialistas humanos?
+\subsection{Pergunta de pesquisa}
 
-Dessa pergunta principal derivam duas perguntas secundárias, que permitem análises diagnósticas a
-partir do mesmo desenho experimental, sem ampliar indevidamente o escopo do trabalho:
+A pergunta de pesquisa principal é: em que medida um \emph{framework} de orquestração de modelos
+de linguagem, baseado na decomposição da tarefa de modernização em agentes especializados, preserva
+as regras de negócio de programas legados COBOL, em comparação com um único modelo de linguagem
+utilizado de forma direta, tomando como referência um conjunto de regras previamente listadas por
+especialistas humanos?
+
+Dessa pergunta principal derivam quatro perguntas secundárias. As três primeiras investigam o
+efeito de mecanismos específicos de configuração do \emph{framework} sobre a preservação das
+regras; a quarta, o efeito da participação humana ao longo do processo. Todas são respondidas
+comparando-se duas configurações do \emph{framework} (com e sem o mecanismo) sob a mesma
+instrumentação de avaliação, mantidos constantes os demais parâmetros:
 
 \begin{enumerate}
-  \item Quais etapas do \emph{pipeline} --- compreensão de código, extração de regras e
-  transformação --- contribuem mais para a preservação dessas regras?
+  \item A obrigatoriedade de uma etapa de auto-revisão dos artefatos produzidos pelos agentes,
+  antes de avançar no \emph{framework}, melhora a preservação das regras de negócio?
 
-  \item A introdução de pontos de validação humana ao longo do \emph{pipeline} reduz a perda de
+  \item A exigência de um plano estruturado, elaborado por cada agente antes da execução de sua
+  tarefa, melhora a preservação das regras de negócio?
+
+  \item A introdução de um agente crítico, responsável por revisar adversarialmente as saídas dos
+  demais agentes, melhora a preservação das regras de negócio?
+
+  \item A introdução de pontos de validação humana ao longo do \emph{framework} reduz a perda de
   regras que ocorreria em uma execução totalmente automatizada?
 \end{enumerate}
 
+As três primeiras secundárias respondem a uma intuição recorrente no uso de modelos de linguagem:
+esses modelos tendem a despender esforço relativamente uniforme entre tarefas de complexidades
+muito distintas. Os mecanismos investigados --- auto-revisão, planejamento explícito e crítica
+adversarial --- correspondem a três formas distintas de impor um maior esforço de processamento
+sem alterar o modelo subjacente: respectivamente, olhar para trás sobre o que foi produzido, olhar
+para frente antes de produzir, e submeter-se ao olhar externo de outro agente. A quarta secundária,
+sobre validação humana, mantém em foco o papel do especialista no processo sobre a superioridade da colaboração humano-IA.
+
 A delimitação do estudo a regras de negócio previamente anotadas por especialistas humanos cumpre
 dupla função. Por um lado, garante que a referência de avaliação seja construída de forma
-independente do \emph{pipeline}, evitando a circularidade de utilizar artefatos produzidos pelo
+independente do \emph{framework}, evitando a circularidade de utilizar artefatos produzidos pelo
 próprio sistema sob avaliação como critério para julgá-lo. Por outro, mantém o foco da medida no
 elemento que melhor representa a intencionalidade do código legado: as regras que descrevem por que
-o programa toma cada decisão, e não apenas o que ele computa em sua superfície sintática.
+o programa toma cada decisão, e não apenas o que ele computa em sua sintática.
+
+\subsection{Metodologia de pesquisa}
+
+O trabalho é conduzido como um experimento comparativo controlado entre duas condições: o
+\emph{pipeline} orquestrado, com agentes especializados, e um modelo de linguagem único utilizado
+de forma direta sobre os mesmos programas. As duas condições compartilham o modelo base subjacente,
+o conjunto de programas e o conjunto de regras de referência, de forma que diferenças observadas
+nos resultados possam ser atribuídas à orquestração, e não ao modelo em si.
+
+O corpus é composto por dois programas COBOL em produção em um sistema mainframe de uma empresa do
+setor automotivo, sob acordo de confidencialidade. A obtenção desse acesso integra o escopo do
+próprio trabalho de pesquisa, dada a sensibilidade dos artefatos envolvidos e a necessidade de
+articulação institucional para liberá-los para uso acadêmico. Define-se maio de 2027 como prazo
+limite para a confirmação dessa autorização. Caso ela não se concretize até essa data, o estudo é
+conduzido sobre corpus público, composto por programas COBOL didáticos disponíveis em repositórios abertos. Nessa hipótese,
+as perguntas de pesquisa, o instrumento de avaliação e o desenho experimental permanecem
+inalterados..
+
+A referência de regras de negócio é construída, para cada programa, por dois anotadores com papéis
+complementares: o Usuário Principal, responsável pela perspectiva de negócio, e o Desenvolvedor
+Responsável pela aplicação, que aporta o conhecimento de implementação. As regras são levantadas
+de forma independente do \emph{pipeline} e antes de sua execução. A mesma dupla, com o mesmo desenho de papéis, aplica posteriormente
+um \emph{checklist} para verificar quais regras da referência aparecem corretamente representadas
+nos artefatos produzidos por cada condição experimental.
+
+%% Removido para tirar complexidade
+% Cada condição é executada tres vezes por programa, com os parâmetros de geração mantidos
+% constantes entre as duas condições, de modo a mitigar o efeito da variabilidade inerente às
+% respostas dos modelos de linguagem sobre as comparações. Os resultados são reportados de forma
+% descritiva, sem testes de inferência estatística --- limitação imposta pelo tamanho reduzido do
+% corpus e assumida explicitamente.
+
+O desenho aqui descrito apresenta ameaças à validade que precisam ser declaradas. A validade externa
+é limitada pelo uso de poucos programas e de um único sistema, o que restringe a generalização dos
+resultados. A validade de construção depende da qualidade da anotação realizada por uma única dupla
+de especialistas por programa, o que introduz risco de viés de fonte. A ausência de análise
+inferencial restringe as conclusões ao plano descritivo. Por fim, a dependência de autorização
+externa para acesso ao corpus principal constitui um risco de viabilidade, mitigado pelo plano de
+contingência descrito acima.
 
 \subsection{Avaliação e métricas}
 
@@ -326,12 +394,14 @@ encontradas no artefato modernizado correspondem a regras da referência --- cap
 espúrias, introduzidas pelo modelo. Separar perda e invenção é necessário porque uma única medida
 agregada tenderia a esconder um dos dois fenômenos.
 
-A mesma instrumentação atende às três perguntas de pesquisa. Para a principal, comparam-se as duas
-medidas entre o \emph{pipeline} orquestrado e o modelo único usado diretamente, mantendo constantes
-o modelo base, o conjunto de programas e a referência. Para a primeira pergunta secundária, as
-medidas são aplicadas aos artefatos intermediários de cada etapa, indicando em que ponto do processo
-as regras tendem a se perder. Para a segunda, comparam-se configurações com e sem validação humana,
-isolando o efeito dessa intervenção.
+A mesma instrumentação atende às cinco perguntas de pesquisa. Para a principal, comparam-se as duas
+medidas entre o \emph{framework} orquestrado e o modelo único usado diretamente, mantendo
+constantes o modelo base, o conjunto de programas e a referência. Para cada uma das três
+secundárias relativas a mecanismos de configuração --- auto-revisão, planejamento explícito e
+crítica adversarial --- comparam-se duas configurações do \emph{framework}, uma com o mecanismo
+ativado e outra sem, mantendo todos os demais parâmetros constantes. Para a secundária sobre
+validação humana, comparam-se configurações com e sem pontos de validação humana, sob as mesmas
+medidas, isolando o efeito dessa intervenção.
 
 \subsection{Áreas envolvidas e comunidades de interesse}
 
