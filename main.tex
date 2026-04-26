@@ -6,6 +6,11 @@
 \usepackage{sbc-template}
 \usepackage{graphicx}
 \usepackage{url}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric,arrows,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{booktabs}
 
 \providecommand{\inst}[1]{\textsuperscript{#1}}
 \providecommand{\email}[1]{\texttt{#1}}
@@ -68,9 +73,8 @@ em arquiteturas mainframe ocupam posição central: processam aproximadamente 30
 diárias \cite{khandelwal2025}, distribuídas por setores como serviços financeiros, telecomunicações,
 saúde e administração pública \cite{khandelwal2025, melo2025}. Para se ter uma dimensão do
 enraizamento dessas plataformas, 71\% das empresas da Fortune 500 ainda dependem operacionalmente de
-mainframes \cite{khandelwal2025}; nos Estados Unidos, levantamento do \emph{Government Accountability
-Office} (GAO) identificou ao menos dez agências federais operando sistemas com mais de cinco décadas
-de uso \cite{melo2025}.
+mainframes \cite{khandelwal2025}; nos Estados Unidos, levantamento federal identificou ao menos dez
+agências do governo operando sistemas com mais de cinco décadas de uso \cite{melo2025}.
 
 Do ponto de vista técnico, o problema é agravado pela complexidade acumulada ao longo de décadas.
 Programas COBOL em produção misturam camadas de lógica de negócio frequentemente não documentada,
@@ -79,14 +83,11 @@ programa \cite{delucia2008}. A própria arquitetura mainframe, projetada para pr
 transacional, impõe restrições de desempenho consideráveis: segundo Khandelwal
 \cite{khandelwal2025}, a latência na execução de cargas analíticas chega a ser 780\% superior à de
 plataformas em nuvem, e processamentos em lote que levam 3,5 horas em ambientes contemporâneos
-demandam, em média, 14,7 horas nesses ambientes. Em termos financeiros, o custo total de propriedade
-de instalações de médio porte atinge US\$ 36,5 milhões em cinco anos, com despesas entre US\$ 2.150
-e US\$ 5.700 por MIPS ao ano \cite{khandelwal2025}.
-
-A isso se soma uma crise de mão de obra. A força de trabalho especializada em COBOL é cada vez mais
-escassa, e a aposentadoria desses profissionais vem abrindo uma lacuna de conhecimento técnico
-difícil de repor \cite{melo2025}. Organizações acabam alocando entre 60\% e 75\% dos orçamentos
-anuais de TI apenas para manter esses sistemas funcionando \cite{khandelwal2025}.
+demandam, em média, 14,7 horas nesses ambientes. A isso se soma uma crise de mão de obra. A força de
+trabalho especializada em COBOL é cada vez mais escassa, e a aposentadoria desses profissionais vem
+abrindo uma lacuna de conhecimento técnico difícil de repor \cite{melo2025}. Organizações acabam
+alocando entre 60\% e 75\% dos orçamentos anuais de TI apenas para manter esses sistemas funcionando
+\cite{khandelwal2025}.
 
 As estratégias clássicas de modernização, como encapsulamento (\emph{wrapping}), migração
 incremental e reescrita completa \cite{bisbal1999}, foram ao longo do tempo estendidas para
@@ -97,16 +98,16 @@ recurso que, como visto, torna-se cada vez mais escasso.
 Aplicações recentes de LLMs a sistemas legados, como geração de documentação e tradução direta de
 código \cite{diggs2025}, têm operado predominantemente no nível sintático, tratando a modernização
 como uma transposição entre linguagens. O ponto é que modernizar um sistema legado não se resume a
-reescrevê-lo em outra linguagem. É preciso extrair, reinterpretar
-e adaptar requisitos de negócio historicamente implícitos no código \cite{melo2025}. Coordenar
-competências diversas como compreensão de código, extração de regras de negócio, tradução de
-requisitos e transformação arquitetural constitui uma tarefa de alta complexidade, que ultrapassa o
-alcance de um modelo LLM utilizado isoladamente e demanda abordagens sistemáticas de decomposição e
-orquestração de agentes especializados \cite{park2005}.
+reescrevê-lo em outra linguagem. É preciso extrair, reinterpretar e adaptar requisitos de negócio
+historicamente implícitos no código \cite{melo2025}. Coordenar competências diversas como
+compreensão de código, extração de regras de negócio, tradução de requisitos e transformação
+arquitetural constitui uma tarefa de alta complexidade, que ultrapassa o alcance de um modelo LLM
+utilizado isoladamente e demanda abordagens sistemáticas de decomposição e orquestração de agentes
+especializados \cite{park2005}.
 
 Em paralelo, sistemas multi-agente baseados em LLMs têm se mostrado promissores em problemas que
 exigem decomposição de tarefas e coordenação de especialidades distintas \cite{chen2024}. O
-\emph{framework} MetaGPT, proposto por Hong et al. \cite{hong2023}, codifica procedimentos
+\emph{framework} MetaGPT, proposto por Hong et al. \cite{hong2024}, codifica procedimentos
 operacionais padronizados em sequências de \emph{prompts} e atribui papéis especializados a cada
 agente, o que reduz inconsistências decorrentes do encadeamento direto de LLMs. Sapkota, Roumeliotis
 e Karkee \cite{sapkota2025} formalizam a distinção entre agentes de IA isolados e o paradigma de
@@ -117,28 +118,30 @@ múltiplas etapas.
 LLMs aplicados a código legado têm demonstrado capacidades relevantes em compreensão de código e
 geração de documentação \cite{diggs2025}, paradigmas de orquestração multi-agente oferecem
 mecanismos para coordenar essas capacidades, e há indícios consistentes de que a colaboração
-humano-IA produz
-resultados superiores tanto a abordagens puramente manuais quanto a processos inteiramente
-automatizados \cite{chen2024, melo2025}. A presente proposta parte dessa articulação para investigar
-o desenvolvimento de um \emph{framework} de orquestração de LLMs voltado à modernização de sistemas
-mainframe COBOL, com interações humanas integradas ao processo.
+humano-IA produz resultados superiores tanto a abordagens puramente manuais quanto a processos
+inteiramente automatizados \cite{chen2024, melo2025}. A presente proposta parte dessa articulação
+para investigar o desenvolvimento de um \emph{framework} de orquestração de LLMs voltado à
+modernização de sistemas mainframe COBOL, com interações humanas integradas ao processo.
 
 \section{Fundamentação Bibliográfica}
+Esta proposta parte da evolução recente das abordagens de modernização de sistemas legados,
+incorporando tanto práticas já consolidadas quanto avanços mais recentes no uso de modelos de
+linguagem de grande escala (LLMs). Nesse contexto, ganham destaque as possibilidades de aplicar
+esses modelos à compreensão e transformação de código mainframe, bem como o surgimento de
+arquiteturas baseadas na coordenação de múltiplos agentes, que ampliam a capacidade de lidar com
+tarefas complexas de engenharia de software.
 
-A fundamentação que sustenta esta proposta organiza-se em três eixos que refletem a evolução do
-campo: as estratégias convencionais de modernização de sistemas legados, a aplicação de modelos de
-linguagem de grande escala (LLMs) à compreensão e transformação de código mainframe, e a
-orquestração de múltiplos agentes baseados em LLMs como paradigma emergente para tarefas complexas
-de engenharia de software.
+\subsection{Modernização de Sistemas Legados}
 
 Uma forma usual de organizar a literatura sobre modernização de sistemas legados é a partir da
 taxonomia proposta por Bisbal et al. \cite{bisbal1999}, que distingue três famílias de estratégias:
 \emph{wrapping} (encapsulamento da interface legada sem alteração do núcleo), \emph{migration}
 (transferência incremental de dados e funcionalidades para uma nova plataforma) e
-\emph{redevelopment} (reescrita completa do sistema). Trabalhos subsequentes de migração para nuvem
-\cite{zhao2014} e decomposição em microsserviços \cite{velepucha2023} estendem e refinam essas
-categorias, porém mantêm os mesmos compromissos fundamentais entre risco, custo e preservação de
-equivalência funcional.
+\emph{redevelopment} (reescrita completa do sistema). Trabalhos subsequentes ampliam o escopo dessa
+taxonomia: Zhao e Zhou \cite{zhao2014} sistematizam estratégias específicas de migração para nuvem,
+enquanto Velepucha e Flores \cite{velepucha2023} consolidam padrões de decomposição em
+microsserviços. Em todos esses desdobramentos, contudo, mantêm-se os mesmos compromissos
+fundamentais entre risco, custo e preservação de equivalência funcional.
 
 A aplicação dessas estratégias a sistemas COBOL de grande porte revela dificuldades práticas que a
 taxonomia, por si, não captura. De Lucia et al. \cite{delucia2008} documentaram a migração de um
@@ -148,10 +151,9 @@ de apresentação (seções \texttt{SCREEN SECTION}), lógica de negócio e aces
 entrelaçados nos mesmos programas, impedindo qualquer estratégia de decomposição direta. A solução
 adotada combinou \emph{wrapping} com camada de \emph{middleware}, transformando as interfaces de
 tela em páginas JSP por meio da ferramenta MELIS (\emph{Migration Environment for Legacy Information
-Systems}). Embora bem-sucedida na
-preservação funcional, a experiência evidenciou que mesmo sistemas de porte moderado demandam
-esforço substancial de análise manual para identificar fronteiras de componentes --- esforço que
-escala de forma não-linear com o tamanho do código-base.
+Systems}). Embora bem-sucedida na preservação funcional, a experiência evidenciou que mesmo sistemas
+de porte moderado demandam esforço substancial de análise manual para identificar fronteiras de
+componentes --- esforço que escala de forma não-linear com o tamanho do código-base.
 
 A insuficiência das abordagens convencionais é corroborada por evidência empírica mais recente.
 Fritzsch et al. \cite{fritzsch2019} conduziram 16 entrevistas semiestruturadas em 10 empresas de
@@ -162,19 +164,25 @@ para decomposição automatizada. Padrões como o \emph{Strangler}, utilizado em
 mostraram-se viáveis apenas quando as fronteiras de serviço já eram identificáveis --- condição
 raramente satisfeita em sistemas legados monolíticos. \emph{Domain-Driven Design} (DDD),
 frequentemente recomendado como abordagem de decomposição, foi adotado em apenas 3 dos 14 casos,
-evidenciando a distância entre prescrição teórica e prática industrial. Esses resultados indicam que
-as estratégias convencionais, embora conceitualmente robustas, permanecem dependentes de bastante
-intervenção humana especializada, o que em muitos cenários inviabiliza a modernização desses
-sistemas.
+evidenciando a distância entre prescrição teórica e prática industrial. Em direção complementar,
+Abdellatif et al. \cite{abdellatif2021} catalogaram, em revisão sistemática, 41 abordagens de
+identificação de serviços propostas para modernização de sistemas legados e concluíram que a maioria
+permanece em estágio inicial de validação, sem aplicação a sistemas de escala industrial. Esses
+resultados indicam que as estratégias convencionais, embora conceitualmente robustas, permanecem
+dependentes de bastante intervenção humana especializada, o que em muitos cenários inviabiliza a
+modernização desses sistemas. A escassez progressiva desses especialistas, somada às limitações
+dos métodos convencionais, motivou o exame de modelos de linguagem de grande escala como direção
+alternativa para apoiar essas tarefas.
+
+\subsection{LLMs Aplicados a Código Legado}
 
 O surgimento de LLMs com capacidade de compreensão e geração de código introduziu uma nova
-perspectiva ao problema. Esses modelos, treinados sobre grandes volumes de código-fonte e
-linguagem natural, abrem possibilidades, visto que são
-capazes de compreender a logica de programas legados, gerar documentação técnica a partir de
-código-fonte \cite{diggs2025} e recuperar requisitos implícitos no código
-\cite{boronat2025} --- tarefas que anteriormente exigiam intervenção humana especializada e
-intensiva. Trabalhos recentes têm aplicado essas capacidades ao domínio específico de código legado,
-com resultados que evidenciam tanto o potencial quanto as limitações atuais.
+perspectiva ao problema. Treinados sobre grandes volumes de código-fonte e linguagem natural, esses
+modelos mostram-se capazes de compreender a lógica de programas legados, gerar documentação técnica
+a partir do código-fonte \cite{diggs2025} e recuperar requisitos implícitos no código
+\cite{boronat2025} --- tarefas que antes exigiam intervenção humana especializada e intensiva.
+Trabalhos recentes vêm aplicando essas capacidades ao domínio específico de código legado, com
+resultados que evidenciam tanto o potencial quanto as limitações atuais.
 
 Diggs et al. \cite{diggs2025} avaliaram a aplicação de LLMs à geração de documentação para
 linguagens legadas como MUMPS e \emph{assembly} de mainframe, identificando que abordagens de
@@ -184,14 +192,14 @@ documentação intermediária pode servir como etapa de apoio à modernização.
 modelos que utiliza LLMs para recuperar artefatos arquiteturais a partir de código-fonte. Ambos os
 trabalhos, embora demonstrem viabilidade em suas respectivas tarefas, tratam cada etapa de forma
 isolada, sem articular um processo coordenado que integre compreensão de código, extração de
-requisitos e transformação. A qualidade dessas tarefas é tipicamente aferida por métricas como BLEU
-\cite{papineni2002}, baseada em sobreposição de \emph{n}-grams, e sua extensão CodeBLEU
-\cite{ren2020}, que incorpora correspondência de subárvores sintáticas e fluxo de dados. Ambas,
-contudo, medem similaridade com uma referência fixa, sem avaliar a preservação dos requisitos de
-negócio subjacentes ao código original.
+requisitos e transformação. Esse hiato de coordenação --- entre tarefas de LLM individualmente
+viáveis e um processo de modernização articulado --- motiva o exame das arquiteturas multi-agente
+baseadas em LLMs, abordadas a seguir.
+
+\subsection{Sistemas Multi-Agente Baseados em LLMs}
 
 Sistemas multi-agente baseados em LLMs emergiram como resposta ao problema de coordenação de
-múltiplas competências em tarefas complexas de engenharia de software. Hong et al. \cite{hong2023},
+múltiplas competências em tarefas complexas de engenharia de software. Hong et al. \cite{hong2024},
 com o \emph{framework} MetaGPT, demonstraram que a codificação de procedimentos operacionais
 padronizados (\emph{Standard Operating Procedures} --- SOPs) em sequências estruturadas de
 \emph{prompts}, combinada com a atribuição de papéis especializados a agentes distintos, reduz
@@ -201,6 +209,17 @@ desenvolvimento --- gerente de produto, arquiteto, engenheiro, testador --- e op
 procedimentais que delimitam suas entradas, saídas e critérios de validação. O resultado é um
 processo de geração de software mais controlável e auditável do que abordagens \emph{ad hoc} de
 interação com um único modelo.
+
+Lin et al. \cite{lin2025} estendem essa linha com o \emph{framework} MAO, voltado à geração
+automatizada de modelos de processos a partir de descrições textuais. A decomposição da tarefa é
+estruturada em quatro fases orquestradas --- \emph{Generation}, \emph{Refinement}, \emph{Reviewing}
+e \emph{Modifying} ---, cada qual conduzida por agentes com papéis distintos que interagem por
+diálogo estruturado. Particularmente relevante é a presença explícita de uma fase de revisão, na
+qual os agentes inspecionam suas próprias saídas para detectar e reparar alucinações semânticas, e
+de uma fase final na qual ferramentas externas verificam a aderência ao formato esperado. Os autores
+reportam ganhos consistentes sobre a modelagem manual e sobre abordagens de \emph{prompting}
+sequencial sem orquestração explícita, evidência alinhada à hipótese de que a orquestração com
+agentes especializados supera o uso direto de um único modelo.
 
 Chen et al. \cite{chen2024} sistematizaram esse campo em um \emph{survey} abrangente que define um
 LLM-MAS como um sistema composto por agentes generativos --- dotados de \emph{profiling}, memória,
@@ -219,28 +238,42 @@ contexto ao longo de interações sucessivas. Essas propriedades são particular
 processos de modernização de sistemas legados, nos quais a complexidade e o volume do código impedem
 abordagens de passagem única e exigem refinamento iterativo.
 
-No plano do projeto de sistemas multi-agente, Park e Sugumaran \cite{park2005} propuseram um método
-centrado em arquitetura para o desenvolvimento sistemático de MAS, estruturado em três fases. A
-primeira, \emph{Problem Analysis}, emprega análise dirigida por objetivos (\emph{goal-directed
-analysis}) para decompor o objetivo global do sistema em uma hierarquia de subobjetivos, cada um
-mapeado a um agente específico. A segunda fase, \emph{Agent Modeling}, define a estrutura interna de
-cada agente por meio de quatro componentes: \emph{Goal} (o objetivo que o agente deve alcançar),
-\emph{Belief} (base de conhecimento continuamente atualizada sobre o ambiente e o próprio agente),
-\emph{Plan} (módulo controlador que seleciona estratégias com base no estado corrente e nas crenças)
-e \emph{Capability} (módulos executores de serviços e comunicação inter-agente). A terceira fase,
-\emph{MAS Architecting}, define a arquitetura de coordenação entre agentes e os mecanismos de
-autonomia que permitem a cada agente reagir dinamicamente a variações no ambiente.
+No plano do projeto sistemático de sistemas multi-agente, Park e Sugumaran \cite{park2005}
+propuseram um método centrado em arquitetura, estruturado em três fases: análise do problema com
+decomposição hierárquica de objetivos, modelagem interna de cada agente segundo a tupla
+\emph{Goal--Belief--Plan--Capability} e definição da arquitetura de coordenação entre agentes.
+Embora anterior ao paradigma LLM-MAS, o método oferece uma base formal de design compatível com as
+propriedades de \emph{Agentic AI} sintetizadas por Sapkota et al. \cite{sapkota2025}, o que
+justifica seu uso como referência metodológica nesta proposta.
 
-A relevância da participação humana nesse tipo de processo é sustentada por evidências convergentes.
-Melo, Polónia e Teixeira \cite{melo2025} consolidaram, por meio de revisão sistemática, que a
-colaboração humano-IA produz resultados consistentemente superiores aos de abordagens puramente
-manuais ou inteiramente automatizadas na modernização de sistemas COBOL.
+\subsection{Colaboração Humano--IA}
+
+A relevância da participação humana em processos desse tipo é sustentada por evidências
+convergentes. No plano teórico, Chen et al. \cite{chen2024} identificam as interfaces de
+intervenção humana como componente estrutural dos sistemas LLM-MAS, reconhecendo que processos
+complexos raramente toleram automação integral sem pontos de supervisão. No plano empírico, Melo,
+Polónia e Teixeira \cite{melo2025} consolidaram, por meio de revisão sistemática complementada por
+estudo de caso no setor público, que a colaboração humano-IA produz resultados consistentemente
+superiores aos de abordagens puramente manuais ou inteiramente automatizadas na modernização de
+sistemas COBOL. As autoras atribuem essa superioridade ao conhecimento tácito acumulado no código
+legado ao longo de décadas, dificilmente recuperável pela IA isoladamente, e recomendam um modelo
+híbrido em que a automação seja articulada a ciclos contínuos de validação e supervisão por
+especialistas, sob risco --- documentado no caso analisado --- de que a remoção dos mecanismos de
+revisão humana comprometa tanto a integridade das transformações quanto a retenção do conhecimento
+do sistema.
+
+A leitura conjunta dessa literatura aponta uma lacuna específica: embora LLMs já demonstrem
+capacidade individual em tarefas de compreensão e documentação de código legado, e sistemas
+multi-agente ofereçam mecanismos formais de coordenação, não há trabalho que articule essas
+abordagens em um processo estruturado de modernização de sistemas mainframe COBOL com validação
+humana integrada às etapas. É a articulação dessas três frentes --- capacidade individual dos
+LLMs, coordenação multi-agente e supervisão humana --- que esta proposta toma como ponto de partida.
 
 \section{Proposta de Pesquisa}
 
 A literatura sobre modernização de sistemas legados indica que uma dificuldade central, antes da
-transformação propriamente dita, é a compreensão do sistema existente. Em programas COBOL com décadas
-de evolução, lógica de negócio, apresentação e acesso a dados tendem a permanecer fortemente
+transformação propriamente dita, é a compreensão do sistema existente. Em programas COBOL com
+décadas de evolução, lógica de negócio, apresentação e acesso a dados tendem a permanecer fortemente
 acoplados nos mesmos módulos, o que dificulta a decomposição do sistema e consome parcela expressiva
 do esforço de migração \cite{delucia2008}. Nesse cenário, o uso de LLMs representa uma oportunidade
 para apoiar tarefas de compreensão, documentação e extração de conhecimento a partir de código
@@ -248,17 +281,17 @@ legado. Como essas tarefas envolvem diferentes tipos de análise e produção de
 proposta explora essa oportunidade por meio da orquestração de agentes especializados, comparando
 essa configuração ao uso direto de um único modelo.
 
-Assim, a modernização de sistemas mainframe COBOL é tratada como um problema de
-natureza intrinsecamente multi-tarefa --- compreensão de código, geração de documentação, extração
-de regras de negócio implícitas e transformação para arquiteturas contemporâneas --- e demanda
-coordenação estruturada entre etapas e agentes especializados. Nesse processo, a extração e a
-preservação das regras de negócio embutidas no código legado ocupam posição central: são elas que
-carregam a intencionalidade do sistema e que, se perdidas, comprometem qualquer transformação
-subsequente. Para fundamentar essa coordenação, a proposta adota o método de Park e Sugumaran
-\cite{park2005}, cujas três fases são mapeadas ao contexto de modernização: a decomposição
-hierárquica de objetivos orienta a especialização dos agentes do \emph{pipeline}, a tupla
-\emph{Goal--Belief--Plan--Capability} estrutura internamente cada agente, e a arquitetura de
-coordenação governa o encadeamento das etapas do processo.
+Assim, a modernização de sistemas mainframe COBOL é tratada como um problema de natureza
+intrinsecamente multi-tarefa --- compreensão de código, geração de documentação, extração de regras
+de negócio implícitas e transformação para arquiteturas contemporâneas --- e demanda coordenação
+estruturada entre etapas e agentes especializados. Nesse processo, a extração e a preservação das
+regras de negócio embutidas no código legado ocupam posição central: são elas que carregam a
+intencionalidade do sistema e que, se perdidas, comprometem qualquer transformação subsequente. Para
+fundamentar essa coordenação, a proposta adota o método de Park e Sugumaran \cite{park2005}, cujas
+três fases são mapeadas ao contexto de modernização: a decomposição hierárquica de objetivos orienta
+a especialização dos agentes do \emph{pipeline}, a tupla \emph{Goal--Belief--Plan--Capability}
+estrutura internamente cada agente, e a arquitetura de coordenação governa o encadeamento das etapas
+do processo.
 
 \subsection{Princípios de design}
 
@@ -292,17 +325,17 @@ consistentemente superiores em modernização de COBOL \cite{melo2025}.
 
 \subsection{Pergunta de pesquisa}
 
-A pergunta de pesquisa principal é: em que medida um \emph{framework} de orquestração de modelos
-de linguagem, baseado na decomposição da tarefa de modernização em agentes especializados, preserva
-as regras de negócio de programas legados COBOL, em comparação com um único modelo de linguagem
+A pergunta de pesquisa principal é: em que medida um \emph{framework} de orquestração de modelos de
+linguagem, baseado na decomposição da tarefa de modernização em agentes especializados, preserva as
+regras de negócio de programas legados COBOL, em comparação com um único modelo de linguagem
 utilizado de forma direta, tomando como referência um conjunto de regras previamente listadas por
 especialistas humanos?
 
-Dessa pergunta principal derivam quatro perguntas secundárias. As três primeiras investigam o
-efeito de mecanismos específicos de configuração do \emph{framework} sobre a preservação das
-regras; a quarta, o efeito da participação humana ao longo do processo. Todas são respondidas
-comparando-se duas configurações do \emph{framework} (com e sem o mecanismo) sob a mesma
-instrumentação de avaliação, mantidos constantes os demais parâmetros:
+Dessa pergunta principal derivam quatro perguntas secundárias. As três primeiras investigam o efeito
+de mecanismos específicos de configuração do \emph{framework} sobre a preservação das regras; a
+quarta, o efeito da participação humana ao longo do processo. Todas são respondidas comparando-se
+duas configurações do \emph{framework} (com e sem o mecanismo) sob a mesma instrumentação de
+avaliação, mantidos constantes os demais parâmetros:
 
 \begin{enumerate}
   \item A obrigatoriedade de uma etapa de auto-revisão dos artefatos produzidos pelos agentes,
@@ -318,13 +351,17 @@ instrumentação de avaliação, mantidos constantes os demais parâmetros:
   regras que ocorreria em uma execução totalmente automatizada?
 \end{enumerate}
 
-As três primeiras secundárias respondem a uma intuição recorrente no uso de modelos de linguagem:
-esses modelos tendem a despender esforço relativamente uniforme entre tarefas de complexidades
-muito distintas. Os mecanismos investigados --- auto-revisão, planejamento explícito e crítica
-adversarial --- correspondem a três formas distintas de impor um maior esforço de processamento
-sem alterar o modelo subjacente: respectivamente, olhar para trás sobre o que foi produzido, olhar
-para frente antes de produzir, e submeter-se ao olhar externo de outro agente. A quarta secundária,
-sobre validação humana, mantém em foco o papel do especialista no processo sobre a superioridade da colaboração humano-IA.
+As três primeiras secundárias investigam mecanismos distintos de ampliação do esforço de
+processamento, sem alteração do modelo subjacente. A auto-revisão consiste na verificação
+\emph{a posteriori}, pelo próprio agente, do artefato que produziu, com precedente direto na fase
+\emph{Reviewing} do MAO \cite{lin2025}. O planejamento explícito introduz uma etapa prévia de
+estruturação da estratégia de execução, anterior à geração do artefato. A crítica adversarial
+atribui a um agente independente a avaliação das saídas dos demais. Os três mecanismos isolam
+dimensões complementares de controle do processo --- verificação posterior, planejamento prévio e
+revisão por instância independente --- cujos efeitos sobre a preservação de regras podem ser
+comparados sob condições controladas. A quarta secundária, sobre validação humana, mantém o
+especialista humano como elemento central do processo --- premissa que sustenta a abordagem de
+colaboração humano-IA adotada no \emph{framework}.
 
 A delimitação do estudo a regras de negócio previamente anotadas por especialistas humanos cumpre
 dupla função. Por um lado, garante que a referência de avaliação seja construída de forma
@@ -336,33 +373,26 @@ o programa toma cada decisão, e não apenas o que ele computa em sua sintática
 \subsection{Metodologia de pesquisa}
 
 O trabalho é conduzido como um experimento comparativo controlado entre duas condições: o
-\emph{pipeline} orquestrado, com agentes especializados, e um modelo de linguagem único utilizado
-de forma direta sobre os mesmos programas. As duas condições compartilham o modelo base subjacente,
-o conjunto de programas e o conjunto de regras de referência, de forma que diferenças observadas
-nos resultados possam ser atribuídas à orquestração, e não ao modelo em si.
+\emph{pipeline} orquestrado, com agentes especializados, e um modelo de linguagem único utilizado de
+forma direta sobre os mesmos programas. As duas condições compartilham o modelo base subjacente, o
+conjunto de programas e o conjunto de regras de referência, de forma que diferenças observadas nos
+resultados possam ser atribuídas à orquestração, e não ao modelo em si.
 
 O corpus é composto por dois programas COBOL em produção em um sistema mainframe de uma empresa do
 setor automotivo, sob acordo de confidencialidade. A obtenção desse acesso integra o escopo do
 próprio trabalho de pesquisa, dada a sensibilidade dos artefatos envolvidos e a necessidade de
-articulação institucional para liberá-los para uso acadêmico. Define-se maio de 2027 como prazo
+articulação institucional para liberá-los para uso acadêmico. Define-se março de 2027 como prazo
 limite para a confirmação dessa autorização. Caso ela não se concretize até essa data, o estudo é
-conduzido sobre corpus público, composto por programas COBOL didáticos disponíveis em repositórios abertos. Nessa hipótese,
-as perguntas de pesquisa, o instrumento de avaliação e o desenho experimental permanecem
-inalterados..
+conduzido sobre corpus público, composto por programas COBOL didáticos disponíveis em repositórios
+abertos. Nessa hipótese, as perguntas de pesquisa, o instrumento de avaliação e o desenho
+experimental permanecem inalterados.
 
 A referência de regras de negócio é construída, para cada programa, por dois anotadores com papéis
 complementares: o Usuário Principal, responsável pela perspectiva de negócio, e o Desenvolvedor
-Responsável pela aplicação, que aporta o conhecimento de implementação. As regras são levantadas
-de forma independente do \emph{pipeline} e antes de sua execução. A mesma dupla, com o mesmo desenho de papéis, aplica posteriormente
-um \emph{checklist} para verificar quais regras da referência aparecem corretamente representadas
-nos artefatos produzidos por cada condição experimental.
-
-%% Removido para tirar complexidade
-% Cada condição é executada tres vezes por programa, com os parâmetros de geração mantidos
-% constantes entre as duas condições, de modo a mitigar o efeito da variabilidade inerente às
-% respostas dos modelos de linguagem sobre as comparações. Os resultados são reportados de forma
-% descritiva, sem testes de inferência estatística --- limitação imposta pelo tamanho reduzido do
-% corpus e assumida explicitamente.
+Responsável pela aplicação, que aporta o conhecimento de implementação. As regras são levantadas de
+forma independente do \emph{pipeline} e antes de sua execução. A mesma dupla, com o mesmo desenho de
+papéis, aplica posteriormente um \emph{checklist} para verificar quais regras da referência aparecem
+corretamente representadas nos artefatos produzidos por cada condição experimental.
 
 O desenho aqui descrito apresenta ameaças à validade que precisam ser declaradas. A validade externa
 é limitada pelo uso de poucos programas e de um único sistema, o que restringe a generalização dos
@@ -374,8 +404,8 @@ contingência descrito acima.
 
 \subsection{Avaliação e métricas}
 
-Métricas como BLEU \cite{papineni2002} e CodeBLEU \cite{ren2020}, herdadas da tradução automática
-de língua natural, medem similaridade sintática entre o texto gerado e uma referência. Diggs et al.
+Métricas como BLEU \cite{papineni2002} e CodeBLEU \cite{ren2020}, herdadas da tradução automática de
+língua natural, medem similaridade sintática entre o texto gerado e uma referência. Diggs et al.
 \cite{diggs2025} mostraram que, no caso de código legado, nenhuma das dezenas de métricas
 automáticas que avaliaram apresentou correlação satisfatória com avaliações humanas. Quando o
 objetivo da modernização é preservar a intencionalidade do sistema, e não apenas reescrever seu
@@ -395,13 +425,13 @@ espúrias, introduzidas pelo modelo. Separar perda e invenção é necessário p
 agregada tenderia a esconder um dos dois fenômenos.
 
 A mesma instrumentação atende às cinco perguntas de pesquisa. Para a principal, comparam-se as duas
-medidas entre o \emph{framework} orquestrado e o modelo único usado diretamente, mantendo
-constantes o modelo base, o conjunto de programas e a referência. Para cada uma das três
-secundárias relativas a mecanismos de configuração --- auto-revisão, planejamento explícito e
-crítica adversarial --- comparam-se duas configurações do \emph{framework}, uma com o mecanismo
-ativado e outra sem, mantendo todos os demais parâmetros constantes. Para a secundária sobre
-validação humana, comparam-se configurações com e sem pontos de validação humana, sob as mesmas
-medidas, isolando o efeito dessa intervenção.
+medidas entre o \emph{framework} orquestrado e o modelo único usado diretamente, mantendo constantes
+o modelo base, o conjunto de programas e a referência. Para cada uma das três secundárias relativas
+a mecanismos de configuração --- auto-revisão, planejamento explícito e crítica adversarial ---
+comparam-se duas configurações do \emph{framework}, uma com o mecanismo ativado e outra sem,
+mantendo todos os demais parâmetros constantes. Para a secundária sobre validação humana,
+comparam-se configurações com e sem pontos de validação humana, sob as mesmas medidas, isolando o
+efeito dessa intervenção.
 
 \subsection{Áreas envolvidas e comunidades de interesse}
 
@@ -423,6 +453,305 @@ impedem ou atrasam projetos de migração \cite{melo2025}. No plano profissional
 tipo de abordagem reconfigura o perfil de competências exigido: de especialista em linguagem legada
 para engenheiro capaz de supervisionar, validar e orquestrar processos assistidos por IA
 \cite{melo2025, diggs2025}.
+
+\section{Planejamento}
+
+\subsection{Tarefas}
+
+O trabalho divide-se nas oito tarefas descritas a seguir.
+
+\textbf{T1 -- Revisão bibliográfica.} Levantamento e análise sistemática da literatura sobre
+modernização de sistemas legados, aplicação de LLMs a código e orquestração multi-agente.
+Parcialmente concluída nesta proposta.
+
+\textbf{T2 -- Projeto da arquitetura.} Definição dos agentes especializados, mecanismos de
+orquestração, pontos de intervenção humana, estrutura dos \emph{prompts} e \emph{templates}
+arquiteturais de saída.
+
+\textbf{T3 -- Aquisição e preparação do corpus.} Obtenção dos programas COBOL do parceiro industrial
+(corpus principal) ou seleção de programas públicos (corpus de contingência), com os artefatos de
+suporte associados (\emph{copybooks}, JCLs, \emph{schemas} de dados).
+
+\textbf{T4 -- Anotação de regras de negócio.} Documentação das regras de negócio de cada programa
+por dois anotadores com papéis complementares --- perspectiva de negócio e perspectiva de
+implementação ---, de forma independente do \emph{framework}.
+
+\textbf{T5 -- Implementação.} Desenvolvimento do \emph{pipeline} de orquestração, dos agentes
+especializados e da infraestrutura de execução, com suporte às configurações experimentais
+previstas.
+
+\textbf{T6 -- Execução dos experimentos.} Execução do \emph{framework} e da
+condição de controle (modelo único) sobre o corpus, sob cada configuração experimental, com registro
+sistemático dos artefatos produzidos.
+
+\textbf{T7 -- Análise dos resultados.} Aplicação do \emph{checklist} de regras de negócio, cômputo
+das métricas de preservação, comparação entre condições e discussão em relação às perguntas de
+pesquisa.
+
+\textbf{T8 -- Redação.} Consolidação da dissertação: fundamentação teórica, descrição do
+\emph{framework}, relato dos experimentos, análise, conclusões e contribuições.
+
+\subsection{Fluxo das Tarefas}
+
+O fluxo é predominantemente sequencial (Figura~\ref{fig:fluxo}), com um único ponto de decisão em
+T3: se a autorização de acesso ao corpus industrial não for obtida até março de 2027, o trabalho
+prossegue com corpus de contingência (programas COBOL públicos --- caminho T3*), sem alteração do
+desenho experimental ou das perguntas de pesquisa.
+
+\begin{figure}[h]
+\centering
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[
+  task/.style={rectangle, draw, rounded corners=2pt,
+               minimum width=1.2cm, minimum height=0.6cm,
+               font=\small, align=center},
+  dec/.style={diamond, draw, font=\small, inner sep=2pt, aspect=2},
+  alt/.style={rectangle, draw, dashed, rounded corners=2pt,
+              minimum width=1.4cm, minimum height=0.6cm,
+              font=\small, align=center},
+  arr/.style={->, >=stealth, thin},
+  node distance=0.5cm
+]
+\node[task]              (T1) {T1};
+\node[task, right=of T1] (T2) {T2};
+\node[task, right=of T2] (T3) {T3};
+\node[dec,  right=of T3, xshift=0.2cm] (D)  {ok?};
+\node[task, right=of D,  xshift=0.2cm] (T4) {T4};
+\node[task, right=of T4] (T5) {T5};
+\node[task, right=of T5] (T6) {T6};
+\node[task, right=of T6] (T7) {T7};
+\node[task, right=of T7] (T8) {T8};
+\node[alt,  below=0.7cm of D] (Tc) {T3*};
+
+\draw[arr] (T1) -- (T2);
+\draw[arr] (T2) -- (T3);
+\draw[arr] (T3) -- (D);
+\draw[arr] (D)  -- node[above, font=\scriptsize]{sim} (T4);
+\draw[arr] (D)  -- node[right, font=\scriptsize]{não} (Tc);
+\draw[arr] (Tc.east) -| (T4.south);
+\draw[arr] (T4) -- (T5);
+\draw[arr] (T5) -- (T6);
+\draw[arr] (T6) -- (T7);
+\draw[arr] (T7) -- (T8);
+\end{tikzpicture}}
+\caption{Fluxo das tarefas. T3*: corpus público (caminho de contingência).}
+\label{fig:fluxo}
+\end{figure}
+
+\subsection{Cronograma}
+
+A Tabela~\ref{tab:cronograma} apresenta a distribuição das tarefas ao longo de seis trimestres
+(3T/26~=~Jul--Set/26; 4T/26~=~Out--Dez/26; 1T/27~=~Jan--Mar/27; 2T/27~=~Abr--Jun/27;
+3T/27~=~Jul--Set/27; 4T/27~=~Out--Dez/27). O esforço total estimado é de 640~horas, com média de
+8--9~horas semanais ao longo de 18~meses. A Figura~\ref{fig:burndown} apresenta o gráfico de
+\emph{burndown}: a linha sólida representa o trabalho remanescente planejado por mês; a linha
+tracejada indica o progresso ideal linear.
+
+\begin{table}[h]
+\centering
+\caption{Cronograma de tarefas por trimestre ($\bullet$ = ativo).}
+\label{tab:cronograma}
+\small
+\begin{tabular}{lccccccr}
+\toprule
+\textbf{Tarefa}  & \textbf{3T/26} & \textbf{4T/26} & \textbf{1T/27} & \textbf{2T/27} & \textbf{3T/27} & \textbf{4T/27} & \textbf{Horas} \\
+\midrule
+T1 Revisão       & $\bullet\bullet$ & $\bullet$        &                  &                  &                  &                  & 80 h  \\
+T2 Projeto       & $\bullet$        & $\bullet\bullet$ &                  &                  &                  &                  & 60 h  \\
+T3 Corpus        &                  & $\bullet$        & $\bullet$        &                  &                  &                  & 40 h  \\
+T4 Anotação      &                  &                  & $\bullet$        & $\bullet\bullet$ &                  &                  & 60 h  \\
+T5 Implementação &                  & $\bullet$        & $\bullet\bullet$ & $\bullet\bullet$ &                  &                  & 120 h \\
+T6 Experimentos  &                  &                  &                  & $\bullet$        & $\bullet\bullet$ &                  & 80 h  \\
+T7 Análise       &                  &                  &                  &                  & $\bullet$        & $\bullet\bullet$ & 60 h  \\
+T8 Redação       & $\bullet$        & $\bullet$        & $\bullet$        & $\bullet$        & $\bullet$        & $\bullet\bullet$ & 140 h \\
+\midrule
+\textbf{Total}   &                  &                  &                  &                  &                  &                  & \textbf{640 h} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\linewidth,
+  height=5.5cm,
+  xlabel={Mês (a partir de Jul/2026)},
+  ylabel={Horas remanescentes},
+  xmin=0, xmax=18,
+  ymin=0, ymax=700,
+  xtick={0,3,6,9,12,15,18},
+  ytick={0,160,320,480,640},
+  legend pos=north east,
+  legend style={font=\small},
+  grid=major,
+  grid style={line width=0.3pt, color=gray!30},
+  tick label style={font=\small},
+  label style={font=\small},
+]
+\addplot[solid, thick, mark=*, mark size=2pt, color=black] coordinates {
+  (0,640)(3,545)(6,420)(9,310)(12,175)(15,80)(18,0)
+};
+\addlegendentry{Planejado}
+\addplot[dashed, thick, color=gray] coordinates {
+  (0,640)(18,0)
+};
+\addlegendentry{Ideal}
+\end{axis}
+\end{tikzpicture}
+\caption{\textit{Burndown chart}: horas remanescentes por mês.}
+\label{fig:burndown}
+\end{figure}
+
+\section{Cenário Experimental}
+
+\subsection{Configuração comum aos experimentos}
+
+Todos os experimentos compartilham corpus, instrumentação de avaliação e ambiente de execução. Os
+elementos específicos de cada experimento (objetivo, pergunta, variável independente) são detalhados
+nas subseções seguintes.
+
+\textbf{Origem dos dados.} Dois programas COBOL em produção em um sistema mainframe do setor
+automotivo, com os artefatos de suporte associados (\emph{copybooks}, JCLs, \emph{schemas}
+DB2/VSAM). Caso a autorização institucional não seja obtida até março de 2027, são utilizados
+programas COBOL públicos de complexidade equivalente, sem alteração do desenho experimental.
+
+\textbf{Processamento.} O \emph{framework} coordena os agentes especializados em sequência, com
+mecanismos de orquestração configuráveis. A condição de controle submete o mesmo contexto
+diretamente a um único modelo sem orquestração.
+
+\textbf{Entradas.} Código-fonte COBOL, \emph{copybooks}, JCLs, \emph{schemas} de dados e
+documentação funcional disponível sobre os programas.
+
+\textbf{Saídas.} Documentação técnica gerada, regras de negócio extraídas e código modernizado
+produzidos por cada condição experimental.
+
+\textbf{Variáveis de controle.} O modelo de linguagem base, o corpus de programas e o conjunto de
+regras de negócio anotadas pelos especialistas são mantidos constantes entre as condições comparadas
+em cada experimento, de modo que as diferenças observadas nos resultados sejam atribuíveis
+unicamente à variável independente de interesse.
+
+\textbf{Variáveis dependentes.} Dois indicadores são calculados a partir do \emph{checklist}
+aplicado pelos especialistas: (i)~\emph{recall} de regras --- proporção das regras da referência que
+aparecem corretamente representadas nos artefatos produzidos, captando perdas; (ii)~\emph{precision}
+de regras --- proporção das regras presentes nos artefatos que correspondem a regras válidas da
+referência, captando invenções espúrias. A separação entre ambos é necessária porque uma única
+medida agregada tenderia a esconder um dos dois fenômenos.
+
+\textbf{Ferramentas e ambiente.} APIs de LLMs comerciais (e.g., Claude, GPT-4o); orquestrador
+implementado em Python; parâmetros de geração (temperatura, comprimento máximo de resposta) fixados
+e idênticos entre as condições comparadas em cada experimento.
+
+\textbf{Mensuração dos resultados.} Os especialistas (Usuário Principal e Desenvolvedor Responsável)
+aplicam o \emph{checklist} sobre os artefatos de cada condição, verificando para cada regra da
+referência se ela está corretamente representada. Os valores de \emph{recall} e \emph{precision} são
+reportados descritivamente, acompanhados de análise qualitativa das perdas e invenções
+identificadas. A escolha de avaliação por especialistas, em detrimento de métricas automáticas como
+BLEU \cite{papineni2002} e CodeBLEU \cite{ren2020}, é fundamentada pela baixa correlação dessas
+métricas com avaliações humanas em contextos de código legado \cite{diggs2025}.
+
+\textbf{Comparação com correlatos.} Os resultados são discutidos em relação aos trabalhos de Diggs
+et al.\ \cite{diggs2025} (geração de documentação para código legado) e Boronat e Mustafa
+\cite{boronat2025} (recuperação de artefatos arquiteturais por engenharia reversa assistida por
+LLM), os mais próximos em metodologia e domínio. Como adotam métricas distintas das aqui propostas,
+a comparação é qualitativa, contextualizada pelas diferenças de corpus e objetivo.
+
+\textbf{Análise de sensibilidade.} Ao término dos experimentos principais, avalia-se a sensibilidade
+dos resultados a três fatores: (a)~escolha do modelo de linguagem base --- substituição por modelo
+alternativo de capacidade comparável para verificar se o padrão de resultados se mantém;
+(b)~complexidade do programa COBOL --- comparação entre programas de menor e maior volume de linhas
+de código e de regras anotadas; (c)~variabilidade inter-anotador --- segundo ciclo de anotação
+conduzido por dupla de especialistas distinta para estimar o grau de concordância com a referência
+original.
+
+\subsection{E1 -- \emph{Framework} orquestrado vs.\ modelo único (pergunta principal)}
+
+\textbf{Objetivo associado.} Verificar se a orquestração de múltiplos agentes especializados produz
+melhor preservação das regras de negócio do que um único modelo de linguagem aplicado diretamente
+sobre os mesmos programas e com o mesmo contexto.
+
+\textbf{Pergunta respondida.} Em que medida o \emph{framework} orquestrado supera o modelo único nas
+métricas de \emph{recall} e \emph{precision} de regras de negócio?
+
+\textbf{Importância.} Este é o experimento central do trabalho. Se a orquestração não apresentar
+ganho mensurável, a premissa fundamental --- de que a decomposição em agentes especializados é
+benéfica para a preservação de regras --- requer revisão. Um resultado positivo, por outro lado,
+estabelece a base empírica para as perguntas secundárias e justifica o investimento no
+\emph{framework}.
+
+\textbf{Variável independente.} Configuração do sistema: (i) \emph{framework} orquestrado com
+agentes especializados; (ii) modelo único com acesso ao mesmo contexto, sem orquestração.
+
+\subsection{E2 -- Efeito da auto-revisão (Q1)}
+
+\textbf{Objetivo associado.} Avaliar se a obrigatoriedade de uma etapa de auto-revisão dos artefatos
+pelos agentes, antes de avançar no \emph{pipeline}, aumenta a preservação de regras de negócio.
+
+\textbf{Pergunta respondida.} A auto-revisão melhora o \emph{recall} e a \emph{precision} de regras
+em relação à configuração sem essa etapa?
+
+\textbf{Importância.} A auto-revisão constitui uma estratégia de verificação \emph{a posteriori}, na
+qual o agente reavalia sua própria saída antes de propagá-la no \emph{pipeline}. Sua eficácia
+indicaria que ganhos de qualidade podem ser obtidos sem alteração do modelo base, mediante apenas a
+inclusão de uma etapa adicional de verificação interna --- com implicações diretas sobre o
+custo-benefício do \emph{pipeline}.
+
+\textbf{Variável independente.} Presença ou ausência da etapa de auto-revisão; demais configurações
+do \emph{framework} mantidas constantes.
+
+\subsection{E3 -- Efeito do planejamento explícito (Q2)}
+
+\textbf{Objetivo associado.} Avaliar se a exigência de que cada agente elabore um plano estruturado
+antes de executar sua tarefa melhora a preservação de regras de negócio.
+
+\textbf{Pergunta respondida.} O planejamento explícito melhora o \emph{recall} e a \emph{precision}
+de regras em relação à configuração sem planejamento?
+
+\textbf{Importância.} O planejamento explícito introduz uma etapa prévia de estruturação da
+estratégia de execução, anterior à geração do artefato pelo agente. Avalia-se em que medida essa
+estruturação aumenta a completude e a correção da extração, a um custo adicional limitado de tokens.
+
+\textbf{Variável independente.} Presença ou ausência de plano estruturado pré-execução em cada
+agente; demais configurações mantidas constantes.
+
+\subsection{E4 -- Efeito do agente crítico (Q3)}
+
+\textbf{Objetivo associado.} Avaliar se a introdução de um agente crítico --- responsável por
+revisar adversarialmente as saídas dos demais agentes --- melhora a preservação de regras de
+negócio.
+
+\textbf{Pergunta respondida.} A crítica adversarial melhora o \emph{recall} e a \emph{precision} de
+regras em relação à configuração sem agente crítico?
+
+\textbf{Importância.} O agente crítico introduz uma instância de revisão independente, encarregada
+de questionar e sinalizar artefatos incompletos ou incorretos antes que avancem no \emph{pipeline}.
+Avalia-se em que medida esse mecanismo reduz tanto perdas quanto invenções de regras, e se o custo
+adicional de execução se justifica pelo ganho de qualidade.
+
+\textbf{Variável independente.} Presença ou ausência do agente crítico no \emph{pipeline}; demais
+configurações mantidas constantes.
+
+\subsection{E5 -- Efeito da validação humana (Q4)}
+
+\textbf{Objetivo associado.} Avaliar se a introdução de pontos de validação humana ao longo do
+\emph{framework} reduz a perda de regras de negócio em comparação com uma execução totalmente
+automatizada.
+
+\textbf{Pergunta respondida.} A validação humana nos pontos de interação melhora o \emph{recall} e a
+\emph{precision} de regras em relação à execução sem intervenção humana?
+
+\textbf{Importância.} A evidência de superioridade da colaboração humano-IA documentada por Melo,
+Polónia e Teixeira \cite{melo2025} orienta a hipótese, mas o experimento visa quantificar essa
+superioridade no contexto específico do \emph{framework} proposto, com a mesma instrumentação dos
+demais experimentos. O resultado orienta recomendações práticas sobre quando e em quais etapas a
+intervenção humana mais contribui.
+
+\textbf{Variável independente.} Presença ou ausência de pontos de validação humana no
+\emph{pipeline}; a configuração dos mecanismos automatizados (auto-revisão, planejamento, agente
+crítico) é mantida constante entre as duas condições. Os especialistas envolvidos na validação
+intraprocesso são o Usuário Principal e o Desenvolvedor Responsável, operando sobre artefatos
+intermediários do \emph{pipeline} --- não sobre a referência de regras ---, de modo a preservar a
+independência entre validação e avaliação final.
 
 \bibliographystyle{sbc}
 \bibliography{references}
